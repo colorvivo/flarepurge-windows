@@ -21,7 +21,6 @@ public sealed partial class ZoneListViewModel : ObservableObject
 {
     private readonly IZoneService _zones;
     private readonly ICacheService _cache;
-    private readonly IKeychainProvider _keychain;
     private readonly IAccountStore _store;
     private readonly IPurgeHistoryStore _history;
     private readonly IZoneCacheStore _zoneCache;
@@ -109,7 +108,8 @@ public sealed partial class ZoneListViewModel : ObservableObject
     public bool IsEmpty =>
         !IsLoading && !HasError && _allZones.Count == 0 && string.IsNullOrEmpty(SearchText);
     public bool IsSearchEmpty =>
-        !IsLoading && !HasError && _allZones.Count > 0 && Zones.Count == 0 && !string.IsNullOrEmpty(SearchText);
+        !IsLoading && !HasError && _allZones.Count > 0 && Zones.Count == 0 && !string.IsNullOrEmpty(SearchText)
+        && PastedMatch is null && !HasPastedNoMatch;
     public bool ShowSearchBox => !IsLoading && !HasError && _allZones.Count > 0;
     public bool ShowRetry => HasError && !IsSessionInvalid;
     public bool ShowReauth => HasError && IsSessionInvalid;
@@ -125,20 +125,22 @@ public sealed partial class ZoneListViewModel : ObservableObject
         ? CountZonesInCfAccount(SelectedAccountFilter)
         : 0;
 
-    public event EventHandler? SignedOut;
     public event EventHandler<ZoneDisplayItem>? ZoneSelected;
+    /// <summary>R1: open this zone and start a selective purge of this URL.</summary>
+    public event EventHandler<SelectivePurgeRequest>? SelectivePurgeRequested;
     public event EventHandler? AboutRequested;
     public event EventHandler? SettingsRequested;
     public event EventHandler? AddAccountRequested;
+    /// <summary>The stored details of an account (its Cloudflare names) changed.</summary>
+    public event EventHandler? AccountDetailsChanged;
 
     public IReadOnlyList<StoredAccount> Accounts => _store.LoadAccounts();
     public string? ActiveAccountId => _store.GetActiveAccountId();
 
-    public ZoneListViewModel(IZoneService zones, ICacheService cache, IKeychainProvider keychain, IAccountStore store, IPurgeHistoryStore history, IZoneCacheStore zoneCache)
+    public ZoneListViewModel(IZoneService zones, ICacheService cache, IAccountStore store, IPurgeHistoryStore history, IZoneCacheStore zoneCache)
     {
         _zones = zones;
         _cache = cache;
-        _keychain = keychain;
         _store = store;
         _history = history;
         _zoneCache = zoneCache;
@@ -156,6 +158,7 @@ public sealed partial class ZoneListViewModel : ObservableObject
 
     public async Task SwitchAccountAsync(StoredAccount account)
     {
+        _otherAccountZones = null;
         if (account is null) return;
         if (account.Id == _store.GetActiveAccountId()) return;
         _store.SetActiveAccountId(account.Id);
@@ -167,29 +170,39 @@ public sealed partial class ZoneListViewModel : ObservableObject
 
     public void SelectZone(ZoneDisplayItem zone) => ZoneSelected?.Invoke(this, zone);
 
+    /// <summary>A zone of the active account's current list, by id.</summary>
+    public ZoneDisplayItem? FindZone(string zoneId)
+        => _allZones.FirstOrDefault(z => string.Equals(z.Id, zoneId, StringComparison.Ordinal));
+
     public ZoneDisplayItem? GetFavoriteByIndex(int oneBasedIndex)
     {
         if (oneBasedIndex < 1) return null;
-        return _allZones
-            .Where(z => z.IsFavorite)
-            .OrderBy(z => z.Name, StringComparer.OrdinalIgnoreCase)
+        // Numbered in the stored order, the same order as the tray menu (it used
+        // to be alphabetical here and insertion order in the tray).
+        var byId = _allZones.Where(z => z.IsFavorite).ToDictionary(z => z.Id, StringComparer.Ordinal);
+        return FavoritesEditor.OrderedIds(_store.GetFavorites())
+            .Where(byId.ContainsKey)
+            .Select(id => byId[id])
             .Skip(oneBasedIndex - 1)
             .FirstOrDefault();
     }
 
-    public Task<PurgeOutcome> PurgeEverythingAsync(string zoneId, CancellationToken ct = default)
+    public Task<PurgeOutcome> PurgeEverythingAsync(
+        string zoneId, CancellationToken ct = default, IProgress<PurgeProgress>? waits = null)
     {
         // Resolve the display name here, on the caller's thread. The bulk path
         // must NOT re-read _allZones from its parallel workers (see PurgeManyAsync).
         var zoneName = _allZones.FirstOrDefault(z => z.Id == zoneId)?.Name ?? zoneId;
-        return PurgeZoneAsync(zoneId, zoneName, ct);
+        return PurgeZoneAsync(zoneId, zoneName, ct, waits);
     }
 
-    private async Task<PurgeOutcome> PurgeZoneAsync(string zoneId, string zoneName, CancellationToken ct = default)
+    private async Task<PurgeOutcome> PurgeZoneAsync(
+        string zoneId, string zoneName, CancellationToken ct = default, IProgress<PurgeProgress>? waits = null)
     {
         try
         {
-            var result = await _cache.PurgeEverythingAsync(zoneId, ct).ConfigureAwait(true);
+            // F6: a rate limit makes this wait (reported through waits) instead of failing.
+            var result = await _cache.PurgeEverythingAsync(zoneId, ct, waits).ConfigureAwait(true);
             _history.Record(new PurgeHistoryEntry(
                 DateTimeOffset.Now, PurgeKind.Everything, zoneName, 1, true, result.Id, null));
             return PurgeOutcome.Ok(result.Id);
@@ -198,47 +211,58 @@ public sealed partial class ZoneListViewModel : ObservableObject
         {
             // A cancelled request surfaces as CloudflareApiError.Cancelled (mapped in
             // ApiClient), so C2 cancellation flows through this typed path too.
-            _history.Record(new PurgeHistoryEntry(
-                DateTimeOffset.Now, PurgeKind.Everything, zoneName, 1, false, null, ex.Error.UserMessage));
-            return PurgeOutcome.Failure(ex.Error.UserMessage);
+            var cancelled = ex.Error is CloudflareApiError.Cancelled;
+            if (!cancelled)
+            {
+                _history.Record(new PurgeHistoryEntry(
+                    DateTimeOffset.Now, PurgeKind.Everything, zoneName, 1, false, null, ex.Error.UserMessage));
+            }
+            return PurgeOutcome.Failure(ex.Error.UserMessage, cancelled);
         }
     }
 
-    public async Task<BulkPurgeSummary> PurgeAllFavoritesAsync(CancellationToken ct = default)
+    public async Task<BulkPurgeSummary> PurgeAllFavoritesAsync(
+        CancellationToken ct = default, IProgress<int>? progress = null, IProgress<PurgeProgress>? waits = null)
     {
-        var summary = await PurgeManyAsync(_allZones.Where(z => z.IsFavorite).ToArray(), ct).ConfigureAwait(true);
+        var summary = await PurgeManyAsync(_allZones.Where(z => z.IsFavorite).ToArray(), ct, progress, waits).ConfigureAwait(true);
         RecordBulkSummary(PurgeKind.BulkFavorites, L.S("history_bulkFavsLabel"), summary);
         return summary;
     }
 
-    public async Task<BulkPurgeSummary> PurgeAllInCfAccountAsync(string cfAccountName, CancellationToken ct = default)
+    public async Task<BulkPurgeSummary> PurgeAllInCfAccountAsync(
+        string cfAccountName, CancellationToken ct = default, IProgress<int>? progress = null, IProgress<PurgeProgress>? waits = null)
     {
         var zones = _allZones
             .Where(z => string.Equals(z.AccountName, cfAccountName, StringComparison.OrdinalIgnoreCase))
             .ToArray();
-        var summary = await PurgeManyAsync(zones, ct).ConfigureAwait(true);
+        var summary = await PurgeManyAsync(zones, ct, progress, waits).ConfigureAwait(true);
         RecordBulkSummary(PurgeKind.BulkAccount, cfAccountName, summary);
         return summary;
     }
 
     private void RecordBulkSummary(PurgeKind kind, string label, BulkPurgeSummary summary)
     {
-        if (summary.Total == 0) return;
+        if (summary.Requested == 0) return;
         var errorMessage = summary.IsFullSuccess
             ? null
-            : L.Format("bulk_summaryFailuresFmt", summary.FailureCount, summary.Total);
+            : summary.WasCancelled
+                ? L.Format("bulk_summaryCancelledFmt", summary.Purged, summary.Failed, summary.NotSent)
+                : L.Format("bulk_summaryFailuresFmt", summary.Failed, summary.Requested);
         _history.Record(new PurgeHistoryEntry(
-            DateTimeOffset.Now, kind, label, summary.Total, summary.IsFullSuccess, null, errorMessage));
+            DateTimeOffset.Now, kind, label, summary.Requested, summary.IsFullSuccess, null, errorMessage));
     }
 
     public int CountZonesInCfAccount(string cfAccountName)
         => _allZones.Count(z => string.Equals(z.AccountName, cfAccountName, StringComparison.OrdinalIgnoreCase));
 
-    private async Task<BulkPurgeSummary> PurgeManyAsync(IReadOnlyCollection<ZoneDisplayItem> zones, CancellationToken ct = default)
+    private async Task<BulkPurgeSummary> PurgeManyAsync(
+        IReadOnlyCollection<ZoneDisplayItem> zones, CancellationToken ct = default,
+        IProgress<int>? progress = null, IProgress<PurgeProgress>? waits = null)
     {
         if (zones.Count == 0) return BulkPurgeSummary.Empty;
 
-        var outcomes = new ConcurrentBag<(string Name, PurgeOutcome Outcome)>();
+        var outcomes = new ConcurrentBag<BulkPurgeItem>();
+        var done = 0;
         try
         {
             await Parallel.ForEachAsync(
@@ -248,23 +272,17 @@ public sealed partial class ZoneListViewModel : ObservableObject
                 {
                     // Use the snapshot's name; never read _allZones here (the UI thread
                     // may be mutating it via a concurrent silent refresh → crash).
-                    var outcome = await PurgeZoneAsync(zone.Id, zone.Name, token).ConfigureAwait(false);
-                    outcomes.Add((zone.Name, outcome));
+                    var outcome = await PurgeZoneAsync(zone.Id, zone.Name, token, waits).ConfigureAwait(false);
+                    outcomes.Add(new BulkPurgeItem(zone.Name, outcome.Success, outcome.Cancelled, outcome.Message));
+                    progress?.Report(Interlocked.Increment(ref done));
                 }).ConfigureAwait(true);
         }
         catch (OperationCanceledException)
         {
-            // C2: the user cancelled. Summarise whatever completed; zones never
-            // scheduled simply aren't counted.
+            // C2: the user cancelled. Zones never scheduled count as "not sent".
         }
 
-        var ordered = outcomes.OrderBy(o => o.Name, StringComparer.OrdinalIgnoreCase).ToArray();
-        var success = ordered.Count(o => o.Outcome.Success);
-        var failures = ordered
-            .Where(o => !o.Outcome.Success)
-            .Select(o => (o.Name, o.Outcome.Message))
-            .ToArray();
-        return new BulkPurgeSummary(ordered.Length, success, failures);
+        return BulkPurgeSummary.From(zones.Count, outcomes);
     }
 
     [RelayCommand]
@@ -275,8 +293,13 @@ public sealed partial class ZoneListViewModel : ObservableObject
 
     private async Task LoadInternalAsync(bool forceNetwork)
     {
+        _otherAccountZones = null;
         var activeId = _store.GetActiveAccountId();
-        var cached = !forceNetwork && activeId is not null ? _zoneCache.Get(activeId) : null;
+        // P-3: the zone cache is a JSON file that grows with the zone count; read
+        // and parse it off the UI thread (the store is lock-protected).
+        var cached = !forceNetwork && activeId is not null
+            ? await Task.Run(() => _zoneCache.Get(activeId)).ConfigureAwait(true)
+            : null;
 
         StatusMessage = string.Empty;
         IsSessionInvalid = false;
@@ -297,8 +320,7 @@ public sealed partial class ZoneListViewModel : ObservableObject
         _allZones.Clear();
         Zones.Clear();
         ZonesGrouped.Clear();
-        SelectedAccountFilter = AllAccountsFilter;
-        AvailableAccountFilters = new[] { AllAccountsFilter };
+        SetAccountFilters(new[] { AllAccountsFilter });
         ShowAccountFilter = false;
         UseGroupedView = false;
         OnPropertyChanged(nameof(HasZones));
@@ -323,11 +345,33 @@ public sealed partial class ZoneListViewModel : ObservableObject
             // another account's zones). The now-active account's own load repaints.
             if (activeId != _store.GetActiveAccountId()) return;
 
+            // A complete fetch is the only proof a zone is gone: drop this
+            // account's favourites for zones that no longer exist, so they stop
+            // counting in "Purge N favourites" and failing in the tray.
+            if (activeId is not null)
+                _store.UpdateFavorites(f => FavoritesEditor.PruneMissing(f, activeId, zones.Select(z => z.Id)));
+
+            // U-9: remember which Cloudflare account(s) this token reaches, for
+            // the sidebar. Also fills it in for accounts saved by older versions.
+            if (activeId is not null)
+            {
+                var updated = AccountDetails.WithNames(_store.LoadAccounts(), activeId, AccountDetails.NamesFrom(zones));
+                if (updated is not null)
+                {
+                    _store.SaveAccounts(updated);
+                    AccountDetailsChanged?.Invoke(this, EventArgs.Empty);
+                }
+            }
+
             ApplyZones(zones);
             LastUpdatedAt = DateTimeOffset.UtcNow;
             IsFromCache = false;
             OnPropertyChanged(nameof(LastUpdatedLabel));
-            if (activeId is not null) _zoneCache.Save(activeId, zones);
+            if (activeId is not null)
+            {
+                var owner = activeId;
+                _ = Task.Run(() => { try { _zoneCache.Save(owner, zones); } catch { /* cache is best-effort */ } });
+            }
         }
         catch (CloudflareApiException ex)
         {
@@ -362,9 +406,31 @@ public sealed partial class ZoneListViewModel : ObservableObject
         // Paridad Apple: saltar la reasignación cuando el payload entrante es
         // equivalente al actual evita recrear ListView items en cada silent
         // refresh (que dispara selection-lost + flicker + pierde scroll).
-        if (ZoneContentEquals(_allZones, zones)) return;
-
         var favoriteIds = _store.GetFavorites().Select(f => f.Id).ToHashSet(StringComparer.Ordinal);
+        if (ZoneContentEquals(_allZones, zones))
+        {
+            // Same zones, but the favourites may have changed since (sign-out of
+            // another account, a pruned zone): re-sync the stars in place.
+            foreach (var z in _allZones) z.IsFavorite = favoriteIds.Contains(z.Id);
+            // Development Mode is not part of the comparison: refresh its end time in place.
+            var byId = new Dictionary<string, Zone>(StringComparer.Ordinal);
+            foreach (var fresh in zones) byId.TryAdd(fresh.Id, fresh);
+            var now = DateTimeOffset.UtcNow;
+            foreach (var z in _allZones)
+            {
+                if (!byId.TryGetValue(z.Id, out var fresh)) continue;
+                var end = ZoneDisplayItem.DevModeEnd(fresh, now);
+                // Ignore a few seconds of drift between two answers.
+                if ((end is null) != (z.DevModeEndsAt is null)
+                    || (end is { } e && z.DevModeEndsAt is { } old && Math.Abs((e - old).TotalSeconds) > 30))
+                {
+                    z.DevModeEndsAt = end;
+                }
+            }
+            OnPropertyChanged(nameof(HasFavorites));
+            OnPropertyChanged(nameof(FavoriteCount));
+            return;
+        }
         _allZones.Clear();
         foreach (var zone in zones)
             _allZones.Add(ZoneDisplayItem.FromZone(zone, favoriteIds.Contains(zone.Id)));
@@ -379,7 +445,7 @@ public sealed partial class ZoneListViewModel : ObservableObject
 
         UseGroupedView = cfAccounts.Length > 1;
         ShowAccountFilter = cfAccounts.Length > 1;
-        AvailableAccountFilters = new[] { AllAccountsFilter }.Concat(cfAccounts).ToArray();
+        SetAccountFilters(new[] { AllAccountsFilter }.Concat(cfAccounts).ToArray());
 
         RefreshFilter();
     }
@@ -417,6 +483,109 @@ public sealed partial class ZoneListViewModel : ObservableObject
         return true;
     }
 
+    // ── R1: paste a URL, find its zone (local only, no API calls) ─────────────
+
+    /// <summary>The zone a pasted URL or host belongs to (in any signed-in account), or null.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PastedMatchText))]
+    [NotifyPropertyChangedFor(nameof(CanPurgePastedUrl))]
+    [NotifyPropertyChangedFor(nameof(HasPastedMatch))]
+    [NotifyPropertyChangedFor(nameof(HasPastedBanner))]
+    [NotifyPropertyChangedFor(nameof(PastedBannerText))]
+    [NotifyPropertyChangedFor(nameof(IsSearchEmpty))]
+    private PastedZoneMatch? _pastedMatch;
+
+    /// <summary>"No zone in your accounts matches …" for a pasted URL, else empty.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPastedNoMatch))]
+    [NotifyPropertyChangedFor(nameof(HasPastedBanner))]
+    [NotifyPropertyChangedFor(nameof(PastedBannerText))]
+    [NotifyPropertyChangedFor(nameof(IsSearchEmpty))]
+    private string _pastedNoMatchText = string.Empty;
+
+    public bool HasPastedNoMatch => !string.IsNullOrEmpty(PastedNoMatchText);
+    public bool HasPastedMatch => PastedMatch is not null;
+    public bool HasPastedBanner => HasPastedMatch || HasPastedNoMatch;
+    public string PastedBannerText => HasPastedMatch ? PastedMatchText : PastedNoMatchText;
+
+    public string PastedMatchText => PastedMatch is not { } m
+        ? string.Empty
+        : m.OtherAccount is { } acc
+            ? L.Format("zoneList_urlMatchOtherAccountFmt", m.Address.Host, m.ZoneName, acc.Label)
+            : L.Format("zoneList_urlMatchFmt", m.Address.Host, m.ZoneName);
+
+    public bool CanPurgePastedUrl => PastedMatch?.Address.Url is not null;
+
+    private List<ZoneCandidate>? _otherAccountZones;
+
+    private sealed record ZoneCandidate(string Id, string Name, StoredAccount? Account);
+
+    // Zones of the other signed-in accounts, from their last saved zone list.
+    private List<ZoneCandidate> OtherAccountZones()
+    {
+        if (_otherAccountZones is { } known) return known;
+        var activeId = _store.GetActiveAccountId();
+        var list = new List<ZoneCandidate>();
+        foreach (var account in _store.LoadAccounts())
+        {
+            if (string.Equals(account.Id, activeId, StringComparison.Ordinal)) continue;
+            ZoneCacheEntry? entry;
+            try { entry = _zoneCache.Get(account.Id); }
+            catch { entry = null; /* the cache is best-effort */ }
+            if (entry?.Zones is null) continue;
+            foreach (var z in entry.Zones) list.Add(new ZoneCandidate(z.Id, z.Name, account));
+        }
+        return _otherAccountZones = list;
+    }
+
+    private void UpdatePastedMatch()
+    {
+        var address = ZoneLookup.Parse(SearchText);
+        if (address is null)
+        {
+            PastedMatch = null;
+            PastedNoMatchText = string.Empty;
+            return;
+        }
+
+        // The active account's zones first: on equal names they win.
+        var candidates = _allZones.Select(z => new ZoneCandidate(z.Id, z.Name, null))
+            .Concat(OtherAccountZones())
+            .ToList();
+        var best = ZoneLookup.Match(address.Host, candidates, c => c.Name);
+        if (best is null)
+        {
+            PastedMatch = null;
+            // A bare word with a dot may still be a name filter ("example.co"): only a URL says "no zone".
+            PastedNoMatchText = address.Url is not null ? L.Format("zoneList_urlNoMatchFmt", address.Host) : string.Empty;
+            return;
+        }
+
+        PastedNoMatchText = string.Empty;
+        // A bare host that is exactly a zone of this account is an ordinary filter.
+        var plainLocal = address.Url is null && best.Account is null
+            && string.Equals(ZoneLookup.NormalizeHost(best.Name), address.Host, StringComparison.Ordinal);
+        PastedMatch = plainLocal ? null : new PastedZoneMatch(address, best.Id, best.Name, best.Account);
+    }
+
+    /// <summary>Opens the matched zone, switching account first when it belongs to another one.</summary>
+    public async Task<ZoneDisplayItem?> OpenPastedMatchAsync(bool select = true)
+    {
+        if (PastedMatch is not { } match) return null;
+        if (match.OtherAccount is { } account) await SwitchAccountAsync(account).ConfigureAwait(true);
+        var zone = _allZones.FirstOrDefault(z => string.Equals(z.Id, match.ZoneId, StringComparison.Ordinal));
+        if (zone is not null && select) SelectZone(zone);
+        return zone;
+    }
+
+    /// <summary>Opens the matched zone and asks for a selective purge of the pasted URL.</summary>
+    public async Task PurgePastedUrlAsync()
+    {
+        if (PastedMatch?.Address.Url is not { } url) return;
+        var zone = await OpenPastedMatchAsync(select: false).ConfigureAwait(true);
+        if (zone is not null) SelectivePurgeRequested?.Invoke(this, new SelectivePurgeRequest(zone, url));
+    }
+
     [RelayCommand]
     private void ClearSearch() => SearchText = string.Empty;
 
@@ -429,40 +598,41 @@ public sealed partial class ZoneListViewModel : ObservableObject
     [RelayCommand]
     private void ToggleFavorite(ZoneDisplayItem? zone)
     {
-        if (zone is null) return;
-        zone.IsFavorite = !zone.IsFavorite;
-        PersistFavorites();
-        RefreshFilter();
+        if (zone is not null) SetFavorite(zone, !zone.IsFavorite);
     }
 
-    public void PersistAfterToggle(ZoneDisplayItem zone)
+    /// <summary>
+    /// Marks or unmarks one zone. Idempotent: the star's Checked/Unchecked also
+    /// fire when a recycled list container is re-bound, and then the stored
+    /// state already matches, so nothing is written. It deliberately does not
+    /// re-sort or rebuild the list: doing that from inside the toggle event
+    /// crashed the app (access violation in Microsoft.UI.Xaml.dll, reproduced
+    /// in the VM by toggling through UI Automation) and moved the row away from
+    /// under the pointer and the keyboard focus (U-14).
+    /// </summary>
+    public void SetFavorite(ZoneDisplayItem zone, bool favorite)
     {
-        PersistFavorites();
-        RefreshFilter();
+        if (zone.IsFavorite != favorite) zone.IsFavorite = favorite;
+        var ownerId = _store.GetActiveAccountId();
+        _store.UpdateFavorites(f => FavoritesEditor.Set(f, zone.Id, zone.Name, favorite, ownerId, DateTimeOffset.UtcNow));
         OnPropertyChanged(nameof(HasFavorites));
         OnPropertyChanged(nameof(FavoriteCount));
     }
 
-    [RelayCommand]
-    private void SignOut()
+    // U-12: a ComboBox drops its selection when its ItemsSource is replaced, and
+    // the TwoWay binding then writes null back (or leaves the box showing nothing
+    // while the view-model still holds the old value). Either way the filter
+    // rendered blank. Keep the previous choice if it still exists, else "All
+    // accounts", and always re-announce it so the ComboBox selects it again.
+    private void SetAccountFilters(IReadOnlyList<string> filters)
     {
-        var activeId = _store.GetActiveAccountId();
-        var accounts = _store.LoadAccounts();
-
-        if (activeId is not null)
-        {
-            var current = accounts.FirstOrDefault(a => a.Id == activeId);
-            if (current is not null)
-                _keychain.Delete(current.TokenKeychainAccount);
-            _zoneCache.Delete(activeId);
-        }
-
-        var remaining = accounts.Where(a => a.Id != activeId).ToArray();
-        _store.SaveAccounts(remaining);
-        // If another account is saved, activate it so the user lands back in the list; otherwise go to the wizard.
-        _store.SetActiveAccountId(remaining.Length > 0 ? remaining[0].Id : null);
-
-        SignedOut?.Invoke(this, EventArgs.Empty);
+        var previous = SelectedAccountFilter;
+        AvailableAccountFilters = filters;
+        var keep = previous is not null && filters.Contains(previous, StringComparer.Ordinal)
+            ? previous
+            : AllAccountsFilter;
+        SelectedAccountFilter = keep;
+        OnPropertyChanged(nameof(SelectedAccountFilter));
     }
 
     partial void OnSearchTextChanged(string value) => RefreshFilter();
@@ -474,27 +644,25 @@ public sealed partial class ZoneListViewModel : ObservableObject
         OnPropertyChanged(nameof(AccountFilterZoneCount));
     }
 
-    private void PersistFavorites()
-    {
-        // Favorites belong to a single GLOBAL list, but _allZones only holds the
-        // ACTIVE account's zones. FavoritesMerge preserves the favorites of every
-        // other account (audit C1) — it lives in Core so it's unit-tested there.
-        var visible = _allZones
-            .Select(z => new VisibleZone(z.Id, z.Name, z.IsFavorite))
-            .ToArray();
-        // _allZones are the active account's zones, so it owns any newly-favorited
-        // zone (audit C4: lets the tray purge with the right token).
-        var ownerId = _store.GetActiveAccountId();
-        _store.SaveFavorites(FavoritesMerge.Merge(_store.GetFavorites(), visible, ownerId, DateTimeOffset.UtcNow));
-    }
-
     private void RefreshFilter()
     {
         var query = SearchText?.Trim() ?? string.Empty;
         var accountFilter = SelectedAccountFilter ?? AllAccountsFilter;
+        UpdatePastedMatch();
 
         IEnumerable<ZoneDisplayItem> filtered = _allZones;
-        if (!string.Equals(accountFilter, AllAccountsFilter, StringComparison.Ordinal))
+        if (PastedMatch is { OtherAccount: null } local)
+        {
+            // R1: a pasted URL shows the zone it belongs to, whatever the account filter.
+            filtered = filtered.Where(z => string.Equals(z.Id, local.ZoneId, StringComparison.Ordinal));
+            query = string.Empty;
+        }
+        else if (PastedMatch is not null || HasPastedNoMatch)
+        {
+            filtered = Array.Empty<ZoneDisplayItem>();
+            query = string.Empty;
+        }
+        else if (!string.Equals(accountFilter, AllAccountsFilter, StringComparison.Ordinal))
         {
             filtered = filtered.Where(z => string.Equals(z.AccountName, accountFilter, StringComparison.OrdinalIgnoreCase));
         }
@@ -532,6 +700,8 @@ public sealed class ZoneGroup : ObservableCollection<ZoneDisplayItem>
     public string Key { get; }
 
     public ZoneGroup(string key) => Key = key;
+
+    public override string ToString() => Key;
 }
 
 public sealed partial class ZoneDisplayItem : ObservableObject
@@ -544,8 +714,17 @@ public sealed partial class ZoneDisplayItem : ObservableObject
     public IReadOnlyList<string>? NameServers { get; }
     public DateTimeOffset? CreatedOn { get; }
 
+    /// <summary>Cloudflare's account id (for the dashboard link), when known.</summary>
+    public string? CloudflareAccountId { get; init; }
+
     [ObservableProperty]
     private bool _isFavorite;
+
+    /// <summary>When Development Mode ends, if it was on when the zone was fetched.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsDevModeOn))]
+    [NotifyPropertyChangedFor(nameof(DevModeA11yText))]
+    private DateTimeOffset? _devModeEndsAt;
 
     public ZoneDisplayItem(
         string id,
@@ -555,7 +734,8 @@ public sealed partial class ZoneDisplayItem : ObservableObject
         string? accountName,
         IReadOnlyList<string>? nameServers = null,
         DateTimeOffset? createdOn = null,
-        bool isFavorite = false)
+        bool isFavorite = false,
+        DateTimeOffset? devModeEndsAt = null)
     {
         Id = id;
         Name = name;
@@ -565,7 +745,19 @@ public sealed partial class ZoneDisplayItem : ObservableObject
         NameServers = nameServers;
         CreatedOn = createdOn;
         _isFavorite = isFavorite;
+        _devModeEndsAt = devModeEndsAt;
     }
+
+    /// <summary>Time left in Development Mode, or null when it is off (or has ended since).</summary>
+    public TimeSpan? DevModeTimeLeft
+        => DevModeEndsAt is { } end && end > DateTimeOffset.UtcNow ? end - DateTimeOffset.UtcNow : null;
+
+    public bool IsDevModeOn => DevModeTimeLeft is not null;
+
+    /// <summary>What a screen reader says for the badge (never colour alone).</summary>
+    public string DevModeA11yText => DevModeTimeLeft is { } left
+        ? L.Format("devMode_a11yFmt", PurgeText.Duration(left))
+        : string.Empty;
 
     public bool IsActive => string.Equals(Status, "active", StringComparison.OrdinalIgnoreCase);
 
@@ -587,6 +779,11 @@ public sealed partial class ZoneDisplayItem : ObservableObject
         ? date.ToLocalTime().ToString("MMM d, yyyy", CultureInfo.CurrentCulture)
         : "—";
 
+    // A-6: ListView items without an explicit name are read by Narrator as
+    // ToString(), which was the type name.
+    // Development Mode is part of the name so Narrator reads it with the zone.
+    public override string ToString() => IsDevModeOn ? $"{Name}, {DevModeA11yText}" : Name;
+
     public static ZoneDisplayItem FromZone(Zone zone, bool isFavorite = false)
         => new(
             zone.Id,
@@ -596,22 +793,27 @@ public sealed partial class ZoneDisplayItem : ObservableObject
             zone.AccountName,
             zone.NameServers,
             zone.CreatedOn,
-            isFavorite);
+            isFavorite,
+            DevModeEnd(zone, DateTimeOffset.UtcNow))
+        {
+            CloudflareAccountId = zone.AccountId,
+        };
+
+    public static DateTimeOffset? DevModeEnd(Zone zone, DateTimeOffset now)
+        => zone.IsDevelopmentModeOn ? now.AddSeconds(zone.DevelopmentModeSeconds) : null;
 }
 
-public sealed record PurgeOutcome(bool Success, string Message)
+/// <summary>
+/// R1: a pasted URL or host and the zone it belongs to. <c>OtherAccount</c> is
+/// set when the zone belongs to a signed-in account other than the active one.
+/// </summary>
+public sealed record PastedZoneMatch(PastedAddress Address, string ZoneId, string ZoneName, StoredAccount? OtherAccount);
+
+public sealed record SelectivePurgeRequest(ZoneDisplayItem Zone, string Url);
+
+public sealed record PurgeOutcome(bool Success, string Message, bool Cancelled = false)
 {
     public static PurgeOutcome Ok(string purgeId) => new(true, L.Format("purge_queuedIdFmt", purgeId));
-    public static PurgeOutcome Failure(string message) => new(false, message);
+    public static PurgeOutcome Failure(string message, bool cancelled = false) => new(false, message, cancelled);
 }
 
-public sealed record BulkPurgeSummary(
-    int Total,
-    int SuccessCount,
-    IReadOnlyList<(string Name, string Message)> Failures)
-{
-    public static readonly BulkPurgeSummary Empty = new(0, 0, Array.Empty<(string, string)>());
-
-    public int FailureCount => Total - SuccessCount;
-    public bool IsFullSuccess => Total > 0 && FailureCount == 0;
-}

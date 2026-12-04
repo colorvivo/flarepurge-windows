@@ -72,11 +72,11 @@
     <!-- Apple key: accountPurge.confirmBody -->
   </data>
   <data name="accountPurge_confirmCTA" xml:space="preserve">
-    <value>Șterge %lld zone</value>
+    <value>Șterge {0} zone</value>
     <!-- Apple key: accountPurge.confirmCTA -->
   </data>
   <data name="accountPurge_confirmTitle" xml:space="preserve">
-    <value>Ștergi memoria cache pentru %lld zone din {0}?</value>
+    <value>Ștergi memoria cache pentru {1} zone din {0}?</value>
     <!-- Apple key: accountPurge.confirmTitle -->
   </data>
   <data name="accountPurge_menuMany" xml:space="preserve">
@@ -104,7 +104,7 @@
     <!-- Apple key: accounts.addFirst -->
   </data>
   <data name="accounts_defaultLabel" xml:space="preserve">
-    <value>Cheie API %lld</value>
+    <value>Cheie API {0}</value>
     <!-- Apple key: accounts.defaultLabel -->
   </data>
   <data name="accounts_footer" xml:space="preserve">
@@ -224,23 +224,23 @@
     <!-- Apple key: ios.recent.everything -->
   </data>
   <data name="ios_recent_hosts" xml:space="preserve">
-    <value>%lld gazde</value>
+    <value>{0} gazde</value>
     <!-- Apple key: ios.recent.hosts -->
   </data>
   <data name="ios_recent_urls" xml:space="preserve">
-    <value>%lld URL-uri</value>
+    <value>{0} URL-uri</value>
     <!-- Apple key: ios.recent.urls -->
   </data>
   <data name="ios_selective_hint" xml:space="preserve">
-    <value>Lipește până la 30 de URL-uri. Împărțim automat dacă sunt mai multe.</value>
+    <value>Lipește până la 100 de URL-uri. Împărțim automat dacă sunt mai multe.</value>
     <!-- Apple key: ios.selective.hint -->
   </data>
   <data name="ios_selective_purgeCount" xml:space="preserve">
-    <value>Șterge %lld</value>
+    <value>Șterge {0}</value>
     <!-- Apple key: ios.selective.purgeCount -->
   </data>
   <data name="ios_selective_remaining" xml:space="preserve">
-    <value>%lld rămase în acest lot</value>
+    <value>{0} rămase în acest lot</value>
     <!-- Apple key: ios.selective.remaining -->
   </data>
   <data name="ios_tokens_stayOnDevice_sub" xml:space="preserve">
@@ -348,7 +348,7 @@
     <!-- Apple key: mac.bulk.byAccount -->
   </data>
   <data name="mac_bulk_favorites" xml:space="preserve">
-    <value>Șterge toate favoritele (%lld)</value>
+    <value>Șterge toate favoritele ({0})</value>
     <!-- Apple key: mac.bulk.favorites -->
   </data>
   <data name="mac_bulk_favoritesTarget" xml:space="preserve">
@@ -432,7 +432,7 @@
     <!-- Apple key: mac.purge.undoable -->
   </data>
   <data name="mac_refresh_all" xml:space="preserve">
-    <value>Reîncarcă toate conturile (%lld)</value>
+    <value>Reîncarcă toate conturile ({0})</value>
     <!-- Apple key: mac.refresh.all -->
   </data>
   <data name="mac_refresh_current" xml:space="preserve">
@@ -444,7 +444,7 @@
     <!-- Apple key: mac.refresh.pickOne -->
   </data>
   <data name="mac_refresh_toast_all" xml:space="preserve">
-    <value>%lld conturi reîncărcate</value>
+    <value>{0} conturi reîncărcate</value>
     <!-- Apple key: mac.refresh.toast.all -->
   </data>
   <data name="mac_refresh_toast_one" xml:space="preserve">
@@ -472,7 +472,7 @@
     <!-- Apple key: mac.selective.subtitle -->
   </data>
   <data name="mac_settings_apiAccountsCount" xml:space="preserve">
-    <value>Conturi API · %lld</value>
+    <value>Conturi API · {0}</value>
     <!-- Apple key: mac.settings.apiAccountsCount -->
   </data>
   <data name="mac_settings_feedback" xml:space="preserve">
@@ -480,7 +480,7 @@
     <!-- Apple key: mac.settings.feedback -->
   </data>
   <data name="mac_status_connected" xml:space="preserve">
-    <value>connected · api.cloudflare.com</value>
+    <value>conectat · api.cloudflare.com</value>
     <!-- Apple key: mac.status.connected -->
   </data>
   <data name="mac_status_keychain" xml:space="preserve">
@@ -596,7 +596,7 @@
     <!-- Apple key: purgeConfirm.body -->
   </data>
   <data name="purge_favorites_cta" xml:space="preserve">
-    <value>Șterge %lld favorite</value>
+    <value>Șterge {0} favorite</value>
     <!-- Apple key: purge.favorites.cta -->
   </data>
   <data name="purge_running" xml:space="preserve">
@@ -608,7 +608,7 @@
     <!-- Apple key: purge.success -->
   </data>
   <data name="purge_toast_bulk" xml:space="preserve">
-    <value>%1$lld șterse · %2$lld eșuate</value>
+    <value>{0} șterse · {1} eșuate</value>
     <!-- Apple key: purge.toast.bulk -->
   </data>
   <data name="purge_toast_single" xml:space="preserve">
@@ -624,7 +624,7 @@
     <!-- Apple key: selective.addUrl -->
   </data>
   <data name="selective_countToPurge" xml:space="preserve">
-    <value>%lld de șters</value>
+    <value>{0} de șters</value>
     <!-- Apple key: selective.countToPurge -->
   </data>
   <data name="selective_footerHosts" xml:space="preserve">
@@ -632,11 +632,11 @@
     <!-- Apple key: selective.footerHosts -->
   </data>
   <data name="selective_footerUrls" xml:space="preserve">
-    <value>Lipește până la 30 de URL-uri pe cerere. Le grupăm automat dacă sunt mai multe.</value>
+    <value>Lipește până la 100 de URL-uri pe cerere. Le grupăm automat dacă sunt mai multe.</value>
     <!-- Apple key: selective.footerUrls -->
   </data>
   <data name="selective_tagHosts" xml:space="preserve">
-    <value>Hosts</value>
+    <value>Gazde</value>
     <!-- Apple key: selective.tagHosts -->
   </data>
   <data name="selective_tagUrls" xml:space="preserve">
@@ -739,6 +739,12 @@
     <value>Zone</value>
     <!-- Apple key: sidebar.zones -->
   </data>
+  <data name="status_noInternet" xml:space="preserve">
+    <value>fără acces la internet</value>
+  </data>
+  <data name="status_offline" xml:space="preserve">
+    <value>offline · fără conexiune la rețea</value>
+  </data>
   <data name="tokenWizard_create_body" xml:space="preserve">
     <value>Deschidem Cloudflare cu permisiunile corecte preselectate. Copiază tokenul generat și revino aici.</value>
     <!-- Apple key: tokenWizard.create.body -->
@@ -780,7 +786,7 @@
     <!-- Apple key: tokenWizard.paste.title -->
   </data>
   <data name="tokenWizard_required_body" xml:space="preserve">
-    <value>Tokenul tău are nevoie de trei permisiuni: User → User Details → Read, Zone → Zone → Read și Zone → Cache Purge → Purge.</value>
+    <value>Tokenul tău are nevoie de două permisiuni: Zone → Zone → Read și Zone → Cache Purge → Purge.</value>
     <!-- Apple key: tokenWizard.required.body -->
   </data>
   <data name="tokenWizard_success_body" xml:space="preserve">
@@ -901,59 +907,59 @@
     <value>Fereastră</value>
   </data>
   <data name="settings_window_minimize" xml:space="preserve">
-    <value>Minimize to tray on close</value>
+    <value>Minimizează în zona de notificare la închidere</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_window_minimize_desc" xml:space="preserve">
-    <value>Closing hides the window; FlarePurge stays in the tray. Use Quit from the tray to exit fully.</value>
+    <value>Închiderea ascunde fereastra; FlarePurge rămâne în zona de notificare. Folosește Ieșire din zona de notificare pentru a închide complet.</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeAll" xml:space="preserve">
-    <value>Confirm before purging everything</value>
+    <value>Confirmă înainte de a șterge tot</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeAll_desc" xml:space="preserve">
-    <value>Ask for confirmation before flushing an entire zone's cache.</value>
+    <value>Cere confirmare înainte de a goli cache-ul unei zone întregi.</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeSelective" xml:space="preserve">
-    <value>Confirm before selective purge</value>
+    <value>Confirmă înainte de ștergerea selectivă</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeSelective_desc" xml:space="preserve">
-    <value>Ask for confirmation before purging specific URLs or hosts.</value>
+    <value>Cere confirmare înainte de a șterge URL-uri sau gazde anume.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zones_updatedRelative" xml:space="preserve">
-    <value>Zones updated {0}</value>
+    <value>Zone actualizate {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_justNow" xml:space="preserve">
-    <value>just now</value>
+    <value>chiar acum</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_secondsAgo" xml:space="preserve">
-    <value>{0}s ago</value>
+    <value>acum {0} s</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_minutesAgo" xml:space="preserve">
-    <value>{0}m ago</value>
+    <value>acum {0} min</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_hoursAgo" xml:space="preserve">
-    <value>{0}h ago</value>
+    <value>acum {0} h</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_daysAgo" xml:space="preserve">
-    <value>{0}d ago</value>
+    <value>acum {0} z</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_supportMenu" xml:space="preserve">
-    <value>Support</value>
+    <value>Asistență</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_webMenu" xml:space="preserve">
-    <value>Website</value>
+    <value>Site web</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_githubMenu" xml:space="preserve">
@@ -961,11 +967,11 @@
     <!-- TODO: translate -->
   </data>
   <data name="about_overline" xml:space="preserve">
-    <value>§ ABOUT</value>
+    <value>§ DESPRE</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_builtWith" xml:space="preserve">
-    <value>BUILT WITH</value>
+    <value>CONSTRUIT CU</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_backend" xml:space="preserve">
@@ -973,23 +979,23 @@
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_tracking" xml:space="preserve">
-    <value>TRACKING</value>
+    <value>URMĂRIRE</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_tokenStorage" xml:space="preserve">
-    <value>TOKEN STORAGE</value>
+    <value>STOCAREA TOKENURILOR</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_languages" xml:space="preserve">
-    <value>LANGUAGES</value>
+    <value>LIMBI</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_price" xml:space="preserve">
-    <value>PRICE</value>
+    <value>PREȚ</value>
     <!-- TODO: translate -->
   </data>
   <data name="editLabel_title" xml:space="preserve">
-    <value>Edit label</value>
+    <value>Editează eticheta</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_tokenHeader" xml:space="preserve">
@@ -997,87 +1003,87 @@
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelHeader" xml:space="preserve">
-    <value>Label (optional)</value>
+    <value>Etichetă (opțional)</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelFootnote" xml:space="preserve">
-    <value>Useful if you keep several accounts. If left blank, the name returned by Cloudflare is used.</value>
+    <value>Util dacă ai mai multe conturi. Dacă îl lași gol, se folosește numele returnat de Cloudflare.</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelPlaceholder" xml:space="preserve">
-    <value>e.g. Personal account, Client X…</value>
+    <value>de ex. Cont personal, Clientul X…</value>
     <!-- TODO: translate -->
   </data>
   <data name="status_refresh" xml:space="preserve">
-    <value>Refresh</value>
+    <value>Reîmprospătează</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_overline" xml:space="preserve">
-    <value>§ ZONES</value>
+    <value>§ ZONE</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_zonesSortedFmt" xml:space="preserve">
-    <value>{0} zones · A-Z order</value>
+    <value>{0} zone · ordine alfabetică</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_zonesSortedOne" xml:space="preserve">
-    <value>1 zone · A-Z order</value>
+    <value>1 zonă · ordine alfabetică</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_sortedOnly" xml:space="preserve">
-    <value>A-Z order</value>
+    <value>Ordine alfabetică</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_searchClear" xml:space="preserve">
-    <value>Clear search</value>
+    <value>Șterge căutarea</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_addToken" xml:space="preserve">
-    <value>Add a token</value>
+    <value>Adaugă un token</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_ctxFavourite" xml:space="preserve">
-    <value>Favourite</value>
+    <value>Favorit</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_ctxFavouriteTooltip" xml:space="preserve">
-    <value>Mark as favourite</value>
+    <value>Marchează ca favorit</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_purgeAccountFmt" xml:space="preserve">
-    <value>Purge {0} zones of {1}</value>
+    <value>Șterge {0} zone din {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_purgeAccountOne" xml:space="preserve">
-    <value>Purge 1 zone of {0}</value>
+    <value>Șterge 1 zonă din {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_filterPlaceholder" xml:space="preserve">
-    <value>Filter zones…</value>
+    <value>Filtrează zonele sau lipește un URL…</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_emptyTitle" xml:space="preserve">
-    <value>No zones</value>
+    <value>Nicio zonă</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_emptySubtitle" xml:space="preserve">
-    <value>This account has no zones registered in Cloudflare yet.</value>
+    <value>Acest cont nu are încă zone înregistrate în Cloudflare.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_searchEmpty" xml:space="preserve">
-    <value>No matches.</value>
+    <value>Niciun rezultat.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_zoneId" xml:space="preserve">
-    <value>ZONE ID</value>
+    <value>ID ZONĂ</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_account" xml:space="preserve">
-    <value>ACCOUNT</value>
+    <value>CONT</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_nameservers" xml:space="preserve">
-    <value>NAME SERVERS</value>
+    <value>SERVERE DE NUME</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_plan" xml:space="preserve">
@@ -1085,91 +1091,91 @@
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_added" xml:space="preserve">
-    <value>ADDED</value>
+    <value>ADĂUGAT</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_selectiveCtaArrow" xml:space="preserve">
-    <value>Choose targets →</value>
+    <value>Alege țintele →</value>
     <!-- TODO: translate -->
   </data>
   <data name="purgeConfirm_titleFmt" xml:space="preserve">
-    <value>Purge {0}?</value>
+    <value>Ștergi {0}?</value>
     <!-- TODO: translate -->
   </data>
   <data name="purgeConfirm_bodyLong" xml:space="preserve">
-    <value>This wipes this zone's entire Cloudflare cache. Visitors will hit the origin until the edge warms up again.</value>
+    <value>Șterge toată memoria cache Cloudflare a acestei zone. Vizitatorii vor ajunge la serverul de origine până când cache-ul de la margine se umple din nou.</value>
     <!-- TODO: translate -->
   </data>
   <data name="pill_undoable" xml:space="preserve">
-    <value>CANNOT BE UNDONE</value>
+    <value>NU POATE FI ANULAT</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_dialogTitleFmt" xml:space="preserve">
-    <value>Selective purge — {0}</value>
+    <value>Ștergere selectivă — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlHint" xml:space="preserve">
-    <value>One URL per line. The app auto-chunks into batches of 30.</value>
+    <value>Un URL pe linie. Aplicația le trimite în cereri de câte 100.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_hostHint" xml:space="preserve">
-    <value>One hostname per line. Cloudflare evicts everything cached under each.</value>
+    <value>Un nume de gazdă pe rând. Cloudflare elimină tot ce este în cache pentru fiecare.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlsEmptyError" xml:space="preserve">
-    <value>No URLs entered.</value>
+    <value>Nu ai introdus niciun URL.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_hostsEmptyError" xml:space="preserve">
-    <value>No hosts entered.</value>
+    <value>Nu ai introdus nicio gazdă.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successUrlsFmt" xml:space="preserve">
-    <value>Queued purge of {0} URLs. ID: {1}</value>
+    <value>Ștergerea a {0} URL-uri a fost pusă în coadă. ID: {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successUrlOne" xml:space="preserve">
-    <value>Queued purge of 1 URL. ID: {0}</value>
+    <value>Ștergerea a 1 URL a fost pusă în coadă. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successHostsFmt" xml:space="preserve">
-    <value>Queued host purge. ID: {0}</value>
+    <value>Ștergerea gazdelor a fost pusă în coadă. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_partialFailFmt" xml:space="preserve">
-    <value>{0}/{1} batches OK. {2}</value>
+    <value>{0}/{1} loturi reușite. {2}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_partialDefaultErr" xml:space="preserve">
-    <value>Some batches failed.</value>
+    <value>Unele loturi au eșuat.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_purgeCta" xml:space="preserve">
-    <value>Purge</value>
+    <value>Șterge</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlCounterFmt" xml:space="preserve">
-    <value>{0} / 30</value>
+    <value>{0} / 100</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_dialogTitle" xml:space="preserve">
-    <value>Purge history (session)</value>
+    <value>Istoric ștergeri</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_clearCta" xml:space="preserve">
-    <value>Clear</value>
+    <value>Golește</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_sessionEmpty" xml:space="preserve">
-    <value>No purges this session.</value>
+    <value>Nicio ștergere deocamdată.</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryEverythingFmt" xml:space="preserve">
-    <value>Everything — {0}</value>
+    <value>Tot — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryUrlsFmt" xml:space="preserve">
-    <value>{0} URLs — {1}</value>
+    <value>{0} URL-uri — {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryUrlOneFmt" xml:space="preserve">
@@ -1177,115 +1183,124 @@
     <!-- TODO: translate -->
   </data>
   <data name="history_entryHostsFmt" xml:space="preserve">
-    <value>{0} hosts — {1}</value>
+    <value>{0} gazde — {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryHostOneFmt" xml:space="preserve">
-    <value>1 host — {0}</value>
+    <value>1 gazdă — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryBulkFavsFmt" xml:space="preserve">
-    <value>Bulk favourites ({0})</value>
+    <value>Favorite în masă ({0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryBulkAccountFmt" xml:space="preserve">
-    <value>Account {0} ({1} zones)</value>
+    <value>Contul {0} ({1} zone)</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_dialogTitle" xml:space="preserve">
-    <value>Bulk purge</value>
+    <value>Ștergere în masă</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsFmt" xml:space="preserve">
-    <value>Purge {0} favourites?</value>
+    <value>Ștergi {0} favorite?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavOne" xml:space="preserve">
-    <value>Purge 1 favourite?</value>
+    <value>Ștergi 1 favorit?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsBody" xml:space="preserve">
-    <value>This wipes the entire Cloudflare cache for each favourite. Runs up to 8 in parallel.</value>
+    <value>Șterge toată memoria cache Cloudflare a fiecărui favorit. Până la 8 în paralel.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsCta" xml:space="preserve">
-    <value>Purge favourites</value>
+    <value>Șterge favoritele</value>
     <!-- TODO: translate -->
   </data>
+  <data name="tray_purgeFavsAllAccountsFmt" xml:space="preserve">
+    <value>Șterge {0} favorite din toate conturile</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsFmt" xml:space="preserve">
+    <value>Ștergi {0} favorite din toate conturile?</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsBody" xml:space="preserve">
+    <value>Șterge toată memoria cache Cloudflare a fiecărui favorit din toate conturile, fiecare prin propriul cont. Până la 8 în paralel.</value>
+  </data>
   <data name="bulk_confirmAccountFmt" xml:space="preserve">
-    <value>Purge {0} zones of {1}?</value>
+    <value>Ștergi {0} zone din {1}?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountOne" xml:space="preserve">
-    <value>Purge 1 zone of {0}?</value>
+    <value>Ștergi 1 zonă din {0}?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountBody" xml:space="preserve">
-    <value>This wipes the entire Cloudflare cache for each zone of this account. Runs up to 8 in parallel.</value>
+    <value>Șterge toată memoria cache Cloudflare a fiecărei zone din acest cont. Până la 8 în paralel.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountCta" xml:space="preserve">
-    <value>Purge account</value>
+    <value>Șterge contul</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressFavsFmt" xml:space="preserve">
-    <value>Purging {0} favourites…</value>
+    <value>Se șterg {0} favorite…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressFavOne" xml:space="preserve">
-    <value>Purging 1 favourite…</value>
+    <value>Se șterge 1 favorit…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressAccountFmt" xml:space="preserve">
-    <value>Purging {0} zones of {1}…</value>
+    <value>Se șterg {0} zone din {1}…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullFmt" xml:space="preserve">
-    <value>{0} favourites purged</value>
+    <value>{0} favorite șterse</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullOne" xml:space="preserve">
-    <value>1 favourite purged</value>
+    <value>1 favorit șters</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullBody" xml:space="preserve">
-    <value>All purges finished successfully.</value>
+    <value>Toate ștergerile s-au încheiat cu succes.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryPartialFmt" xml:space="preserve">
-    <value>{0}/{1} purges completed</value>
+    <value>{0}/{1} ștergeri finalizate</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryErrorsHeader" xml:space="preserve">
-    <value>Errors:</value>
+    <value>Erori:</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryMoreErrorsFmt" xml:space="preserve">
-    <value>(+{0} more)</value>
+    <value>(+încă {0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFailuresFmt" xml:space="preserve">
-    <value>{0}/{1} failed</value>
+    <value>{0}/{1} au eșuat</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_singleSuccessFmt" xml:space="preserve">
-    <value>{0} purged</value>
+    <value>{0} a fost șters</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_singleFailedFmt" xml:space="preserve">
-    <value>Could not purge {0}</value>
+    <value>Nu s-a putut șterge {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_queuedIdFmt" xml:space="preserve">
-    <value>Purge queued. ID: {0}</value>
+    <value>Ștergere pusă în coadă. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="progress_purgingFmt" xml:space="preserve">
-    <value>Purging {0}…</value>
+    <value>Se șterge {0}…</value>
     <!-- TODO: translate -->
   </data>
   <data name="progress_inProgress" xml:space="preserve">
-    <value>In progress</value>
+    <value>În curs</value>
     <!-- TODO: translate -->
   </data>
   <data name="action_ok" xml:space="preserve">
@@ -1293,55 +1308,55 @@
     <!-- TODO: translate -->
   </data>
   <data name="tray_openApp" xml:space="preserve">
-    <value>Open FlarePurge</value>
+    <value>Deschide FlarePurge</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_quit" xml:space="preserve">
-    <value>Quit</value>
+    <value>Ieșire</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_purgeFmt" xml:space="preserve">
-    <value>Purge {0}</value>
+    <value>Șterge {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_purgeAllFmt" xml:space="preserve">
-    <value>Purge all ({0})</value>
+    <value>Șterge tot ({0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="allAccounts_filter" xml:space="preserve">
-    <value>All accounts</value>
+    <value>Toate conturile</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_accountsHeader" xml:space="preserve">
-    <value>ACCOUNTS</value>
+    <value>CONTURI</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_favouritesHeader" xml:space="preserve">
-    <value>FAVOURITES</value>
+    <value>FAVORITE</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonFavsPurgedTitle" xml:space="preserve">
-    <value>Favourites purged</value>
+    <value>Favoritele au fost șterse</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPurgedTitleFmt" xml:space="preserve">
-    <value>{0} purged</value>
+    <value>{0} a fost șters</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonFailedTitleFmt" xml:space="preserve">
-    <value>{0} purge failed</value>
+    <value>Ștergerea {0} a eșuat</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPartialBodyFmt" xml:space="preserve">
-    <value>{0}/{1} succeeded</value>
+    <value>{0}/{1} reușite</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonBulkOkFmt" xml:space="preserve">
-    <value>{0} purges completed</value>
+    <value>{0} ștergeri finalizate</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonBulkOkOne" xml:space="preserve">
-    <value>1 purge completed</value>
+    <value>1 ștergere finalizată</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPurgeIdFmt" xml:space="preserve">
@@ -1349,79 +1364,229 @@
     <!-- TODO: translate -->
   </data>
   <data name="history_bulkFavsLabel" xml:space="preserve">
-    <value>Favourites</value>
+    <value>Favorite</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unexpected_title" xml:space="preserve">
-    <value>Something went wrong</value>
+    <value>Ceva nu a mers bine</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unexpected_body" xml:space="preserve">
-    <value>An unexpected error occurred. The action was cancelled and the details were logged. Please try again.</value>
+    <value>A apărut o eroare neașteptată. Acțiunea a fost anulată, iar detaliile au fost înregistrate. Încearcă din nou.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_invalid" xml:space="preserve">
-    <value>Your API token is invalid. Add a valid token to continue.</value>
+    <value>Tokenul tău API nu este valid sau a fost revocat. Adaugă un token valid pentru a continua.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_expired" xml:space="preserve">
-    <value>Your API token has expired. Add a new token.</value>
+    <value>Tokenul tău API a expirat. Adaugă un token nou.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_revoked" xml:space="preserve">
-    <value>Your API token was revoked. Add a new token.</value>
+    <value>Tokenul tău API este dezactivat în Cloudflare. Reactivează-l acolo sau adaugă un token nou.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_forbidden_missingScope" xml:space="preserve">
-    <value>Your token is missing a required permission: {0}.</value>
+    <value>Tokenului tău îi lipsește o permisiune necesară: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_forbidden_generic" xml:space="preserve">
-    <value>Your token doesn't have permission for this action.</value>
+    <value>Tokenul tău nu are permisiunea pentru această acțiune.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_rateLimited_withRetry" xml:space="preserve">
-    <value>Rate limited by Cloudflare. Try again in {0}s.</value>
+    <value>Cloudflare a limitat numărul de cereri. Încearcă din nou peste {0} s.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_rateLimited_generic" xml:space="preserve">
-    <value>Rate limited by Cloudflare. Try again shortly.</value>
+    <value>Cloudflare a limitat numărul de cereri. Încearcă din nou peste puțin timp.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_notFound" xml:space="preserve">
-    <value>Not found: {0}.</value>
+    <value>Nu a fost găsit: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_networkUnavailable" xml:space="preserve">
-    <value>No network connection. Check your internet and try again.</value>
+    <value>Nu există conexiune la rețea. Verifică internetul și încearcă din nou.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_timeout" xml:space="preserve">
-    <value>The request timed out. Try again.</value>
+    <value>Cererea a expirat. Încearcă din nou.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_certPinning" xml:space="preserve">
-    <value>Secure connection check failed. Update FlarePurge and try again.</value>
+    <value>Verificarea conexiunii securizate a eșuat. Actualizează FlarePurge și încearcă din nou.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_decoding" xml:space="preserve">
-    <value>Couldn't read Cloudflare's response ({0}).</value>
+    <value>Răspunsul Cloudflare nu a putut fi citit ({0}).</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_server_withMessage" xml:space="preserve">
-    <value>Cloudflare server error: {0}.</value>
+    <value>Eroare de server Cloudflare: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_server" xml:space="preserve">
-    <value>Cloudflare had a server error. Try again later.</value>
+    <value>Cloudflare a avut o eroare de server. Încearcă din nou mai târziu.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_cancelled" xml:space="preserve">
-    <value>The operation was cancelled.</value>
+    <value>Operațiunea a fost anulată.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unknown" xml:space="preserve">
-    <value>Something went wrong ({0}).</value>
+    <value>Ceva nu a mers bine ({0}).</value>
     <!-- TODO: translate -->
+  </data>
+  <data name="killSwitch_overline" xml:space="preserve">
+    <value>§ INDISPONIBIL</value>
+  </data>
+  <data name="killSwitch_title" xml:space="preserve">
+    <value>FlarePurge este dezactivat temporar</value>
+  </data>
+  <data name="killSwitch_body" xml:space="preserve">
+    <value>Am întrerupt aplicația cât timp rezolvăm o problemă. Deschide-o din nou mai târziu; noutățile vor fi publicate pe flarepurge.com.</value>
+  </data>
+  <data name="error_serviceDisabled" xml:space="preserve">
+    <value>FlarePurge este dezactivat temporar, așa că golirile sunt în pauză. Vezi flarepurge.com pentru noutăți.</value>
+  </data>
+  <data name="error_tokenFormat" xml:space="preserve">
+    <value>Tokenul conține caractere nepermise, de exemplu un spațiu sau un rând nou la mijloc. Copiază-l din nou din Cloudflare și lipește-l aici.</value>
+  </data>
+  <data name="shell_emptyOverline" xml:space="preserve">
+    <value>§ GATA</value>
+  </data>
+  <data name="shell_emptyTitle" xml:space="preserve">
+    <value>Alege o zonă pentru a o goli</value>
+  </data>
+  <data name="shell_emptyBody" xml:space="preserve">
+    <value>Selectează o zonă din listă pentru a goli tot cache-ul ei sau doar unele URL-uri ori gazde.</value>
+  </data>
+  <data name="settings_overline" xml:space="preserve">
+    <value>§ SETĂRI</value>
+  </data>
+  <data name="accounts_signOut" xml:space="preserve">
+    <value>Deconectează-te</value>
+  </data>
+  <data name="accounts_footerWindows" xml:space="preserve">
+    <value>Fiecare cheie API poate acoperi unul sau mai multe conturi Cloudflare. Selecteaz-o în bara laterală pentru a comuta la ea.</value>
+  </data>
+  <data name="accounts_signOutConfirmTitleFmt" xml:space="preserve">
+    <value>Te deconectezi de la „{0}”?</value>
+  </data>
+  <data name="accounts_signOutConfirmBody" xml:space="preserve">
+    <value>Tokenul, zonele salvate și favoritele sunt șterse de pe acest dispozitiv. Pentru a o folosi din nou va trebui să lipești tokenul din nou.</value>
+  </data>
+  <data name="bulk_progressCountFmt" xml:space="preserve">
+    <value>{0} din {1}</value>
+  </data>
+  <data name="bulk_summaryCancelledTitle" xml:space="preserve">
+    <value>Golire anulată</value>
+  </data>
+  <data name="bulk_summaryCancelledFmt" xml:space="preserve">
+    <value>Golite: {0} · Eșuate: {1} · Netrimise: {2}</value>
+  </data>
+  <data name="zoneList_unfavourite" xml:space="preserve">
+    <value>Elimină din favorite</value>
+  </data>
+  <data name="rateLimit_waitingFmt" xml:space="preserve">
+    <value>S-a atins limita de ștergeri Cloudflare. Se reia în {0} s…</value>
+  </data>
+  <data name="rateLimit_waitingRequestFmt" xml:space="preserve">
+    <value>S-a atins limita de ștergeri Cloudflare. Se așteaptă {0} s înainte de cererea {1} din {2}…</value>
+  </data>
+  <data name="rateLimit_hint" xml:space="preserve">
+    <value>Cloudflare limitează ștergerile pe minut ale fiecărui cont. FlarePurge așteaptă și continuă singur; poți anula.</value>
+  </data>
+  <data name="rateLimit_cancelled" xml:space="preserve">
+    <value>Ștergere anulată. Nu s-a mai trimis nimic.</value>
+  </data>
+  <data name="selective_pendingKeptFmt" xml:space="preserve">
+    <value>{0} elemente nu au fost șterse. Au rămas în casetă ca să le poți trimite din nou.</value>
+  </data>
+  <data name="selective_urlsOutsideZoneFmt" xml:space="preserve">
+    <value>{0} dintre aceste URL-uri nu sunt din {1}, deci această zonă nu le poate șterge (de exemplu {2}).</value>
+  </data>
+  <data name="tray_waitingTooltipFmt" xml:space="preserve">
+    <value>FlarePurge · se așteaptă limita Cloudflare ({0} s)</value>
+  </data>
+  <data name="tray_waitingBalloonTitle" xml:space="preserve">
+    <value>Se așteaptă limita Cloudflare</value>
+  </data>
+  <data name="tray_waitingBalloonBodyFmt" xml:space="preserve">
+    <value>Ștergerea se reia singură în {0} s. O poți anula din meniul din zona de notificare.</value>
+  </data>
+  <data name="tray_cancelWaiting" xml:space="preserve">
+    <value>Anulează ștergerea în așteptare</value>
+  </data>
+  <data name="devMode_badge" xml:space="preserve">
+    <value>Mod dezvoltare</value>
+  </data>
+  <data name="devMode_a11yFmt" xml:space="preserve">
+    <value>Development Mode activ, mai sunt {0}</value>
+  </data>
+  <data name="devMode_titleFmt" xml:space="preserve">
+    <value>Development Mode activ · mai sunt {0}</value>
+  </data>
+  <data name="devMode_body" xml:space="preserve">
+    <value>Cloudflare ocolește memoria cache a acestei zone, așa că vizitatorii primesc conținutul direct de pe serverul de origine. O ștergere nu schimbă nimic până nu se termină Development Mode (se oprește singur după 3 ore).</value>
+  </data>
+  <data name="duration_hoursMinutesFmt" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="duration_minutesFmt" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="duration_underMinute" xml:space="preserve">
+    <value>mai puțin de un minut</value>
+  </data>
+  <data name="zoneList_urlMatchFmt" xml:space="preserve">
+    <value>{0} aparține zonei {1}.</value>
+  </data>
+  <data name="zoneList_urlMatchOtherAccountFmt" xml:space="preserve">
+    <value>{0} aparține zonei {1}, din contul {2}.</value>
+  </data>
+  <data name="zoneList_urlOpenZone" xml:space="preserve">
+    <value>Deschide zona</value>
+  </data>
+  <data name="zoneList_urlPurgeUrl" xml:space="preserve">
+    <value>Șterge acest URL…</value>
+  </data>
+  <data name="zoneList_urlNoMatchFmt" xml:space="preserve">
+    <value>Nicio zonă din conturile tale nu corespunde cu {0}.</value>
+  </data>
+  <data name="zoneDetail_openInCloudflare" xml:space="preserve">
+    <value>Deschide în Cloudflare</value>
+  </data>
+  <data name="zoneDetail_openInCloudflareHint" xml:space="preserve">
+    <value>Deschide setările cache ale acestei zone în panoul Cloudflare, în browser.</value>
+  </data>
+  <data name="deepLink_invalidTitle" xml:space="preserve">
+    <value>Link nerecunoscut</value>
+  </data>
+  <data name="deepLink_invalidBody" xml:space="preserve">
+    <value>FlarePurge nu recunoaște acest link, așa că nu a făcut nimic.</value>
+  </data>
+  <data name="deepLink_notFoundTitle" xml:space="preserve">
+    <value>Zona nu a fost găsită</value>
+  </data>
+  <data name="deepLink_zoneNotFoundBody" xml:space="preserve">
+    <value>Niciunul dintre conturile tale nu are această zonă. Deschide contul căruia îi aparține și încearcă din nou.</value>
+  </data>
+  <data name="deepLink_urlNoZoneFmt" xml:space="preserve">
+    <value>Niciuna dintre zonele tale nu conține {0}.</value>
+  </data>
+  <data name="history_sourceTray" xml:space="preserve">
+    <value>din zona de notificare</value>
+  </data>
+  <data name="history_sourceLink" xml:space="preserve">
+    <value>dintr-un link</value>
+  </data>
+  <data name="history_sourceShare" xml:space="preserve">
+    <value>din Partajare</value>
+  </data>
+  <data name="history_sourceJumpList" xml:space="preserve">
+    <value>din Jump List</value>
   </data>
 </root>

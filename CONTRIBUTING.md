@@ -73,8 +73,16 @@ Open an issue with: what you did, what you expected, what happened, your Windows
 
 ## Security
 
-Found a security issue? Please **do not** open a public issue. Email the maintainer privately instead. API tokens, cert pinning, and credential storage are the sensitive areas.
+Found a security issue? Please **do not** open a public issue. Report it privately through GitHub's **Security → Report a vulnerability** on this repository, as described in [SECURITY.md](SECURITY.md). API tokens, cert pinning, and credential storage are the sensitive areas.
+
+## Edition interface
+
+`src/FlarePurge.Core/Edition/` is the seam between the app and its edition module; this
+repository links the free stub in `src/FlarePurge.EditionStub/`. Changes to that interface
+are welcome as long as the stub keeps building and nothing edition-specific (purchase code,
+store SDKs, prices, product IDs) enters this repository.
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
+By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE)
+(*inbound = outbound*), and that they may also ship in the store builds of FlarePurge.

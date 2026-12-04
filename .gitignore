@@ -41,9 +41,6 @@ project.fragment.lock.json
 artifacts/
 .nuget/
 
-# Claude Code per-workspace state
-.claude/
-
 # JetBrains / Rider
 .idea/
 *.DotSettings.user

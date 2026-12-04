@@ -111,6 +111,22 @@ public class CloudflareApiErrorTests : IDisposable
         => new CloudflareApiError.Cancelled().UserMessage.Should().Be("error.cancelled");
 
     [Fact]
+    public void UserMessage_ServiceDisabled_UsesKey()
+        => new CloudflareApiError.ServiceDisabled().UserMessage.Should().Be("error.serviceDisabled");
+
+    [Fact]
+    public void UserMessage_InvalidTokenFormat_UsesKey()
+        => new CloudflareApiError.InvalidTokenFormat().UserMessage.Should().Be("error.tokenFormat");
+
+    [Fact]
+    public void ServiceDisabled_IsNotRetriable_AndHasNoRecovery()
+    {
+        var error = new CloudflareApiError.ServiceDisabled();
+        error.IsRetriable.Should().BeFalse();
+        error.Recovery.Should().Be(RecoveryAction.None);
+    }
+
+    [Fact]
     public void UserMessage_Unknown_FormatsDetail()
     {
         Localizer.SetResolver(key => key == "error.unknown" ? "??? {0}" : key);

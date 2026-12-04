@@ -72,11 +72,11 @@
     <!-- Apple key: accountPurge.confirmBody -->
   </data>
   <data name="accountPurge_confirmCTA" xml:space="preserve">
-    <value>Purge %lld zones</value>
+    <value>Purge {0} zones</value>
     <!-- Apple key: accountPurge.confirmCTA -->
   </data>
   <data name="accountPurge_confirmTitle" xml:space="preserve">
-    <value>Purge cache for %lld zones in {0}?</value>
+    <value>Purge cache for {1} zones in {0}?</value>
     <!-- Apple key: accountPurge.confirmTitle -->
   </data>
   <data name="accountPurge_menuMany" xml:space="preserve">
@@ -104,7 +104,7 @@
     <!-- Apple key: accounts.addFirst -->
   </data>
   <data name="accounts_defaultLabel" xml:space="preserve">
-    <value>API key %lld</value>
+    <value>API key {0}</value>
     <!-- Apple key: accounts.defaultLabel -->
   </data>
   <data name="accounts_footer" xml:space="preserve">
@@ -224,23 +224,23 @@
     <!-- Apple key: ios.recent.everything -->
   </data>
   <data name="ios_recent_hosts" xml:space="preserve">
-    <value>%lld hosts</value>
+    <value>{0} hosts</value>
     <!-- Apple key: ios.recent.hosts -->
   </data>
   <data name="ios_recent_urls" xml:space="preserve">
-    <value>%lld URLs</value>
+    <value>{0} URLs</value>
     <!-- Apple key: ios.recent.urls -->
   </data>
   <data name="ios_selective_hint" xml:space="preserve">
-    <value>Paste up to 30 URLs. We batch automatically if more.</value>
+    <value>Paste up to 100 URLs. We batch automatically if more.</value>
     <!-- Apple key: ios.selective.hint -->
   </data>
   <data name="ios_selective_purgeCount" xml:space="preserve">
-    <value>Purge %lld</value>
+    <value>Purge {0}</value>
     <!-- Apple key: ios.selective.purgeCount -->
   </data>
   <data name="ios_selective_remaining" xml:space="preserve">
-    <value>%lld remaining in this batch</value>
+    <value>{0} remaining in this batch</value>
     <!-- Apple key: ios.selective.remaining -->
   </data>
   <data name="ios_tokens_stayOnDevice_sub" xml:space="preserve">
@@ -348,7 +348,7 @@
     <!-- Apple key: mac.bulk.byAccount -->
   </data>
   <data name="mac_bulk_favorites" xml:space="preserve">
-    <value>Purge all favorites (%lld)</value>
+    <value>Purge all favorites ({0})</value>
     <!-- Apple key: mac.bulk.favorites -->
   </data>
   <data name="mac_bulk_favoritesTarget" xml:space="preserve">
@@ -432,7 +432,7 @@
     <!-- Apple key: mac.purge.undoable -->
   </data>
   <data name="mac_refresh_all" xml:space="preserve">
-    <value>Reload all accounts (%lld)</value>
+    <value>Reload all accounts ({0})</value>
     <!-- Apple key: mac.refresh.all -->
   </data>
   <data name="mac_refresh_current" xml:space="preserve">
@@ -444,7 +444,7 @@
     <!-- Apple key: mac.refresh.pickOne -->
   </data>
   <data name="mac_refresh_toast_all" xml:space="preserve">
-    <value>Reloaded %lld accounts</value>
+    <value>Reloaded {0} accounts</value>
     <!-- Apple key: mac.refresh.toast.all -->
   </data>
   <data name="mac_refresh_toast_one" xml:space="preserve">
@@ -472,7 +472,7 @@
     <!-- Apple key: mac.selective.subtitle -->
   </data>
   <data name="mac_settings_apiAccountsCount" xml:space="preserve">
-    <value>API Accounts · %lld</value>
+    <value>API Accounts · {0}</value>
     <!-- Apple key: mac.settings.apiAccountsCount -->
   </data>
   <data name="mac_settings_feedback" xml:space="preserve">
@@ -596,7 +596,7 @@
     <!-- Apple key: purgeConfirm.body -->
   </data>
   <data name="purge_favorites_cta" xml:space="preserve">
-    <value>Purge %lld favorites</value>
+    <value>Purge {0} favorites</value>
     <!-- Apple key: purge.favorites.cta -->
   </data>
   <data name="purge_running" xml:space="preserve">
@@ -608,7 +608,7 @@
     <!-- Apple key: purge.success -->
   </data>
   <data name="purge_toast_bulk" xml:space="preserve">
-    <value>%1$lld purged · %2$lld failed</value>
+    <value>{0} purged · {1} failed</value>
     <!-- Apple key: purge.toast.bulk -->
   </data>
   <data name="purge_toast_single" xml:space="preserve">
@@ -624,7 +624,7 @@
     <!-- Apple key: selective.addUrl -->
   </data>
   <data name="selective_countToPurge" xml:space="preserve">
-    <value>%lld to purge</value>
+    <value>{0} to purge</value>
     <!-- Apple key: selective.countToPurge -->
   </data>
   <data name="selective_footerHosts" xml:space="preserve">
@@ -632,7 +632,7 @@
     <!-- Apple key: selective.footerHosts -->
   </data>
   <data name="selective_footerUrls" xml:space="preserve">
-    <value>Paste up to 30 URLs per request. We batch automatically if more.</value>
+    <value>Paste up to 100 URLs per request. We batch automatically if more.</value>
     <!-- Apple key: selective.footerUrls -->
   </data>
   <data name="selective_tagHosts" xml:space="preserve">
@@ -739,6 +739,12 @@
     <value>Zones</value>
     <!-- Apple key: sidebar.zones -->
   </data>
+  <data name="status_noInternet" xml:space="preserve">
+    <value>no internet access</value>
+  </data>
+  <data name="status_offline" xml:space="preserve">
+    <value>offline · no network connection</value>
+  </data>
   <data name="tokenWizard_create_body" xml:space="preserve">
     <value>We'll open Cloudflare with the right permissions pre-selected. Copy the token it generates, then come back here.</value>
     <!-- Apple key: tokenWizard.create.body -->
@@ -780,7 +786,7 @@
     <!-- Apple key: tokenWizard.paste.title -->
   </data>
   <data name="tokenWizard_required_body" xml:space="preserve">
-    <value>Your token needs three permissions: User → User Details → Read, Zone → Zone → Read, and Zone → Cache Purge → Purge.</value>
+    <value>Your token needs two permissions: Zone → Zone → Read and Zone → Cache Purge → Purge.</value>
     <!-- Apple key: tokenWizard.required.body -->
   </data>
   <data name="tokenWizard_success_body" xml:space="preserve">
@@ -1015,7 +1021,7 @@
     <value>Purge 1 zone of {0}</value>
   </data>
   <data name="zoneList_filterPlaceholder" xml:space="preserve">
-    <value>Filter zones…</value>
+    <value>Filter zones or paste a URL…</value>
   </data>
   <data name="zoneList_emptyTitle" xml:space="preserve">
     <value>No zones</value>
@@ -1057,7 +1063,7 @@
     <value>Selective purge — {0}</value>
   </data>
   <data name="selective_urlHint" xml:space="preserve">
-    <value>One URL per line. The app auto-chunks into batches of 30.</value>
+    <value>One URL per line. The app sends them in requests of 100.</value>
   </data>
   <data name="selective_hostHint" xml:space="preserve">
     <value>One hostname per line. Cloudflare evicts everything cached under each.</value>
@@ -1087,16 +1093,16 @@
     <value>Purge</value>
   </data>
   <data name="selective_urlCounterFmt" xml:space="preserve">
-    <value>{0} / 30</value>
+    <value>{0} / 100</value>
   </data>
   <data name="history_dialogTitle" xml:space="preserve">
-    <value>Purge history (session)</value>
+    <value>Purge history</value>
   </data>
   <data name="history_clearCta" xml:space="preserve">
     <value>Clear</value>
   </data>
   <data name="history_sessionEmpty" xml:space="preserve">
-    <value>No purges this session.</value>
+    <value>No purges yet.</value>
   </data>
   <data name="history_entryEverythingFmt" xml:space="preserve">
     <value>Everything — {0}</value>
@@ -1133,6 +1139,15 @@
   </data>
   <data name="bulk_confirmFavsCta" xml:space="preserve">
     <value>Purge favourites</value>
+  </data>
+  <data name="tray_purgeFavsAllAccountsFmt" xml:space="preserve">
+    <value>Purge {0} favourites from all accounts</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsFmt" xml:space="preserve">
+    <value>Purge {0} favourites from all accounts?</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsBody" xml:space="preserve">
+    <value>This wipes the entire Cloudflare cache for each favourite in every account, each through its own account. Runs up to 8 in parallel.</value>
   </data>
   <data name="bulk_confirmAccountFmt" xml:space="preserve">
     <value>Purge {0} zones of {1}?</value>
@@ -1246,13 +1261,13 @@
     <value>An unexpected error occurred. The action was cancelled and the details were logged. Please try again.</value>
   </data>
   <data name="error_unauthorized_invalid" xml:space="preserve">
-    <value>Your API token is invalid. Add a valid token to continue.</value>
+    <value>Your API token is invalid or has been revoked. Add a valid token to continue.</value>
   </data>
   <data name="error_unauthorized_expired" xml:space="preserve">
     <value>Your API token has expired. Add a new token.</value>
   </data>
   <data name="error_unauthorized_revoked" xml:space="preserve">
-    <value>Your API token was revoked. Add a new token.</value>
+    <value>Your API token is disabled in Cloudflare. Turn it back on there or add a new token.</value>
   </data>
   <data name="error_forbidden_missingScope" xml:space="preserve">
     <value>Your token is missing a required permission: {0}.</value>
@@ -1292,5 +1307,155 @@
   </data>
   <data name="error_unknown" xml:space="preserve">
     <value>Something went wrong ({0}).</value>
+  </data>
+  <data name="killSwitch_overline" xml:space="preserve">
+    <value>§ OUT OF SERVICE</value>
+  </data>
+  <data name="killSwitch_title" xml:space="preserve">
+    <value>FlarePurge is temporarily disabled</value>
+  </data>
+  <data name="killSwitch_body" xml:space="preserve">
+    <value>We've paused the app while we fix a problem. Open it again later; any news will be posted on flarepurge.com.</value>
+  </data>
+  <data name="error_serviceDisabled" xml:space="preserve">
+    <value>FlarePurge is temporarily disabled, so purging is paused. Check flarepurge.com for news.</value>
+  </data>
+  <data name="error_tokenFormat" xml:space="preserve">
+    <value>This token contains characters that aren't allowed, such as a space or line break in the middle. Copy it again from Cloudflare and paste it here.</value>
+  </data>
+  <data name="shell_emptyOverline" xml:space="preserve">
+    <value>§ READY</value>
+  </data>
+  <data name="shell_emptyTitle" xml:space="preserve">
+    <value>Choose a zone to purge it</value>
+  </data>
+  <data name="shell_emptyBody" xml:space="preserve">
+    <value>Select a zone in the list to purge its whole cache, or only some URLs or hosts.</value>
+  </data>
+  <data name="settings_overline" xml:space="preserve">
+    <value>§ SETTINGS</value>
+  </data>
+  <data name="accounts_signOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="accounts_footerWindows" xml:space="preserve">
+    <value>Each API key can cover one or more Cloudflare accounts. Select a key in the sidebar to switch to it.</value>
+  </data>
+  <data name="accounts_signOutConfirmTitleFmt" xml:space="preserve">
+    <value>Sign out of “{0}”?</value>
+  </data>
+  <data name="accounts_signOutConfirmBody" xml:space="preserve">
+    <value>Its token, saved zones and favourites are deleted from this device. To use it again you'll have to paste the token again.</value>
+  </data>
+  <data name="bulk_progressCountFmt" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="bulk_summaryCancelledTitle" xml:space="preserve">
+    <value>Purge cancelled</value>
+  </data>
+  <data name="bulk_summaryCancelledFmt" xml:space="preserve">
+    <value>Purged: {0} · Failed: {1} · Not sent: {2}</value>
+  </data>
+  <data name="zoneList_unfavourite" xml:space="preserve">
+    <value>Remove from favourites</value>
+  </data>
+  <data name="rateLimit_waitingFmt" xml:space="preserve">
+    <value>Cloudflare’s purge limit reached. Resuming in {0} s…</value>
+  </data>
+  <data name="rateLimit_waitingRequestFmt" xml:space="preserve">
+    <value>Cloudflare’s purge limit reached. Waiting {0} s before request {1} of {2}…</value>
+  </data>
+  <data name="rateLimit_hint" xml:space="preserve">
+    <value>Cloudflare limits how many purges each account can send per minute. FlarePurge waits and carries on by itself; you can cancel.</value>
+  </data>
+  <data name="rateLimit_cancelled" xml:space="preserve">
+    <value>Purge cancelled. Nothing else was sent.</value>
+  </data>
+  <data name="selective_pendingKeptFmt" xml:space="preserve">
+    <value>{0} items were not purged. They are still in the box so you can send them again.</value>
+  </data>
+  <data name="selective_urlsOutsideZoneFmt" xml:space="preserve">
+    <value>{0} of these URLs are not in {1}, so this zone can’t purge them (for example {2}).</value>
+  </data>
+  <data name="tray_waitingTooltipFmt" xml:space="preserve">
+    <value>FlarePurge · waiting for Cloudflare’s limit ({0} s)</value>
+  </data>
+  <data name="tray_waitingBalloonTitle" xml:space="preserve">
+    <value>Waiting for Cloudflare’s limit</value>
+  </data>
+  <data name="tray_waitingBalloonBodyFmt" xml:space="preserve">
+    <value>The purge resumes by itself in {0} s. You can cancel it from the tray menu.</value>
+  </data>
+  <data name="tray_cancelWaiting" xml:space="preserve">
+    <value>Cancel the waiting purge</value>
+  </data>
+  <data name="devMode_badge" xml:space="preserve">
+    <value>Dev Mode</value>
+  </data>
+  <data name="devMode_a11yFmt" xml:space="preserve">
+    <value>Development Mode on, {0} left</value>
+  </data>
+  <data name="devMode_titleFmt" xml:space="preserve">
+    <value>Development Mode on · {0} left</value>
+  </data>
+  <data name="devMode_body" xml:space="preserve">
+    <value>Cloudflare is bypassing the cache for this zone, so visitors get your content straight from the origin server. A purge changes nothing until Development Mode ends (it switches off by itself after 3 hours).</value>
+  </data>
+  <data name="duration_hoursMinutesFmt" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="duration_minutesFmt" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="duration_underMinute" xml:space="preserve">
+    <value>less than a minute</value>
+  </data>
+  <data name="zoneList_urlMatchFmt" xml:space="preserve">
+    <value>{0} is in the zone {1}.</value>
+  </data>
+  <data name="zoneList_urlMatchOtherAccountFmt" xml:space="preserve">
+    <value>{0} is in the zone {1}, in the account {2}.</value>
+  </data>
+  <data name="zoneList_urlOpenZone" xml:space="preserve">
+    <value>Open zone</value>
+  </data>
+  <data name="zoneList_urlPurgeUrl" xml:space="preserve">
+    <value>Purge this URL…</value>
+  </data>
+  <data name="zoneList_urlNoMatchFmt" xml:space="preserve">
+    <value>No zone in your accounts matches {0}.</value>
+  </data>
+  <data name="zoneDetail_openInCloudflare" xml:space="preserve">
+    <value>Open in Cloudflare</value>
+  </data>
+  <data name="zoneDetail_openInCloudflareHint" xml:space="preserve">
+    <value>Opens this zone's caching settings in the Cloudflare dashboard, in your browser.</value>
+  </data>
+  <data name="deepLink_invalidTitle" xml:space="preserve">
+    <value>Link not recognized</value>
+  </data>
+  <data name="deepLink_invalidBody" xml:space="preserve">
+    <value>FlarePurge does not recognize this link, so it did nothing.</value>
+  </data>
+  <data name="deepLink_notFoundTitle" xml:space="preserve">
+    <value>Zone not found</value>
+  </data>
+  <data name="deepLink_zoneNotFoundBody" xml:space="preserve">
+    <value>None of your accounts has this zone. Open the account that owns it and try again.</value>
+  </data>
+  <data name="deepLink_urlNoZoneFmt" xml:space="preserve">
+    <value>None of your zones contains {0}.</value>
+  </data>
+  <data name="history_sourceTray" xml:space="preserve">
+    <value>from the tray</value>
+  </data>
+  <data name="history_sourceLink" xml:space="preserve">
+    <value>from a link</value>
+  </data>
+  <data name="history_sourceShare" xml:space="preserve">
+    <value>from Share</value>
+  </data>
+  <data name="history_sourceJumpList" xml:space="preserve">
+    <value>from the Jump List</value>
   </data>
 </root>

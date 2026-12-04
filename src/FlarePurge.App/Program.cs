@@ -51,7 +51,7 @@ public static class Program
     }
 
     private static void OnActivated(object? sender, AppActivationArguments args)
-        => (Application.Current as App)?.OnRedirected();
+        => (Application.Current as App)?.OnRedirected(args);
 
     private static IntPtr _redirectEventHandle = IntPtr.Zero;
 

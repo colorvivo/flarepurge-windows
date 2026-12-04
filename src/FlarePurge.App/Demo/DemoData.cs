@@ -52,7 +52,9 @@ internal static class DemoData
             AccountId: Account1Id,
             AccountName: Account1Label,
             PlanName: "Pro",
-            CreatedOn: DateTimeOffset.UtcNow.AddDays(-92)),
+            CreatedOn: DateTimeOffset.UtcNow.AddDays(-92),
+            // Development Mode on with 2 h 10 min left, to show its badge and banner.
+            DevelopmentModeSeconds: 7800),
         MakeZone("zone-password", "password.es", Account1Id, Account1Label, "Free", -210,
             "bob.ns.cloudflare.com", "lily.ns.cloudflare.com"),
         MakeZone("zone-spyonweb", "spyonweb.net", Account1Id, Account1Label, "Free", -175,

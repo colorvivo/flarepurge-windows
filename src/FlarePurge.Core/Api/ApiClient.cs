@@ -11,6 +11,7 @@ using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
 using FlarePurge.Core.Json;
+using FlarePurge.Core.Net;
 
 namespace FlarePurge.Core.Api;
 
@@ -33,15 +34,27 @@ public sealed class ApiClient : IApiClient
     private readonly HttpClient _http;
     private readonly RateLimiter _rateLimiter;
     private readonly Func<CancellationToken, ValueTask<string?>> _tokenProvider;
+    private readonly INetworkStatus _network;
 
+    /// <param name="http">Pinned client with the API base address.</param>
+    /// <param name="rateLimiter">Retry and backoff policy.</param>
+    /// <param name="tokenProvider">The bearer token for each request (null: none).</param>
+    /// <param name="network">
+    /// What Windows says about the network. With no connection at all a request
+    /// fails at once instead of waiting for DNS and four retries (15–40 s with a
+    /// spinner); with a network but no internet it is tried once, without
+    /// retries. Defaults to always online.
+    /// </param>
     public ApiClient(
         HttpClient http,
         RateLimiter rateLimiter,
-        Func<CancellationToken, ValueTask<string?>> tokenProvider)
+        Func<CancellationToken, ValueTask<string?>> tokenProvider,
+        INetworkStatus? network = null)
     {
         _http = http ?? throw new ArgumentNullException(nameof(http));
         _rateLimiter = rateLimiter ?? throw new ArgumentNullException(nameof(rateLimiter));
         _tokenProvider = tokenProvider ?? throw new ArgumentNullException(nameof(tokenProvider));
+        _network = network ?? AlwaysOnline.Instance;
     }
 
     public static ApiClient MakeDefault(Func<CancellationToken, ValueTask<string?>> tokenProvider)
@@ -81,6 +94,24 @@ public sealed class ApiClient : IApiClient
         }, ct);
     }
 
+    public async Task<ApiResponse<T>> PostOnceAsync<TBody, T>(
+        string path,
+        TBody body,
+        CancellationToken ct = default)
+    {
+        using var req = await BuildRequestAsync(HttpMethod.Post, path, query: null, body: body, bodyType: typeof(TBody), ct).ConfigureAwait(false);
+        return await SendAsync<T>(req, ct).ConfigureAwait(false);
+    }
+
+    public async Task<T> PostRawOnceAsync<TBody, T>(
+        string path,
+        TBody body,
+        CancellationToken ct = default)
+    {
+        using var req = await BuildRequestAsync(HttpMethod.Post, path, query: null, body: body, bodyType: typeof(TBody), ct).ConfigureAwait(false);
+        return await SendRawAsync<T>(req, ct).ConfigureAwait(false);
+    }
+
     private async Task<ApiResponse<T>> ExecuteWithRetryAsync<T>(
         Func<CancellationToken, Task<ApiResponse<T>>> send,
         CancellationToken ct)
@@ -91,7 +122,7 @@ public sealed class ApiClient : IApiClient
             {
                 return await send(ct).ConfigureAwait(false);
             }
-            catch (CloudflareApiException ex) when (_rateLimiter.ShouldRetry(attempt, ex.Error))
+            catch (CloudflareApiException ex) when (ShouldRetry(attempt, ex.Error))
             {
                 var retryAfter = ex.Error switch
                 {
@@ -103,6 +134,13 @@ public sealed class ApiClient : IApiClient
             }
         }
     }
+
+    // Network failures are only worth retrying when Windows says the internet is
+    // there (a blip); otherwise the retries just make the user wait.
+    private bool ShouldRetry(int attempt, CloudflareApiError error)
+        => _rateLimiter.ShouldRetry(attempt, error)
+        && !(error is CloudflareApiError.NetworkUnavailable or CloudflareApiError.Timeout
+             && _network.Current != Connectivity.Online);
 
     private async Task<HttpRequestMessage> BuildRequestAsync(
         HttpMethod method,
@@ -117,7 +155,16 @@ public sealed class ApiClient : IApiClient
 
         var token = await _tokenProvider(ct).ConfigureAwait(false);
         if (!string.IsNullOrWhiteSpace(token))
+        {
+            // W-13: a malformed token would make the header setter throw a bare
+            // FormatException; surface it as a typed, localized error instead.
+            if (!FlarePurge.Core.Auth.TokenFormat.IsWellFormed(token))
+            {
+                request.Dispose();
+                throw new CloudflareApiException(new CloudflareApiError.InvalidTokenFormat());
+            }
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
 
         if (body is not null)
         {
@@ -128,8 +175,21 @@ public sealed class ApiClient : IApiClient
         return request;
     }
 
-    private async Task<ApiResponse<T>> SendAsync<T>(HttpRequestMessage request, CancellationToken ct)
+    private Task<ApiResponse<T>> SendAsync<T>(HttpRequestMessage request, CancellationToken ct)
+        => SendCoreAsync(request, ReadSuccessAsync<T>, ct);
+
+    private Task<T> SendRawAsync<T>(HttpRequestMessage request, CancellationToken ct)
+        => SendCoreAsync(request, ReadRawAsync<T>, ct);
+
+    private async Task<TOut> SendCoreAsync<TOut>(
+        HttpRequestMessage request,
+        Func<HttpResponseMessage, CancellationToken, Task<TOut>> readSuccess,
+        CancellationToken ct)
     {
+        // No network at all: fail now, without touching the network stack.
+        if (_network.Current == Connectivity.Offline)
+            throw new CloudflareApiException(new CloudflareApiError.NetworkUnavailable());
+
         HttpResponseMessage response;
         try
         {
@@ -159,9 +219,12 @@ public sealed class ApiClient : IApiClient
         using (response)
         {
             if (response.IsSuccessStatusCode)
-                return await ReadSuccessAsync<T>(response, ct).ConfigureAwait(false);
+                return await readSuccess(response, ct).ConfigureAwait(false);
 
-            throw new CloudflareApiException(await MapErrorAsync(response, request, ct).ConfigureAwait(false));
+            var error = await MapErrorAsync(response, request, ct).ConfigureAwait(false);
+            if (error is CloudflareApiError.Forbidden && (int)response.StatusCode == 403)
+                error = await ClarifyForbiddenAsync(request, error, ct).ConfigureAwait(false);
+            throw new CloudflareApiException(error);
         }
     }
 
@@ -184,6 +247,23 @@ public sealed class ApiClient : IApiClient
         }
     }
 
+    private static async Task<T> ReadRawAsync<T>(HttpResponseMessage response, CancellationToken ct)
+    {
+        try
+        {
+            await using var raw = await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+            await using var stream = new LimitedReadStream(raw, MaxResponseBytes);
+            var parsed = await JsonSerializer.DeserializeAsync<T>(stream, JsonOptions, ct).ConfigureAwait(false);
+            if (parsed is null)
+                throw new CloudflareApiException(new CloudflareApiError.Decoding("empty response body"));
+            return parsed;
+        }
+        catch (Exception ex) when (ex is JsonException or IOException)
+        {
+            throw new CloudflareApiException(new CloudflareApiError.Decoding(ex.Message));
+        }
+    }
+
     private static async Task<CloudflareApiError> MapErrorAsync(HttpResponseMessage response, HttpRequestMessage request, CancellationToken ct)
     {
         CfErrorEnvelope? envelope = null;
@@ -199,9 +279,20 @@ public sealed class ApiClient : IApiClient
         }
 
         var status = (int)response.StatusCode;
+        // Cloudflare can report its purge rate limit as a 4xx with error code
+        // 1134 ("Unable to purge, rate limit reached") instead of a 429; it is
+        // the same condition, so map it to RateLimited and let callers wait.
+        // https://developers.cloudflare.com/api/resources/cache/methods/purge/
+        if (envelope?.FirstCode == PurgeRateLimitCode && status is >= 400 and < 500)
+            return new CloudflareApiError.RateLimited(ParseRetryAfter(response.Headers.RetryAfter));
+
         return status switch
         {
-            401 => new CloudflareApiError.Unauthorized(MapTokenProblem(envelope?.FirstCode)),
+            // Every 401 means Cloudflare did not accept the token: /user/tokens/verify
+            // answers 1000 "Invalid API Token", a purge 10000 "Authentication error".
+            // None of these codes says "expired" (10000 used to be shown as expired),
+            // so they all get the same "invalid or revoked" message.
+            401 => new CloudflareApiError.Unauthorized(TokenProblem.Invalid),
             403 => new CloudflareApiError.Forbidden(null),
             404 => new CloudflareApiError.NotFound(request.RequestUri?.AbsolutePath ?? "unknown"),
             429 => new CloudflareApiError.RateLimited(ParseRetryAfter(response.Headers.RetryAfter)),
@@ -210,11 +301,56 @@ public sealed class ApiClient : IApiClient
         };
     }
 
-    internal static TokenProblem MapTokenProblem(int? code) => code switch
+    /// <summary>Cloudflare error code for "Unable to purge, rate limit reached".</summary>
+    internal const int PurgeRateLimitCode = 1134;
+
+    /// <summary>
+    /// A 403 is ambiguous. Cloudflare answers 403 with code 9109 both for a token
+    /// it does not recognise ("Invalid access token": revoked, deleted, mistyped)
+    /// and for a valid token without access to the resource ("Unauthorized to
+    /// access requested resource"), and other 403s carry 10000 for a missing
+    /// permission. So ask /user/tokens/verify with the same token, which only
+    /// needs the token itself: a 401 there, or a token that is not active, means
+    /// the token is the problem, not its permissions. If the check itself fails
+    /// (network, odd answer) the original "permission" error stands.
+    /// </summary>
+    private async Task<CloudflareApiError> ClarifyForbiddenAsync(
+        HttpRequestMessage failed, CloudflareApiError original, CancellationToken ct)
     {
-        10001 or 6003 => TokenProblem.Invalid,
-        10000 => TokenProblem.Expired,
-        _ => TokenProblem.Invalid,
+        if (failed.Headers.Authorization is not { } auth) return original;
+        if (failed.RequestUri is { } uri
+            && uri.AbsolutePath.EndsWith(Endpoints.VerifyToken, StringComparison.Ordinal))
+            return original;
+        try
+        {
+            using var verify = new HttpRequestMessage(HttpMethod.Get, Endpoints.BuildUri(Endpoints.VerifyToken, null));
+            verify.Headers.Authorization = auth;
+            using var response = await _http.SendAsync(verify, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                return new CloudflareApiError.Unauthorized(TokenProblem.Invalid);
+            if (!response.IsSuccessStatusCode) return original;
+            var parsed = await ReadSuccessAsync<FlarePurge.Core.Models.TokenVerification>(response, ct).ConfigureAwait(false);
+            return parsed.Result is { } result && TokenProblemFor(result.Status) is { } problem
+                ? new CloudflareApiError.Unauthorized(problem)
+                : original;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or CloudflareApiException or OperationCanceledException or IOException)
+        {
+            if (ct.IsCancellationRequested) throw new CloudflareApiException(new CloudflareApiError.Cancelled());
+            return original;
+        }
+    }
+
+    /// <summary>
+    /// What a token status from /user/tokens/verify means for the user: null when
+    /// the token is active (or the status is unknown), so the error is about
+    /// something else.
+    /// </summary>
+    internal static TokenProblem? TokenProblemFor(string? status) => status switch
+    {
+        "expired" => TokenProblem.Expired,
+        "disabled" => TokenProblem.Revoked,
+        _ => null,
     };
 
     internal static TimeSpan? ParseRetryAfter(RetryConditionHeaderValue? header)

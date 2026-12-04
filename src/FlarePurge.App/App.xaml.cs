@@ -23,7 +23,7 @@ public partial class App : Application
         IsDemoMode = DetectDemoMode();
         Services = DependencyInjection.Build(IsDemoMode);
         LocalizationBootstrap.Install(Services.GetRequiredService<FlarePurge.Core.Auth.IAccountStore>());
-        ReconcileKeychain();
+        MigrateTokenStore();
 
         UnhandledException += OnUnhandledException;
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
@@ -53,9 +53,67 @@ public partial class App : Application
     /// <summary>Logging entry point for exceptions caught by <see cref="Safe"/>.</summary>
     internal static void LogHandledException(Exception ex, string source) => WriteCrashLog(ex, source);
 
+    // W-02: move tokens to the store selected by DependencyInjection.UseDpapiTokenStore.
+    // Flag on: PasswordVault → DPAPI file in LocalState. Flag off: if a previous
+    // build left a DPAPI file, move its tokens back to the vault so turning the
+    // flag off never strands them. Per slot it reads, writes, verifies and only
+    // then deletes the source (KeychainMigration), so a failure loses nothing and
+    // the next launch retries. Best-effort; never blocks startup.
+    private static void MigrateTokenStore()
+    {
+        if (IsDemoMode) return;
+        try
+        {
+            var vault = Services.GetRequiredService<FlarePurge.Core.Auth.WindowsCredentialKeychain>();
+            var file = Services.GetRequiredService<FlarePurge.Core.Auth.ProtectedFileKeychain>();
+            if (DependencyInjection.UseDpapiTokenStore)
+                FlarePurge.Core.Auth.KeychainMigration.Migrate(vault, file);
+            else if (file.ListAccounts().Count > 0)
+                FlarePurge.Core.Auth.KeychainMigration.Migrate(file, vault);
+        }
+        catch { /* best-effort */ }
+    }
+
     // G2: prune vault tokens no stored account references. Skipped in demo mode
     // (no real vault) and a no-op when the accounts file can't be trusted. Wrapped
     // so vault I/O can never block or crash startup.
+    // The edition module starts after the window is up. The free edition does
+    // nothing here; a failure in an edition must never take the app down.
+    private static EditionHost? _host;
+
+    private void StartEdition()
+    {
+        try
+        {
+            _host = new EditionHost(
+                Services.GetRequiredService<FlarePurge.Core.Auth.IAccountStore>(),
+                Services.GetRequiredService<FlarePurge.Core.Status.IKillSwitch>(),
+                Services.GetRequiredService<FlarePurge.Core.Edition.IZoneRequestSender>(),
+                Services.GetRequiredService<FlarePurge.Core.Purge.IPurgeHistoryStore>(),
+                Services.GetRequiredService<FlarePurge.Core.Auth.IZoneCacheStore>(),
+                IsDemoMode,
+                () => _window as MainWindow);
+            Services.GetRequiredService<FlarePurge.Core.Edition.IEdition>().Start(_host);
+        }
+        catch (Exception ex)
+        {
+            WriteCrashLog(ex, "Edition.Start");
+        }
+    }
+
+    // R5: links, the app's own shortcuts and other system activations. Queued
+    // at low priority so the window has its first frame (and a XamlRoot for a
+    // dialog) before anything is shown.
+    // The activation is read at once (a redirected one is only readable while
+    // the other process waits); its link is handled on the UI thread.
+    private void RouteActivation(Microsoft.Windows.AppLifecycle.AppActivationArguments? args)
+    {
+        if (_window is not MainWindow main || _host is not { } host) return;
+        if (ActivationRouter.Read(args) is not { } request) return;
+        main.DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
+            () => ActivationRouter.Handle(request, main, host));
+    }
+
     private static void ReconcileKeychain()
     {
         if (IsDemoMode) return;
@@ -180,20 +238,28 @@ public partial class App : Application
         _trayController = new TrayIconController(
             _window,
             Services.GetRequiredService<FlarePurge.Core.Auth.IAccountStore>(),
-            Services.GetRequiredService<FlarePurge.Core.Services.ICacheService>());
+            Services.GetRequiredService<FlarePurge.Core.Services.ICacheService>(),
+            Services.GetRequiredService<FlarePurge.Core.Status.IKillSwitch>());
         _trayController.Initialize();
         _window.Closed += (_, _) => _trayController?.Dispose();
         _window.Activate();
+        // P-4: vault clean-up is housekeeping, not startup work. Queue it on the
+        // UI thread at low priority so the first frame isn't waiting on vault
+        // I/O, without racing the token wizard on another thread.
+        _window.DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, ReconcileKeychain);
+        StartEdition();
+        RouteActivation(Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs());
     }
 
     // C7: a second launch redirects its activation here instead of starting a new
     // process. Bring the existing window forward (it may be minimised to tray).
-    internal void OnRedirected()
+    internal void OnRedirected(Microsoft.Windows.AppLifecycle.AppActivationArguments? args)
     {
         _window?.DispatcherQueue.TryEnqueue(() =>
         {
             if (_window is MainWindow main) main.BringToFront();
             else _window?.Activate();
         });
+        RouteActivation(args);
     }
 }

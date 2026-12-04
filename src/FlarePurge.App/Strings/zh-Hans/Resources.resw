@@ -72,11 +72,11 @@
     <!-- Apple key: accountPurge.confirmBody -->
   </data>
   <data name="accountPurge_confirmCTA" xml:space="preserve">
-    <value>清除 %lld 个区域</value>
+    <value>清除 {0} 个区域</value>
     <!-- Apple key: accountPurge.confirmCTA -->
   </data>
   <data name="accountPurge_confirmTitle" xml:space="preserve">
-    <value>清除 {0} 中 %lld 个区域的缓存?</value>
+    <value>清除 {0} 中 {1} 个区域的缓存?</value>
     <!-- Apple key: accountPurge.confirmTitle -->
   </data>
   <data name="accountPurge_menuMany" xml:space="preserve">
@@ -104,7 +104,7 @@
     <!-- Apple key: accounts.addFirst -->
   </data>
   <data name="accounts_defaultLabel" xml:space="preserve">
-    <value>API 密钥 %lld</value>
+    <value>API 密钥 {0}</value>
     <!-- Apple key: accounts.defaultLabel -->
   </data>
   <data name="accounts_footer" xml:space="preserve">
@@ -224,23 +224,23 @@
     <!-- Apple key: ios.recent.everything -->
   </data>
   <data name="ios_recent_hosts" xml:space="preserve">
-    <value>%lld 个主机</value>
+    <value>{0} 个主机</value>
     <!-- Apple key: ios.recent.hosts -->
   </data>
   <data name="ios_recent_urls" xml:space="preserve">
-    <value>%lld 个 URL</value>
+    <value>{0} 个 URL</value>
     <!-- Apple key: ios.recent.urls -->
   </data>
   <data name="ios_selective_hint" xml:space="preserve">
-    <value>最多粘贴 30 个 URL。超出我们会自动分批。</value>
+    <value>最多粘贴 100 个 URL。超出我们会自动分批。</value>
     <!-- Apple key: ios.selective.hint -->
   </data>
   <data name="ios_selective_purgeCount" xml:space="preserve">
-    <value>清除 %lld</value>
+    <value>清除 {0}</value>
     <!-- Apple key: ios.selective.purgeCount -->
   </data>
   <data name="ios_selective_remaining" xml:space="preserve">
-    <value>本批次还剩 %lld 个</value>
+    <value>本批次还剩 {0} 个</value>
     <!-- Apple key: ios.selective.remaining -->
   </data>
   <data name="ios_tokens_stayOnDevice_sub" xml:space="preserve">
@@ -348,7 +348,7 @@
     <!-- Apple key: mac.bulk.byAccount -->
   </data>
   <data name="mac_bulk_favorites" xml:space="preserve">
-    <value>清除所有收藏 (%lld)</value>
+    <value>清除所有收藏 ({0})</value>
     <!-- Apple key: mac.bulk.favorites -->
   </data>
   <data name="mac_bulk_favoritesTarget" xml:space="preserve">
@@ -432,7 +432,7 @@
     <!-- Apple key: mac.purge.undoable -->
   </data>
   <data name="mac_refresh_all" xml:space="preserve">
-    <value>重新加载所有账户 (%lld)</value>
+    <value>重新加载所有账户 ({0})</value>
     <!-- Apple key: mac.refresh.all -->
   </data>
   <data name="mac_refresh_current" xml:space="preserve">
@@ -444,7 +444,7 @@
     <!-- Apple key: mac.refresh.pickOne -->
   </data>
   <data name="mac_refresh_toast_all" xml:space="preserve">
-    <value>已重新加载 %lld 个账户</value>
+    <value>已重新加载 {0} 个账户</value>
     <!-- Apple key: mac.refresh.toast.all -->
   </data>
   <data name="mac_refresh_toast_one" xml:space="preserve">
@@ -472,7 +472,7 @@
     <!-- Apple key: mac.selective.subtitle -->
   </data>
   <data name="mac_settings_apiAccountsCount" xml:space="preserve">
-    <value>API 账户 · %lld</value>
+    <value>API 账户 · {0}</value>
     <!-- Apple key: mac.settings.apiAccountsCount -->
   </data>
   <data name="mac_settings_feedback" xml:space="preserve">
@@ -480,7 +480,7 @@
     <!-- Apple key: mac.settings.feedback -->
   </data>
   <data name="mac_status_connected" xml:space="preserve">
-    <value>connected · api.cloudflare.com</value>
+    <value>已连接 · api.cloudflare.com</value>
     <!-- Apple key: mac.status.connected -->
   </data>
   <data name="mac_status_keychain" xml:space="preserve">
@@ -508,7 +508,7 @@
     <!-- Apple key: mac.zoneDetail.accountOwned -->
   </data>
   <data name="mac_zoneDetail_zoneIdLabel" xml:space="preserve">
-    <value>Zone ID · {0}</value>
+    <value>区域 ID · {0}</value>
     <!-- Apple key: mac.zoneDetail.zoneIdLabel -->
   </data>
   <data name="mac_zoneTable_filter_account" xml:space="preserve">
@@ -548,7 +548,7 @@
     <!-- Apple key: mac.zone.meta.type -->
   </data>
   <data name="mac_zone_meta_zoneId" xml:space="preserve">
-    <value>Zone ID</value>
+    <value>区域 ID</value>
     <!-- Apple key: mac.zone.meta.zoneId -->
   </data>
   <data name="onboarding_step1_subtitle" xml:space="preserve">
@@ -596,7 +596,7 @@
     <!-- Apple key: purgeConfirm.body -->
   </data>
   <data name="purge_favorites_cta" xml:space="preserve">
-    <value>清除 %lld 个收藏</value>
+    <value>清除 {0} 个收藏</value>
     <!-- Apple key: purge.favorites.cta -->
   </data>
   <data name="purge_running" xml:space="preserve">
@@ -608,7 +608,7 @@
     <!-- Apple key: purge.success -->
   </data>
   <data name="purge_toast_bulk" xml:space="preserve">
-    <value>%1$lld 已清除 · %2$lld 失败</value>
+    <value>{0} 已清除 · {1} 失败</value>
     <!-- Apple key: purge.toast.bulk -->
   </data>
   <data name="purge_toast_single" xml:space="preserve">
@@ -624,7 +624,7 @@
     <!-- Apple key: selective.addUrl -->
   </data>
   <data name="selective_countToPurge" xml:space="preserve">
-    <value>%lld 项待清除</value>
+    <value>{0} 项待清除</value>
     <!-- Apple key: selective.countToPurge -->
   </data>
   <data name="selective_footerHosts" xml:space="preserve">
@@ -632,11 +632,11 @@
     <!-- Apple key: selective.footerHosts -->
   </data>
   <data name="selective_footerUrls" xml:space="preserve">
-    <value>每次最多粘贴 30 个 URL。超过时会自动分批。</value>
+    <value>每次最多粘贴 100 个 URL。超过时会自动分批。</value>
     <!-- Apple key: selective.footerUrls -->
   </data>
   <data name="selective_tagHosts" xml:space="preserve">
-    <value>Hosts</value>
+    <value>主机</value>
     <!-- Apple key: selective.tagHosts -->
   </data>
   <data name="selective_tagUrls" xml:space="preserve">
@@ -739,6 +739,12 @@
     <value>域名</value>
     <!-- Apple key: sidebar.zones -->
   </data>
+  <data name="status_noInternet" xml:space="preserve">
+    <value>无法访问互联网</value>
+  </data>
+  <data name="status_offline" xml:space="preserve">
+    <value>离线 · 无网络连接</value>
+  </data>
   <data name="tokenWizard_create_body" xml:space="preserve">
     <value>我们会打开 Cloudflare 并预选所需权限。复制生成的令牌,然后回到这里。</value>
     <!-- Apple key: tokenWizard.create.body -->
@@ -780,7 +786,7 @@
     <!-- Apple key: tokenWizard.paste.title -->
   </data>
   <data name="tokenWizard_required_body" xml:space="preserve">
-    <value>你的令牌需要三项权限:User → User Details → Read、Zone → Zone → Read、Zone → Cache Purge → Purge。</value>
+    <value>你的令牌需要两项权限:Zone → Zone → Read、Zone → Cache Purge → Purge。</value>
     <!-- Apple key: tokenWizard.required.body -->
   </data>
   <data name="tokenWizard_success_body" xml:space="preserve">
@@ -901,59 +907,59 @@
     <value>窗口</value>
   </data>
   <data name="settings_window_minimize" xml:space="preserve">
-    <value>Minimize to tray on close</value>
+    <value>关闭时最小化到通知区域</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_window_minimize_desc" xml:space="preserve">
-    <value>Closing hides the window; FlarePurge stays in the tray. Use Quit from the tray to exit fully.</value>
+    <value>关闭会隐藏窗口,FlarePurge 仍留在通知区域。要完全退出,请在通知区域中选择“退出”。</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeAll" xml:space="preserve">
-    <value>Confirm before purging everything</value>
+    <value>全部清除前确认</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeAll_desc" xml:space="preserve">
-    <value>Ask for confirmation before flushing an entire zone's cache.</value>
+    <value>在清空整个区域的缓存前请求确认。</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeSelective" xml:space="preserve">
-    <value>Confirm before selective purge</value>
+    <value>选择性清除前确认</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeSelective_desc" xml:space="preserve">
-    <value>Ask for confirmation before purging specific URLs or hosts.</value>
+    <value>在清除特定 URL 或主机前请求确认。</value>
     <!-- TODO: translate -->
   </data>
   <data name="zones_updatedRelative" xml:space="preserve">
-    <value>Zones updated {0}</value>
+    <value>区域更新于 {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_justNow" xml:space="preserve">
-    <value>just now</value>
+    <value>刚刚</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_secondsAgo" xml:space="preserve">
-    <value>{0}s ago</value>
+    <value>{0} 秒前</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_minutesAgo" xml:space="preserve">
-    <value>{0}m ago</value>
+    <value>{0} 分钟前</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_hoursAgo" xml:space="preserve">
-    <value>{0}h ago</value>
+    <value>{0} 小时前</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_daysAgo" xml:space="preserve">
-    <value>{0}d ago</value>
+    <value>{0} 天前</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_supportMenu" xml:space="preserve">
-    <value>Support</value>
+    <value>支持</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_webMenu" xml:space="preserve">
-    <value>Website</value>
+    <value>网站</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_githubMenu" xml:space="preserve">
@@ -961,467 +967,626 @@
     <!-- TODO: translate -->
   </data>
   <data name="about_overline" xml:space="preserve">
-    <value>§ ABOUT</value>
+    <value>§ 关于</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_builtWith" xml:space="preserve">
-    <value>BUILT WITH</value>
+    <value>构建技术</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_backend" xml:space="preserve">
-    <value>BACKEND</value>
+    <value>后端</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_tracking" xml:space="preserve">
-    <value>TRACKING</value>
+    <value>跟踪</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_tokenStorage" xml:space="preserve">
-    <value>TOKEN STORAGE</value>
+    <value>令牌存储</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_languages" xml:space="preserve">
-    <value>LANGUAGES</value>
+    <value>语言</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_price" xml:space="preserve">
-    <value>PRICE</value>
+    <value>价格</value>
     <!-- TODO: translate -->
   </data>
   <data name="editLabel_title" xml:space="preserve">
-    <value>Edit label</value>
+    <value>编辑标签</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_tokenHeader" xml:space="preserve">
-    <value>Token</value>
+    <value>令牌</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelHeader" xml:space="preserve">
-    <value>Label (optional)</value>
+    <value>标签(可选)</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelFootnote" xml:space="preserve">
-    <value>Useful if you keep several accounts. If left blank, the name returned by Cloudflare is used.</value>
+    <value>如果你有多个账户会很有用。留空则使用 Cloudflare 返回的名称。</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelPlaceholder" xml:space="preserve">
-    <value>e.g. Personal account, Client X…</value>
+    <value>例如:个人账户、客户 X…</value>
     <!-- TODO: translate -->
   </data>
   <data name="status_refresh" xml:space="preserve">
-    <value>Refresh</value>
+    <value>刷新</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_overline" xml:space="preserve">
-    <value>§ ZONES</value>
+    <value>§ 区域</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_zonesSortedFmt" xml:space="preserve">
-    <value>{0} zones · A-Z order</value>
+    <value>{0} 个区域 · 按字母排序</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_zonesSortedOne" xml:space="preserve">
-    <value>1 zone · A-Z order</value>
+    <value>1 个区域 · 按字母排序</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_sortedOnly" xml:space="preserve">
-    <value>A-Z order</value>
+    <value>按字母排序</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_searchClear" xml:space="preserve">
-    <value>Clear search</value>
+    <value>清除搜索</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_addToken" xml:space="preserve">
-    <value>Add a token</value>
+    <value>添加令牌</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_ctxFavourite" xml:space="preserve">
-    <value>Favourite</value>
+    <value>收藏</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_ctxFavouriteTooltip" xml:space="preserve">
-    <value>Mark as favourite</value>
+    <value>标为收藏</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_purgeAccountFmt" xml:space="preserve">
-    <value>Purge {0} zones of {1}</value>
+    <value>清除 {1} 中的 {0} 个区域</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_purgeAccountOne" xml:space="preserve">
-    <value>Purge 1 zone of {0}</value>
+    <value>清除 {0} 中的 1 个区域</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_filterPlaceholder" xml:space="preserve">
-    <value>Filter zones…</value>
+    <value>筛选区域或粘贴 URL…</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_emptyTitle" xml:space="preserve">
-    <value>No zones</value>
+    <value>没有区域</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_emptySubtitle" xml:space="preserve">
-    <value>This account has no zones registered in Cloudflare yet.</value>
+    <value>此账户在 Cloudflare 中还没有注册任何区域。</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_searchEmpty" xml:space="preserve">
-    <value>No matches.</value>
+    <value>没有匹配项。</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_zoneId" xml:space="preserve">
-    <value>ZONE ID</value>
+    <value>区域 ID</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_account" xml:space="preserve">
-    <value>ACCOUNT</value>
+    <value>账户</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_nameservers" xml:space="preserve">
-    <value>NAME SERVERS</value>
+    <value>域名服务器</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_plan" xml:space="preserve">
-    <value>PLAN</value>
+    <value>套餐</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_added" xml:space="preserve">
-    <value>ADDED</value>
+    <value>添加时间</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_selectiveCtaArrow" xml:space="preserve">
-    <value>Choose targets →</value>
+    <value>选择目标 →</value>
     <!-- TODO: translate -->
   </data>
   <data name="purgeConfirm_titleFmt" xml:space="preserve">
-    <value>Purge {0}?</value>
+    <value>清除 {0}?</value>
     <!-- TODO: translate -->
   </data>
   <data name="purgeConfirm_bodyLong" xml:space="preserve">
-    <value>This wipes this zone's entire Cloudflare cache. Visitors will hit the origin until the edge warms up again.</value>
+    <value>这会清除此区域的全部 Cloudflare 缓存。在边缘缓存重新建立之前,访问者的请求会直接到达源站。</value>
     <!-- TODO: translate -->
   </data>
   <data name="pill_undoable" xml:space="preserve">
-    <value>CANNOT BE UNDONE</value>
+    <value>无法撤销</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_dialogTitleFmt" xml:space="preserve">
-    <value>Selective purge — {0}</value>
+    <value>选择性清除 — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlHint" xml:space="preserve">
-    <value>One URL per line. The app auto-chunks into batches of 30.</value>
+    <value>每行一个 URL。应用会按每次 100 个分批发送。</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_hostHint" xml:space="preserve">
-    <value>One hostname per line. Cloudflare evicts everything cached under each.</value>
+    <value>每行一个主机名。Cloudflare 会移除每个主机下缓存的全部内容。</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlsEmptyError" xml:space="preserve">
-    <value>No URLs entered.</value>
+    <value>未输入 URL。</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_hostsEmptyError" xml:space="preserve">
-    <value>No hosts entered.</value>
+    <value>未输入主机。</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successUrlsFmt" xml:space="preserve">
-    <value>Queued purge of {0} URLs. ID: {1}</value>
+    <value>已排队清除 {0} 个 URL。ID:{1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successUrlOne" xml:space="preserve">
-    <value>Queued purge of 1 URL. ID: {0}</value>
+    <value>已排队清除 1 个 URL。ID:{0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successHostsFmt" xml:space="preserve">
-    <value>Queued host purge. ID: {0}</value>
+    <value>主机清除已排队。ID:{0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_partialFailFmt" xml:space="preserve">
-    <value>{0}/{1} batches OK. {2}</value>
+    <value>{0}/{1} 个批次成功。{2}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_partialDefaultErr" xml:space="preserve">
-    <value>Some batches failed.</value>
+    <value>部分批次失败。</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_purgeCta" xml:space="preserve">
-    <value>Purge</value>
+    <value>清除</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlCounterFmt" xml:space="preserve">
-    <value>{0} / 30</value>
+    <value>{0} / 100</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_dialogTitle" xml:space="preserve">
-    <value>Purge history (session)</value>
+    <value>清除历史</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_clearCta" xml:space="preserve">
-    <value>Clear</value>
+    <value>清空</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_sessionEmpty" xml:space="preserve">
-    <value>No purges this session.</value>
+    <value>暂无清除记录。</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryEverythingFmt" xml:space="preserve">
-    <value>Everything — {0}</value>
+    <value>全部 — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryUrlsFmt" xml:space="preserve">
-    <value>{0} URLs — {1}</value>
+    <value>{0} 个 URL — {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryUrlOneFmt" xml:space="preserve">
-    <value>1 URL — {0}</value>
+    <value>1 个 URL — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryHostsFmt" xml:space="preserve">
-    <value>{0} hosts — {1}</value>
+    <value>{0} 个主机 — {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryHostOneFmt" xml:space="preserve">
-    <value>1 host — {0}</value>
+    <value>1 个主机 — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryBulkFavsFmt" xml:space="preserve">
-    <value>Bulk favourites ({0})</value>
+    <value>批量收藏({0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryBulkAccountFmt" xml:space="preserve">
-    <value>Account {0} ({1} zones)</value>
+    <value>账户 {0}({1} 个区域)</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_dialogTitle" xml:space="preserve">
-    <value>Bulk purge</value>
+    <value>批量清除</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsFmt" xml:space="preserve">
-    <value>Purge {0} favourites?</value>
+    <value>清除 {0} 个收藏?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavOne" xml:space="preserve">
-    <value>Purge 1 favourite?</value>
+    <value>清除 1 个收藏?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsBody" xml:space="preserve">
-    <value>This wipes the entire Cloudflare cache for each favourite. Runs up to 8 in parallel.</value>
+    <value>这会清除每个收藏的全部 Cloudflare 缓存。最多同时 8 个。</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsCta" xml:space="preserve">
-    <value>Purge favourites</value>
+    <value>清除收藏</value>
     <!-- TODO: translate -->
   </data>
+  <data name="tray_purgeFavsAllAccountsFmt" xml:space="preserve">
+    <value>清除所有账户中的 {0} 个收藏</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsFmt" xml:space="preserve">
+    <value>清除所有账户中的 {0} 个收藏?</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsBody" xml:space="preserve">
+    <value>这会清除所有账户中每个收藏的全部 Cloudflare 缓存,各自通过所属账户执行。最多同时 8 个。</value>
+  </data>
   <data name="bulk_confirmAccountFmt" xml:space="preserve">
-    <value>Purge {0} zones of {1}?</value>
+    <value>清除 {1} 中的 {0} 个区域?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountOne" xml:space="preserve">
-    <value>Purge 1 zone of {0}?</value>
+    <value>清除 {0} 中的 1 个区域?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountBody" xml:space="preserve">
-    <value>This wipes the entire Cloudflare cache for each zone of this account. Runs up to 8 in parallel.</value>
+    <value>这会清除此账户中每个区域的全部 Cloudflare 缓存。最多同时 8 个。</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountCta" xml:space="preserve">
-    <value>Purge account</value>
+    <value>清除账户</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressFavsFmt" xml:space="preserve">
-    <value>Purging {0} favourites…</value>
+    <value>正在清除 {0} 个收藏…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressFavOne" xml:space="preserve">
-    <value>Purging 1 favourite…</value>
+    <value>正在清除 1 个收藏…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressAccountFmt" xml:space="preserve">
-    <value>Purging {0} zones of {1}…</value>
+    <value>正在清除 {1} 中的 {0} 个区域…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullFmt" xml:space="preserve">
-    <value>{0} favourites purged</value>
+    <value>已清除 {0} 个收藏</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullOne" xml:space="preserve">
-    <value>1 favourite purged</value>
+    <value>已清除 1 个收藏</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullBody" xml:space="preserve">
-    <value>All purges finished successfully.</value>
+    <value>所有清除均已成功完成。</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryPartialFmt" xml:space="preserve">
-    <value>{0}/{1} purges completed</value>
+    <value>已完成 {0}/{1} 次清除</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryErrorsHeader" xml:space="preserve">
-    <value>Errors:</value>
+    <value>错误:</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryMoreErrorsFmt" xml:space="preserve">
-    <value>(+{0} more)</value>
+    <value>(另外 {0} 个)</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFailuresFmt" xml:space="preserve">
-    <value>{0}/{1} failed</value>
+    <value>{0}/{1} 个失败</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_singleSuccessFmt" xml:space="preserve">
-    <value>{0} purged</value>
+    <value>已清除 {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_singleFailedFmt" xml:space="preserve">
-    <value>Could not purge {0}</value>
+    <value>无法清除 {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_queuedIdFmt" xml:space="preserve">
-    <value>Purge queued. ID: {0}</value>
+    <value>清除已排队。ID:{0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="progress_purgingFmt" xml:space="preserve">
-    <value>Purging {0}…</value>
+    <value>正在清除 {0}…</value>
     <!-- TODO: translate -->
   </data>
   <data name="progress_inProgress" xml:space="preserve">
-    <value>In progress</value>
+    <value>进行中</value>
     <!-- TODO: translate -->
   </data>
   <data name="action_ok" xml:space="preserve">
-    <value>OK</value>
+    <value>确定</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_openApp" xml:space="preserve">
-    <value>Open FlarePurge</value>
+    <value>打开 FlarePurge</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_quit" xml:space="preserve">
-    <value>Quit</value>
+    <value>退出</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_purgeFmt" xml:space="preserve">
-    <value>Purge {0}</value>
+    <value>清除 {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_purgeAllFmt" xml:space="preserve">
-    <value>Purge all ({0})</value>
+    <value>全部清除({0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="allAccounts_filter" xml:space="preserve">
-    <value>All accounts</value>
+    <value>所有账户</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_accountsHeader" xml:space="preserve">
-    <value>ACCOUNTS</value>
+    <value>账户</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_favouritesHeader" xml:space="preserve">
-    <value>FAVOURITES</value>
+    <value>收藏</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonFavsPurgedTitle" xml:space="preserve">
-    <value>Favourites purged</value>
+    <value>收藏已清除</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPurgedTitleFmt" xml:space="preserve">
-    <value>{0} purged</value>
+    <value>已清除 {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonFailedTitleFmt" xml:space="preserve">
-    <value>{0} purge failed</value>
+    <value>{0} 清除失败</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPartialBodyFmt" xml:space="preserve">
-    <value>{0}/{1} succeeded</value>
+    <value>{0}/{1} 个成功</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonBulkOkFmt" xml:space="preserve">
-    <value>{0} purges completed</value>
+    <value>已完成 {0} 次清除</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonBulkOkOne" xml:space="preserve">
-    <value>1 purge completed</value>
+    <value>已完成 1 次清除</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPurgeIdFmt" xml:space="preserve">
-    <value>ID: {0}</value>
+    <value>ID:{0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_bulkFavsLabel" xml:space="preserve">
-    <value>Favourites</value>
+    <value>收藏</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unexpected_title" xml:space="preserve">
-    <value>Something went wrong</value>
+    <value>出了点问题</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unexpected_body" xml:space="preserve">
-    <value>An unexpected error occurred. The action was cancelled and the details were logged. Please try again.</value>
+    <value>发生意外错误。操作已取消,详细信息已记录。请重试。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_invalid" xml:space="preserve">
-    <value>Your API token is invalid. Add a valid token to continue.</value>
+    <value>你的 API 令牌无效或已被撤销。请添加有效的令牌以继续。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_expired" xml:space="preserve">
-    <value>Your API token has expired. Add a new token.</value>
+    <value>你的 API 令牌已过期。请添加新令牌。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_revoked" xml:space="preserve">
-    <value>Your API token was revoked. Add a new token.</value>
+    <value>你的 API 令牌已在 Cloudflare 中停用。请在 Cloudflare 重新启用,或添加新令牌。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_forbidden_missingScope" xml:space="preserve">
-    <value>Your token is missing a required permission: {0}.</value>
+    <value>你的令牌缺少必需的权限:{0}。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_forbidden_generic" xml:space="preserve">
-    <value>Your token doesn't have permission for this action.</value>
+    <value>你的令牌没有执行此操作的权限。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_rateLimited_withRetry" xml:space="preserve">
-    <value>Rate limited by Cloudflare. Try again in {0}s.</value>
+    <value>已达到 Cloudflare 的速率限制。请在 {0} 秒后重试。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_rateLimited_generic" xml:space="preserve">
-    <value>Rate limited by Cloudflare. Try again shortly.</value>
+    <value>已达到 Cloudflare 的速率限制。请稍后重试。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_notFound" xml:space="preserve">
-    <value>Not found: {0}.</value>
+    <value>未找到:{0}。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_networkUnavailable" xml:space="preserve">
-    <value>No network connection. Check your internet and try again.</value>
+    <value>没有网络连接。请检查网络后重试。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_timeout" xml:space="preserve">
-    <value>The request timed out. Try again.</value>
+    <value>请求超时。请重试。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_certPinning" xml:space="preserve">
-    <value>Secure connection check failed. Update FlarePurge and try again.</value>
+    <value>安全连接校验失败。请更新 FlarePurge 后重试。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_decoding" xml:space="preserve">
-    <value>Couldn't read Cloudflare's response ({0}).</value>
+    <value>无法读取 Cloudflare 的响应({0})。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_server_withMessage" xml:space="preserve">
-    <value>Cloudflare server error: {0}.</value>
+    <value>Cloudflare 服务器错误:{0}。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_server" xml:space="preserve">
-    <value>Cloudflare had a server error. Try again later.</value>
+    <value>Cloudflare 服务器出错。请稍后重试。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_cancelled" xml:space="preserve">
-    <value>The operation was cancelled.</value>
+    <value>操作已取消。</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unknown" xml:space="preserve">
-    <value>Something went wrong ({0}).</value>
+    <value>出了点问题({0})。</value>
     <!-- TODO: translate -->
+  </data>
+  <data name="killSwitch_overline" xml:space="preserve">
+    <value>§ 暂停服务</value>
+  </data>
+  <data name="killSwitch_title" xml:space="preserve">
+    <value>FlarePurge 已暂时停用</value>
+  </data>
+  <data name="killSwitch_body" xml:space="preserve">
+    <value>我们暂停了应用以修复一个问题。请稍后再打开；相关消息将发布在 flarepurge.com。</value>
+  </data>
+  <data name="error_serviceDisabled" xml:space="preserve">
+    <value>FlarePurge 已暂时停用，清除操作已暂停。请访问 flarepurge.com 了解详情。</value>
+  </data>
+  <data name="error_tokenFormat" xml:space="preserve">
+    <value>令牌包含不允许的字符，例如中间有空格或换行。请从 Cloudflare 重新复制并粘贴到这里。</value>
+  </data>
+  <data name="shell_emptyOverline" xml:space="preserve">
+    <value>§ 就绪</value>
+  </data>
+  <data name="shell_emptyTitle" xml:space="preserve">
+    <value>选择要清除的区域</value>
+  </data>
+  <data name="shell_emptyBody" xml:space="preserve">
+    <value>在列表中选择一个区域，清除其全部缓存，或仅清除部分 URL 或主机。</value>
+  </data>
+  <data name="settings_overline" xml:space="preserve">
+    <value>§ 设置</value>
+  </data>
+  <data name="accounts_signOut" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="accounts_footerWindows" xml:space="preserve">
+    <value>每个 API 密钥可覆盖一个或多个 Cloudflare 账户。在侧边栏中选择即可切换。</value>
+  </data>
+  <data name="accounts_signOutConfirmTitleFmt" xml:space="preserve">
+    <value>要退出“{0}”吗？</value>
+  </data>
+  <data name="accounts_signOutConfirmBody" xml:space="preserve">
+    <value>将从此设备删除其令牌、已保存的区域和收藏。要再次使用，需要重新粘贴令牌。</value>
+  </data>
+  <data name="bulk_progressCountFmt" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="bulk_summaryCancelledTitle" xml:space="preserve">
+    <value>清除已取消</value>
+  </data>
+  <data name="bulk_summaryCancelledFmt" xml:space="preserve">
+    <value>已清除：{0} · 失败：{1} · 未发送：{2}</value>
+  </data>
+  <data name="zoneList_unfavourite" xml:space="preserve">
+    <value>从收藏中移除</value>
+  </data>
+  <data name="rateLimit_waitingFmt" xml:space="preserve">
+    <value>已达到 Cloudflare 的清除次数上限。{0} 秒后继续…</value>
+  </data>
+  <data name="rateLimit_waitingRequestFmt" xml:space="preserve">
+    <value>已达到 Cloudflare 的清除次数上限。等待 {0} 秒后发送第 {1} 个请求,共 {2} 个…</value>
+  </data>
+  <data name="rateLimit_hint" xml:space="preserve">
+    <value>Cloudflare 限制每个账户每分钟的清除次数。FlarePurge 会等待并自动继续;你也可以取消。</value>
+  </data>
+  <data name="rateLimit_cancelled" xml:space="preserve">
+    <value>已取消清除。没有再发送任何请求。</value>
+  </data>
+  <data name="selective_pendingKeptFmt" xml:space="preserve">
+    <value>有 {0} 项未清除。它们仍在输入框中,你可以再次发送。</value>
+  </data>
+  <data name="selective_urlsOutsideZoneFmt" xml:space="preserve">
+    <value>其中 {0} 个 URL 不属于 {1},因此此区域无法清除它们(例如 {2})。</value>
+  </data>
+  <data name="tray_waitingTooltipFmt" xml:space="preserve">
+    <value>FlarePurge · 正在等待 Cloudflare 限制({0} 秒)</value>
+  </data>
+  <data name="tray_waitingBalloonTitle" xml:space="preserve">
+    <value>正在等待 Cloudflare 限制</value>
+  </data>
+  <data name="tray_waitingBalloonBodyFmt" xml:space="preserve">
+    <value>清除将在 {0} 秒后自动继续。你可以在托盘菜单中取消。</value>
+  </data>
+  <data name="tray_cancelWaiting" xml:space="preserve">
+    <value>取消等待中的清除</value>
+  </data>
+  <data name="devMode_badge" xml:space="preserve">
+    <value>开发模式</value>
+  </data>
+  <data name="devMode_a11yFmt" xml:space="preserve">
+    <value>Development Mode 已开启,剩余 {0}</value>
+  </data>
+  <data name="devMode_titleFmt" xml:space="preserve">
+    <value>Development Mode 已开启 · 剩余 {0}</value>
+  </data>
+  <data name="devMode_body" xml:space="preserve">
+    <value>Cloudflare 正在绕过此区域的缓存,访客会直接从源服务器获取内容。在 Development Mode 结束前,清除不会产生任何变化(它会在 3 小时后自动关闭)。</value>
+  </data>
+  <data name="duration_hoursMinutesFmt" xml:space="preserve">
+    <value>{0} 小时 {1} 分钟</value>
+  </data>
+  <data name="duration_minutesFmt" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="duration_underMinute" xml:space="preserve">
+    <value>不到 1 分钟</value>
+  </data>
+  <data name="zoneList_urlMatchFmt" xml:space="preserve">
+    <value>{0} 属于区域 {1}。</value>
+  </data>
+  <data name="zoneList_urlMatchOtherAccountFmt" xml:space="preserve">
+    <value>{0} 属于账户 {2} 中的区域 {1}。</value>
+  </data>
+  <data name="zoneList_urlOpenZone" xml:space="preserve">
+    <value>打开区域</value>
+  </data>
+  <data name="zoneList_urlPurgeUrl" xml:space="preserve">
+    <value>清除此 URL…</value>
+  </data>
+  <data name="zoneList_urlNoMatchFmt" xml:space="preserve">
+    <value>你的账户中没有与 {0} 匹配的区域。</value>
+  </data>
+  <data name="zoneDetail_openInCloudflare" xml:space="preserve">
+    <value>在 Cloudflare 中打开</value>
+  </data>
+  <data name="zoneDetail_openInCloudflareHint" xml:space="preserve">
+    <value>在浏览器中打开 Cloudflare 仪表板里此区域的缓存设置。</value>
+  </data>
+  <data name="deepLink_invalidTitle" xml:space="preserve">
+    <value>无法识别的链接</value>
+  </data>
+  <data name="deepLink_invalidBody" xml:space="preserve">
+    <value>FlarePurge 无法识别此链接，因此没有执行任何操作。</value>
+  </data>
+  <data name="deepLink_notFoundTitle" xml:space="preserve">
+    <value>找不到区域</value>
+  </data>
+  <data name="deepLink_zoneNotFoundBody" xml:space="preserve">
+    <value>你的账户中都没有此区域。请打开它所属的账户后重试。</value>
+  </data>
+  <data name="deepLink_urlNoZoneFmt" xml:space="preserve">
+    <value>你的区域中没有包含 {0} 的。</value>
+  </data>
+  <data name="history_sourceTray" xml:space="preserve">
+    <value>来自通知区域</value>
+  </data>
+  <data name="history_sourceLink" xml:space="preserve">
+    <value>来自链接</value>
+  </data>
+  <data name="history_sourceShare" xml:space="preserve">
+    <value>来自共享</value>
+  </data>
+  <data name="history_sourceJumpList" xml:space="preserve">
+    <value>来自跳转列表</value>
   </data>
 </root>

@@ -76,7 +76,16 @@ public sealed class ZoneJsonConverter : JsonConverter<Zone>
             }
         }
 
-        return new Zone(id, name, status, nameServers, accountId, accountName, planName, createdOn);
+        // Absent, null or not a number reads as "off" (0); a fraction is truncated.
+        var developmentMode = 0;
+        if (root.TryGetProperty("development_mode", out var dm) && dm.ValueKind == JsonValueKind.Number)
+        {
+            if (dm.TryGetInt32(out var seconds)) developmentMode = seconds;
+            else if (dm.TryGetDouble(out var d) && !double.IsNaN(d))
+                developmentMode = (int)Math.Clamp(d, int.MinValue, int.MaxValue);
+        }
+
+        return new Zone(id, name, status, nameServers, accountId, accountName, planName, createdOn, developmentMode);
     }
 
     public override void Write(Utf8JsonWriter writer, Zone value, JsonSerializerOptions options)

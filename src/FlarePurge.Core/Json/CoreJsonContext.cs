@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using FlarePurge.Core.Api;
 using FlarePurge.Core.Auth;
 using FlarePurge.Core.Models;
+using FlarePurge.Core.Purge;
 using FlarePurge.Core.Status;
 
 namespace FlarePurge.Core.Json;
@@ -23,6 +24,8 @@ namespace FlarePurge.Core.Json;
 [JsonSerializable(typeof(RemoteStatus))]
 [JsonSerializable(typeof(ZoneCacheEntry))]
 [JsonSerializable(typeof(ZoneCacheData))]
+[JsonSerializable(typeof(ProtectedTokenFile))]
+[JsonSerializable(typeof(StoredPurgeHistory))]
 [JsonSourceGenerationOptions(
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     PropertyNamingPolicy = JsonKnownNamingPolicy.Unspecified)]

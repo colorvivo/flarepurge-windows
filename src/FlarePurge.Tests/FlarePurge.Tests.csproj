@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\FlarePurge.Core\FlarePurge.Core.csproj" />
+    <ProjectReference Include="..\FlarePurge.EditionStub\FlarePurge.EditionStub.csproj" />
   </ItemGroup>
 
 </Project>

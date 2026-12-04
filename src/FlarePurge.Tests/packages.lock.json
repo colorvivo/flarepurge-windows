@@ -123,6 +123,12 @@
       },
       "flarepurge.core": {
         "type": "Project"
+      },
+      "flarepurge.editionstub": {
+        "type": "Project",
+        "dependencies": {
+          "FlarePurge.Core": "[1.8.0, )"
+        }
       }
     }
   }

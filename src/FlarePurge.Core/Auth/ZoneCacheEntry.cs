@@ -13,13 +13,25 @@ public sealed record CachedZone(
     [property: JsonPropertyName("account_id")] string? AccountId,
     [property: JsonPropertyName("account_name")] string? AccountName,
     [property: JsonPropertyName("plan_name")] string? PlanName,
-    [property: JsonPropertyName("created_on")] DateTimeOffset? CreatedOn)
+    [property: JsonPropertyName("created_on")] DateTimeOffset? CreatedOn,
+    [property: JsonPropertyName("development_mode_ends_at")] DateTimeOffset? DevelopmentModeEndsAt = null)
 {
-    public static CachedZone From(Zone z)
-        => new(z.Id, z.Name, z.Status, z.NameServers, z.AccountId, z.AccountName, z.PlanName, z.CreatedOn);
+    /// <param name="z">The zone as fetched.</param>
+    /// <param name="fetchedAt">When it was fetched: Development Mode is stored as its end time.</param>
+    public static CachedZone FromFetched(Zone z, DateTimeOffset fetchedAt)
+        => new(z.Id, z.Name, z.Status, z.NameServers, z.AccountId, z.AccountName, z.PlanName, z.CreatedOn,
+            z.IsDevelopmentModeOn ? fetchedAt.AddSeconds(z.DevelopmentModeSeconds) : null);
 
-    public Zone ToZone()
-        => new(Id, Name, Status, NameServers, AccountId, AccountName, PlanName, CreatedOn);
+    public static CachedZone From(Zone z) => FromFetched(z, DateTimeOffset.UtcNow);
+
+    /// <param name="now">Development Mode's time left is counted from here.</param>
+    public Zone ToZone(DateTimeOffset now)
+        => new(Id, Name, Status, NameServers, AccountId, AccountName, PlanName, CreatedOn,
+            DevelopmentModeEndsAt is { } end && end > now
+                ? (int)Math.Min(int.MaxValue, Math.Ceiling((end - now).TotalSeconds))
+                : 0);
+
+    public Zone ToZone() => ToZone(DateTimeOffset.UtcNow);
 }
 
 public sealed record ZoneCacheEntry(

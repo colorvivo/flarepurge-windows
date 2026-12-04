@@ -7,18 +7,21 @@ namespace FlarePurge.App.ViewModels;
 
 public sealed partial class AboutViewModel : ObservableObject
 {
+    private readonly FlarePurge.Core.Edition.IEdition _edition;
+
+    public AboutViewModel(FlarePurge.Core.Edition.IEdition edition) => _edition = edition;
+
     public string AppName => "FlarePurge";
 
-    // Deliberately Windows-specific + locale-neutral: same value on all
-    // locales. Apple's `about_description` talks about "Apple devices".
-    public string Tagline => "Purge your Cloudflare cache in three clicks.";
+    // U-13: localized (this was a fixed English line in every language).
+    public string Tagline => L.S("prefs_about_tagline");
 
     public string Version
     {
         get
         {
             var version = Assembly.GetExecutingAssembly().GetName().Version;
-            return version is null ? "1.7.3" : $"{version.Major}.{version.Minor}.{version.Build}";
+            return version is null ? "1.8.0" : $"{version.Major}.{version.Minor}.{version.Build}";
         }
     }
 
@@ -40,7 +43,8 @@ public sealed partial class AboutViewModel : ObservableObject
     public string Tracking => L.S("mac_about_spec_tracking_value");
     public string TokenStorage => "Windows Credential Vault · DPAPI";
     public string Languages => L.S("mac_about_spec_languages_value");
-    public string Price => L.S("mac_about_spec_price_value");
+    // The edition may replace the price line; the free edition keeps this text.
+    public string Price => _edition.AboutPriceLabel() ?? L.S("mac_about_spec_price_value");
 
     public string MadeWith => L.S("mac_about_madeWith");
 

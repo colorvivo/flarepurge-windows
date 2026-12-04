@@ -5,11 +5,22 @@ using Windows.Security.Credentials;
 
 namespace FlarePurge.Core.Auth;
 
-// PasswordVault encrypts entries with DPAPI tied to the Windows user profile,
-// equivalent to iOS's kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly. The
-// vault is per-user — a second Windows account on the same machine cannot read
-// another user's credentials. Sync to Microsoft Account is opt-in and mirrors
-// the default non-synced iOS behaviour.
+// Token store backed by the Windows Credential Locker (PasswordVault).
+//
+// What it really guarantees (corrected in the Dec 2026 audit, W-02):
+// - Entries are encrypted at rest with DPAPI bound to the Windows user profile;
+//   another Windows user on the same machine cannot read them.
+// - It is NOT isolated per app. FlarePurge is a full-trust (runFullTrust)
+//   packaged app, so any process running as the same user can enumerate and
+//   read entries under our resource name, and they appear in Credential Manager.
+// - Credential Locker entries can roam to other devices signed in with the same
+//   Microsoft account, depending on the user's sync settings. This is NOT the
+//   iOS "ThisDeviceOnly" behaviour and it is not an opt-in we control.
+// - Entries live outside the package container, so they most likely survive an
+//   uninstall (to be confirmed in the VM).
+//
+// ProtectedFileKeychain (DPAPI + app entropy in the package's LocalState) is the
+// replacement, behind DependencyInjection.UseDpapiTokenStore until verified.
 //
 // Requires Package Identity (MSIX). Tests use EphemeralKeychain instead.
 public sealed class WindowsCredentialKeychain : IKeychainProvider

@@ -6,10 +6,6 @@
     xmlns:vm="using:FlarePurge.App.ViewModels"
     xmlns:loc="using:FlarePurge.App.Localization">
 
-    <UserControl.KeyboardAccelerators>
-        <KeyboardAccelerator Key="Escape" Invoked="OnEscape"/>
-    </UserControl.KeyboardAccelerators>
-
     <Grid Padding="4,4,4,8" RowSpacing="8" MinWidth="600">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -17,9 +13,10 @@
         </Grid.RowDefinitions>
 
         <StackPanel x:Name="HeaderPanel" Grid.Row="0" Spacing="2" Margin="6,0,6,0">
-            <TextBlock Text="§ AJUSTES" Style="{StaticResource FPOverlineStyle}"/>
+            <TextBlock Text="{x:Bind loc:L.S('settings_overline'), Mode=OneTime}" Style="{StaticResource FPOverlineStyle}"/>
             <TextBlock Text="{x:Bind loc:L.S('settings_title'), Mode=OneTime}"
                        Style="{StaticResource FPDisplayStyle}"
+                   AutomationProperties.HeadingLevel="Level1"
                        Foreground="{ThemeResource FPTextPrimaryBrush}"/>
         </StackPanel>
 
@@ -34,6 +31,7 @@
                         <StackPanel Spacing="10">
                             <TextBlock Text="{x:Bind loc:L.S('settings_section_appearance'), Mode=OneTime}"
                                        Style="{StaticResource FPTitleStyle}"
+                   AutomationProperties.HeadingLevel="Level2"
                                        Foreground="{ThemeResource FPTextPrimaryBrush}"/>
 
                             <Grid ColumnSpacing="12">
@@ -51,6 +49,7 @@
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <ComboBox Grid.Column="1"
+                                          AutomationProperties.Name="{x:Bind loc:L.S('settings_colorScheme'), Mode=OneTime}"
                                           ItemsSource="{x:Bind ViewModel.ThemeOptions}"
                                           SelectedItem="{x:Bind ViewModel.SelectedTheme, Mode=TwoWay}"
                                           DisplayMemberPath="Display"
@@ -72,6 +71,7 @@
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <ComboBox Grid.Column="1"
+                                          AutomationProperties.Name="{x:Bind loc:L.S('settings_language'), Mode=OneTime}"
                                           ItemsSource="{x:Bind ViewModel.LanguageOptions}"
                                           SelectedItem="{x:Bind ViewModel.SelectedLanguage, Mode=TwoWay}"
                                           DisplayMemberPath="Display"
@@ -87,6 +87,7 @@
                         <StackPanel Spacing="10">
                             <TextBlock Text="{x:Bind loc:L.S('settings_section_security'), Mode=OneTime}"
                                        Style="{StaticResource FPTitleStyle}"
+                   AutomationProperties.HeadingLevel="Level2"
                                        Foreground="{ThemeResource FPTextPrimaryBrush}"/>
 
                             <Grid ColumnSpacing="12">
@@ -104,6 +105,7 @@
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1"
+                                          AutomationProperties.Name="{x:Bind loc:L.S('settings_confirmPurgeAll'), Mode=OneTime}"
                                               IsOn="{x:Bind ViewModel.ConfirmPurgeEverything, Mode=TwoWay}"
                                               OnContent="" OffContent=""/>
                             </Grid>
@@ -123,6 +125,7 @@
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1"
+                                          AutomationProperties.Name="{x:Bind loc:L.S('settings_confirmPurgeSelective'), Mode=OneTime}"
                                               IsOn="{x:Bind ViewModel.ConfirmBulkPurge, Mode=TwoWay}"
                                               OnContent="" OffContent=""/>
                             </Grid>
@@ -136,6 +139,7 @@
                         <StackPanel Spacing="10">
                             <TextBlock Text="{x:Bind loc:L.S('settings_section_window'), Mode=OneTime}"
                                        Style="{StaticResource FPTitleStyle}"
+                   AutomationProperties.HeadingLevel="Level2"
                                        Foreground="{ThemeResource FPTextPrimaryBrush}"/>
 
                             <Grid ColumnSpacing="12">
@@ -153,18 +157,22 @@
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="1"
+                                          AutomationProperties.Name="{x:Bind loc:L.S('settings_window_minimize'), Mode=OneTime}"
                                               IsOn="{x:Bind ViewModel.MinimizeToTray, Mode=TwoWay}"
                                               OnContent="" OffContent=""/>
                             </Grid>
                         </StackPanel>
                     </Border>
 
+                    <!-- Sections added by the edition module (none in the free edition). -->
+                    <StackPanel x:Name="EditionSettingsHost" Spacing="12"/>
+
                 </StackPanel>
             </PivotItem>
 
             <PivotItem Header="{x:Bind loc:L.S('sidebar_apiAccounts'), Mode=OneTime}" Margin="0,8,0,0">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="{x:Bind loc:L.S('accounts_footer'), Mode=OneTime}"
+                    <TextBlock Text="{x:Bind loc:L.S('accounts_footerWindows'), Mode=OneTime}"
                                Style="{StaticResource FPCaptionStyle}"
                                Foreground="{ThemeResource FPTextSecondaryBrush}"
                                TextWrapping="Wrap"/>
@@ -177,7 +185,7 @@
 
                     <Button Click="OnAddAccountClick"
                             HorizontalAlignment="Left"
-                            Style="{StaticResource AccentButtonStyle}">
+                            Style="{StaticResource FPAccentButtonStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE710;" FontSize="12"/>
                             <TextBlock Text="{x:Bind loc:L.S('accounts_add'), Mode=OneTime}"/>

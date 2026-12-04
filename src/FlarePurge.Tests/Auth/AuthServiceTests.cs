@@ -85,6 +85,22 @@ public class AuthServiceTests
         client.Calls.Should().HaveCount(2);
     }
 
+    [Theory]
+    [InlineData("expired", TokenProblem.Expired)]
+    [InlineData("disabled", TokenProblem.Revoked)]
+    public async Task ValidateAndFetchAccountsAsync_InactiveToken_IsRejected(string status, TokenProblem expected)
+    {
+        var client = new FakeApiClient()
+            .EnqueueGet(new ApiResponse<TokenVerification>(true, [], [], new TokenVerification("t", status), null));
+        var svc = new AuthService(client);
+
+        var act = async () => await svc.ValidateAndFetchAccountsAsync();
+
+        var ex = (await act.Should().ThrowAsync<CloudflareApiException>()).Which;
+        ex.Error.Should().BeOfType<CloudflareApiError.Unauthorized>().Which.Problem.Should().Be(expected);
+        client.Calls.Should().ContainSingle("the accounts are not listed for a token that does not work");
+    }
+
     [Fact]
     public void DeriveAccountsFromZones_SkipsZonesWithoutAccount()
     {

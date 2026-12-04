@@ -23,7 +23,13 @@
             <Color x:Key="FPAccent">#F38020</Color>
             <Color x:Key="FPAccentHover">#D96A10</Color>
             <Color x:Key="FPAccentSubtle">#FFF4E6</Color>
-            <Color x:Key="FPTextOnAccent">#FFFFFF</Color>
+            <!-- Orange used as TEXT or icon on light surfaces: #F38020 is only
+                 2.65:1 on white. #A84C0E is >= 4.89:1 on every light surface. -->
+            <Color x:Key="FPAccentText">#A84C0E</Color>
+            <Color x:Key="FPTextOnAccent">#1A1A1A</Color>
+            <!-- Accent button states: each keeps FPTextOnAccent >= 4.5:1. -->
+            <Color x:Key="FPAccentButtonHover">#E8781A</Color>
+            <Color x:Key="FPAccentButtonPressed">#D96A10</Color>
 
             <!-- Mica surfaces -->
             <Color x:Key="FPMicaBase">#F3F3F3</Color>
@@ -38,7 +44,7 @@
             <!-- Text -->
             <Color x:Key="FPTextPrimary">#1A1A1A</Color>
             <Color x:Key="FPTextSecondary">#5C5C5C</Color>
-            <Color x:Key="FPTextTertiary">#8A8A8A</Color>
+            <Color x:Key="FPTextTertiary">#6B6B6B</Color>
 
             <!-- Semantic -->
             <Color x:Key="FPSuccess">#0E7D3A</Color>
@@ -50,7 +56,10 @@
             <SolidColorBrush x:Key="FPAccentBrush" Color="{StaticResource FPAccent}"/>
             <SolidColorBrush x:Key="FPAccentHoverBrush" Color="{StaticResource FPAccentHover}"/>
             <SolidColorBrush x:Key="FPAccentSubtleBrush" Color="{StaticResource FPAccentSubtle}"/>
+            <SolidColorBrush x:Key="FPAccentTextBrush" Color="{StaticResource FPAccentText}"/>
             <SolidColorBrush x:Key="FPTextOnAccentBrush" Color="{StaticResource FPTextOnAccent}"/>
+            <SolidColorBrush x:Key="FPAccentButtonHoverBrush" Color="{StaticResource FPAccentButtonHover}"/>
+            <SolidColorBrush x:Key="FPAccentButtonPressedBrush" Color="{StaticResource FPAccentButtonPressed}"/>
             <SolidColorBrush x:Key="FPMicaBaseBrush" Color="{StaticResource FPMicaBase}"/>
             <SolidColorBrush x:Key="FPMicaCardBrush" Color="{StaticResource FPMicaCard}"/>
             <SolidColorBrush x:Key="FPMicaPanelBrush" Color="{StaticResource FPMicaPanel}"/>
@@ -75,7 +84,10 @@
             <Color x:Key="FPAccent">#F38020</Color>
             <Color x:Key="FPAccentHover">#FF9A3D</Color>
             <Color x:Key="FPAccentSubtle">#3A2410</Color>
-            <Color x:Key="FPTextOnAccent">#FFFFFF</Color>
+            <Color x:Key="FPAccentText">#F38020</Color>
+            <Color x:Key="FPTextOnAccent">#1A1A1A</Color>
+            <Color x:Key="FPAccentButtonHover">#FF9A3D</Color>
+            <Color x:Key="FPAccentButtonPressed">#E07418</Color>
 
             <!-- Mica surfaces -->
             <Color x:Key="FPMicaBase">#1F1F1F</Color>
@@ -90,7 +102,7 @@
             <!-- Text -->
             <Color x:Key="FPTextPrimary">#F5F5F5</Color>
             <Color x:Key="FPTextSecondary">#B8B8B8</Color>
-            <Color x:Key="FPTextTertiary">#8A8A8A</Color>
+            <Color x:Key="FPTextTertiary">#A0A0A0</Color>
 
             <!-- Semantic -->
             <Color x:Key="FPSuccess">#3EC46F</Color>
@@ -102,7 +114,10 @@
             <SolidColorBrush x:Key="FPAccentBrush" Color="{StaticResource FPAccent}"/>
             <SolidColorBrush x:Key="FPAccentHoverBrush" Color="{StaticResource FPAccentHover}"/>
             <SolidColorBrush x:Key="FPAccentSubtleBrush" Color="{StaticResource FPAccentSubtle}"/>
+            <SolidColorBrush x:Key="FPAccentTextBrush" Color="{StaticResource FPAccentText}"/>
             <SolidColorBrush x:Key="FPTextOnAccentBrush" Color="{StaticResource FPTextOnAccent}"/>
+            <SolidColorBrush x:Key="FPAccentButtonHoverBrush" Color="{StaticResource FPAccentButtonHover}"/>
+            <SolidColorBrush x:Key="FPAccentButtonPressedBrush" Color="{StaticResource FPAccentButtonPressed}"/>
             <SolidColorBrush x:Key="FPMicaBaseBrush" Color="{StaticResource FPMicaBase}"/>
             <SolidColorBrush x:Key="FPMicaCardBrush" Color="{StaticResource FPMicaCard}"/>
             <SolidColorBrush x:Key="FPMicaPanelBrush" Color="{StaticResource FPMicaPanel}"/>
@@ -122,15 +137,28 @@
              HIGH CONTRAST (accessibility — stub; fallback a Dark)
              ═══════════════════════════════════════════════════════════════ -->
         <ResourceDictionary x:Key="HighContrast">
+            <!-- A-1: every FP brush must exist here, or a {ThemeResource} that
+                 is missing crashes the window on launch in a contrast theme. -->
             <StaticResource x:Key="FPAccentBrush" ResourceKey="SystemColorHighlightColorBrush"/>
+            <StaticResource x:Key="FPAccentHoverBrush" ResourceKey="SystemColorHighlightColorBrush"/>
+            <StaticResource x:Key="FPAccentSubtleBrush" ResourceKey="SystemColorWindowColorBrush"/>
+            <StaticResource x:Key="FPAccentTextBrush" ResourceKey="SystemColorHotlightColorBrush"/>
+            <StaticResource x:Key="FPTextOnAccentBrush" ResourceKey="SystemColorHighlightTextColorBrush"/>
+            <StaticResource x:Key="FPAccentButtonHoverBrush" ResourceKey="SystemColorHighlightColorBrush"/>
+            <StaticResource x:Key="FPAccentButtonPressedBrush" ResourceKey="SystemColorHighlightColorBrush"/>
             <StaticResource x:Key="FPTextPrimaryBrush" ResourceKey="SystemColorWindowTextColorBrush"/>
-            <StaticResource x:Key="FPTextSecondaryBrush" ResourceKey="SystemColorGrayTextColorBrush"/>
+            <StaticResource x:Key="FPTextSecondaryBrush" ResourceKey="SystemColorWindowTextColorBrush"/>
+            <StaticResource x:Key="FPTextTertiaryBrush" ResourceKey="SystemColorWindowTextColorBrush"/>
             <StaticResource x:Key="FPSurfaceBrush" ResourceKey="SystemColorWindowColorBrush"/>
             <StaticResource x:Key="FPMicaBaseBrush" ResourceKey="SystemColorWindowColorBrush"/>
             <StaticResource x:Key="FPMicaCardBrush" ResourceKey="SystemColorWindowColorBrush"/>
             <StaticResource x:Key="FPMicaPanelBrush" ResourceKey="SystemColorWindowColorBrush"/>
             <StaticResource x:Key="FPBorderNeutralBrush" ResourceKey="SystemColorWindowTextColorBrush"/>
             <StaticResource x:Key="FPBorderSubtleBrush" ResourceKey="SystemColorWindowTextColorBrush"/>
+            <StaticResource x:Key="FPSuccessBrush" ResourceKey="SystemColorWindowTextColorBrush"/>
+            <StaticResource x:Key="FPSuccessSubtleBrush" ResourceKey="SystemColorWindowColorBrush"/>
+            <StaticResource x:Key="FPDangerBrush" ResourceKey="SystemColorWindowTextColorBrush"/>
+            <StaticResource x:Key="FPDangerSubtleBrush" ResourceKey="SystemColorWindowColorBrush"/>
         </ResourceDictionary>
 
     </ResourceDictionary.ThemeDictionaries>

@@ -46,6 +46,34 @@ internal sealed class FakeApiClient : IApiClient
         return Dispatch<T>();
     }
 
+    public Task<ApiResponse<T>> PostOnceAsync<TBody, T>(string path, TBody body, CancellationToken ct = default)
+    {
+        Calls.Add(new CallRecord(HttpMethod.Post, path, Query: null, Body: body, Once: true));
+        return Dispatch<T>();
+    }
+
+    public FakeApiClient EnqueueRaw<T>(T response)
+    {
+        _responses.Enqueue(() => response!);
+        return this;
+    }
+
+    public Task<T> PostRawOnceAsync<TBody, T>(string path, TBody body, CancellationToken ct = default)
+    {
+        Calls.Add(new CallRecord(HttpMethod.Post, path, Query: null, Body: body, Once: true));
+        if (_responses.Count == 0)
+            throw new InvalidOperationException("No queued response.");
+        var next = _responses.Dequeue();
+        try
+        {
+            return Task.FromResult((T)next());
+        }
+        catch (CloudflareApiException ex)
+        {
+            return Task.FromException<T>(ex);
+        }
+    }
+
     private Task<ApiResponse<T>> Dispatch<T>()
     {
         if (_responses.Count == 0)
@@ -65,5 +93,6 @@ internal sealed class FakeApiClient : IApiClient
         HttpMethod Method,
         string Path,
         IReadOnlyList<(string Key, string Value)>? Query,
-        object? Body);
+        object? Body,
+        bool Once = false);
 }

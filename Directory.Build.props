@@ -1,11 +1,11 @@
 <Project>
   <PropertyGroup>
     <!-- Versioning compartido entre todos los .csproj.
-         Salto 1.0.x -> 1.7.3 para alinear la numeración con la app Apple/macOS
+         Misma versión en las tres apps (1.0.x -> 1.7.3 para alinear con Apple/macOS; 1.8.0 en lockstep)
          (paridad de versión entre plataformas). -->
-    <Version>1.7.3</Version>
-    <AssemblyVersion>1.7.3.0</AssemblyVersion>
-    <FileVersion>1.7.3.0</FileVersion>
+    <Version>1.8.0</Version>
+    <AssemblyVersion>1.8.0.0</AssemblyVersion>
+    <FileVersion>1.8.0.0</FileVersion>
 
     <!-- C# 13 y nullable por defecto -->
     <LangVersion>13</LangVersion>

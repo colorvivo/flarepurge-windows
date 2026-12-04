@@ -19,6 +19,10 @@
                        Style="{StaticResource FPHeroBrandStyle}"
                        Foreground="{ThemeResource FPTextPrimaryBrush}"/>
 
+            <TextBlock Text="{x:Bind ViewModel.ExtraPermissionsText, Mode=OneTime}"
+                       Visibility="{x:Bind local:TokenWizardView.BoolToVis(ViewModel.HasExtraPermissions), Mode=OneTime}"
+                       Style="{StaticResource FPMonoSmallStyle}"
+                       Foreground="{ThemeResource FPTextSecondaryBrush}"/>
             <TextBlock Text="{x:Bind loc:L.S('tokenWizard_required_body'), Mode=OneTime}"
                        Style="{StaticResource FPBodyStyle}"
                        Foreground="{ThemeResource FPTextSecondaryBrush}"
@@ -29,6 +33,7 @@
                            Style="{StaticResource FPCaptionStyle}"
                            Foreground="{ThemeResource FPTextSecondaryBrush}"/>
                 <TextBox PlaceholderText="{x:Bind loc:L.S('tokenWizard_labelPlaceholder'), Mode=OneTime}"
+                         AutomationProperties.Name="{x:Bind loc:L.S('tokenWizard_labelHeader'), Mode=OneTime}"
                          Text="{x:Bind ViewModel.Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                          IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
                          MaxLength="60"
@@ -47,7 +52,10 @@
                      pantalla/capturas/screen-share y evitar que el corrector o
                      el diccionario del sistema lo persistan. Password no admite
                      x:Bind TwoWay por diseño → se empuja al VM en PasswordChanged. -->
+                <!-- A token is Latin text: left to right in every language. -->
                 <PasswordBox x:Name="TokenBox"
+                             FlowDirection="LeftToRight"
+                             AutomationProperties.Name="{x:Bind loc:L.S('tokenWizard_tokenHeader'), Mode=OneTime}"
                              PlaceholderText="{x:Bind loc:L.S('tokenWizard_paste_placeholder'), Mode=OneTime}"
                              IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
                              PasswordChanged="OnTokenChanged"
@@ -57,7 +65,7 @@
             <Button Content="{x:Bind loc:L.S('account_verify'), Mode=OneTime}"
                     Command="{x:Bind ViewModel.AddTokenCommand}"
                     IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
-                    Style="{StaticResource AccentButtonStyle}"
+                    Style="{StaticResource FPAccentButtonStyle}"
                     HorizontalAlignment="Stretch"/>
 
             <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
@@ -66,6 +74,7 @@
                           HorizontalAlignment="Center"/>
 
             <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                       AutomationProperties.LiveSetting="Assertive"
                        Visibility="{x:Bind local:TokenWizardView.BoolToVis(ViewModel.HasError), Mode=OneWay}"
                        Style="{StaticResource FPBodyStyle}"
                        Foreground="{ThemeResource SystemFillColorCriticalBrush}"
@@ -75,7 +84,7 @@
                         Spacing="8">
                 <TextBlock Text="{x:Bind loc:L.S('tokenWizard_success_title'), Mode=OneTime}"
                            Style="{StaticResource FPBodyStyle}"
-                           Foreground="{ThemeResource FPAccentBrush}"
+                           Foreground="{ThemeResource FPAccentTextBrush}"
                            FontWeight="SemiBold"/>
                 <TextBlock Text="{x:Bind ViewModel.SuccessSummary, Mode=OneWay}"
                            Style="{StaticResource FPBodyStyle}"

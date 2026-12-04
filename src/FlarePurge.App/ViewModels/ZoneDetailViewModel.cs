@@ -1,6 +1,5 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -15,14 +14,9 @@ public sealed partial class ZoneDetailViewModel : ObservableObject
 {
     private readonly ICacheService _cache;
     private readonly IPurgeHistoryStore _history;
+    private CancellationTokenSource? _run;
 
     public ZoneDisplayItem Zone { get; }
-
-    [ObservableProperty]
-    private string _urlsInput = string.Empty;
-
-    [ObservableProperty]
-    private string _hostsInput = string.Empty;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsIdle))]
@@ -37,17 +31,36 @@ public sealed partial class ZoneDetailViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsLastResultSuccess))]
     private bool _lastResultSuccess;
 
+    /// <summary>Countdown shown while Cloudflare's rate limit makes the purge wait; empty otherwise.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsWaiting))]
+    private string _waitMessage = string.Empty;
+
+    /// <summary>Development Mode line ("Development Mode on · 2 h 10 min left"), empty when off.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsDevModeOn))]
+    private string _devModeTitle = string.Empty;
+
     public ZoneDetailViewModel(ZoneDisplayItem zone, ICacheService cache, IPurgeHistoryStore history)
     {
         Zone = zone;
         _cache = cache;
         _history = history;
+        RefreshDevMode();
     }
 
     public bool IsIdle => !IsPurging;
     public bool HasResult => !string.IsNullOrEmpty(LastResult);
     public bool IsLastResultSuccess => HasResult && LastResultSuccess;
     public bool IsLastResultError => HasResult && !LastResultSuccess;
+    public bool IsWaiting => !string.IsNullOrEmpty(WaitMessage);
+    public bool IsDevModeOn => !string.IsNullOrEmpty(DevModeTitle);
+
+    /// <summary>Recomputes the time left (the view calls it on a timer).</summary>
+    public void RefreshDevMode()
+        => DevModeTitle = Zone.DevModeTimeLeft is { } left
+            ? L.Format("devMode_titleFmt", PurgeText.Duration(left))
+            : string.Empty;
 
     public void SetExternalResult(string message, bool success = true)
     {
@@ -56,65 +69,43 @@ public sealed partial class ZoneDetailViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void CancelWait() => _run?.Cancel();
+
+    [RelayCommand]
     private async Task PurgeEverythingAsync()
-    {
-        await RunAsync(async () =>
-        {
-            var result = await _cache.PurgeEverythingAsync(Zone.Id).ConfigureAwait(true);
-            _history.Record(new PurgeHistoryEntry(
-                DateTimeOffset.Now, PurgeKind.Everything, Zone.Name, 1, true, result.Id, null));
-            Success(L.Format("purge_queuedIdFmt", result.Id));
-        }).ConfigureAwait(true);
-    }
-
-    [RelayCommand]
-    private async Task PurgeUrlsAsync()
-    {
-        var urls = ParseLines(UrlsInput);
-        if (urls.Count == 0) { Fail(L.S("selective_urlsEmptyError")); return; }
-
-        await RunAsync(async () =>
-        {
-            var batch = await _cache.PurgeUrlsAsync(Zone.Id, urls).ConfigureAwait(true);
-            if (batch.IsFullSuccess)
-            {
-                Success(urls.Count == 1
-                    ? L.Format("selective_successUrlOne", batch.FirstPurgeId ?? string.Empty)
-                    : L.Format("selective_successUrlsFmt", urls.Count, batch.FirstPurgeId ?? string.Empty));
-            }
-            else
-            {
-                var err = batch.FirstFailure?.UserMessage ?? L.S("selective_partialDefaultErr");
-                Fail(L.Format("selective_partialFailFmt", batch.SuccessCount, batch.Chunks.Count, err));
-            }
-        }).ConfigureAwait(true);
-    }
-
-    [RelayCommand]
-    private async Task PurgeHostsAsync()
-    {
-        var hosts = ParseLines(HostsInput);
-        if (hosts.Count == 0) { Fail(L.S("selective_hostsEmptyError")); return; }
-
-        await RunAsync(async () =>
-        {
-            var result = await _cache.PurgeHostsAsync(Zone.Id, hosts).ConfigureAwait(true);
-            Success(L.Format("selective_successHostsFmt", result.Id));
-        }).ConfigureAwait(true);
-    }
-
-    private async Task RunAsync(Func<Task> action)
     {
         IsPurging = true;
         LastResult = string.Empty;
-        try { await action().ConfigureAwait(true); }
+        using var run = new CancellationTokenSource();
+        _run = run;
+        // Reports are posted to the UI thread and can land after the purge ended.
+        var progress = new Progress<PurgeProgress>(p =>
+        {
+            if (ReferenceEquals(_run, run)) WaitMessage = PurgeText.Waiting(p) ?? string.Empty;
+        });
+        try
+        {
+            var result = await _cache.PurgeEverythingAsync(Zone.Id, run.Token, progress).ConfigureAwait(true);
+            _history.Record(new PurgeHistoryEntry(
+                DateTimeOffset.Now, PurgeKind.Everything, Zone.Name, 1, true, result.Id, null));
+            Success(L.Format("purge_queuedIdFmt", result.Id));
+        }
+        catch (CloudflareApiException ex) when (ex.Error is CloudflareApiError.Cancelled)
+        {
+            Fail(L.S("rateLimit_cancelled"));
+        }
         catch (CloudflareApiException ex)
         {
             _history.Record(new PurgeHistoryEntry(
                 DateTimeOffset.Now, PurgeKind.Everything, Zone.Name, 1, false, null, ex.Error.UserMessage));
             Fail(ex.Error.UserMessage);
         }
-        finally { IsPurging = false; }
+        finally
+        {
+            _run = null;
+            WaitMessage = string.Empty;
+            IsPurging = false;
+        }
     }
 
     private void Success(string message)
@@ -128,10 +119,4 @@ public sealed partial class ZoneDetailViewModel : ObservableObject
         LastResultSuccess = false;
         LastResult = message;
     }
-
-    private static IReadOnlyList<string> ParseLines(string raw) =>
-        raw.Split(['\n', '\r'], StringSplitOptions.RemoveEmptyEntries)
-           .Select(l => l.Trim())
-           .Where(l => l.Length > 0)
-           .ToArray();
 }

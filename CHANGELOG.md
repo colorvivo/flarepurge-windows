@@ -10,6 +10,43 @@ Change history for **FlarePurge for Windows**. Format based on
 > Some entries reference cross-platform parity work (macOS / Android) that lives
 > in separate repositories.
 
+## [1.8.0] — 2026-12-03
+
+### Added
+- URL and host purges are sent in requests of 100 (was 30), Cloudflare's limit on every plan.
+- When Cloudflare's purge rate limit is hit (HTTP 429 or error 1134), the purge waits with a visible countdown and resumes on its own instead of failing. Each wait lasts at most 2 minutes and a request waits at most 5 times in a row (the same limits as on macOS, iOS and Android). You can cancel, and whatever was not sent stays ready to retry. Applies to purge everything, selective purge, favourites and the tray.
+- Development Mode: a badge in the zone list and a banner in the zone with the time left ("2 h 10 min left"). No new token permission.
+- Paste a URL in the zone filter to find its zone (longest match, across all your accounts; IDN, ports and trailing dots handled), then open the zone or purge that URL. Matching is local, with no API calls.
+- The purge history is kept across restarts (up to 500 entries and 90 days, as on macOS and Android). It never stores tokens.
+- "Open in Cloudflare" in the zone screen opens the zone's cache settings in the Cloudflare dashboard.
+- `flarepurge://` links open a zone (`flarepurge://zone/<zone id>`) or prepare the purge of a URL (`flarepurge://purge?url=…`). Every value is checked (zone id format, http/https only, length limits) and a purge always asks for confirmation. The history shows where a purge came from (tray, link…).
+- Esc clears the zone filter in one key press (the system × only shows while the box has focus).
+
+### Fixed
+- The app no longer crashes on launch with a high-contrast theme, and every colour follows the contrast theme.
+- Purge confirmations: Enter no longer purges (focus starts on Cancel); the icon, description and "can't be undone" note are visible again.
+- Starring a zone could close the app; favourites keep their order, sync with the tray and drop zones that no longer exist.
+- The tray menu didn't open; purging one favourite from the tray now asks for confirmation when that setting is on, and tray purges appear in the history.
+- A cancelled bulk purge is reported as purged / failed / not sent instead of as a success; the progress shows "n of m".
+- Selective purge keeps what you pasted when there is an error.
+- The window opens at the right size on high-DPI screens.
+- "Purge %lld favourites" and other untranslated placeholders; Spanish "favoritos", Catalan "preferits".
+- An invalid or revoked token now shows the same message on every screen (Cloudflare answers it with different codes on different endpoints). A permission error is shown only when the token is active and really lacks the permission; expired and disabled tokens get their own message.
+- The status bar shows the real connection state (connected, no internet access, offline) instead of always "connected". With no network, actions fail at once instead of after 15–40 seconds; the zone list reloads by itself when the network is back.
+- Dialogs follow the theme chosen in the app, not the Windows one.
+- Arabic and Hebrew are laid out right to left (window, dialogs and tray menu), and about 130 strings that were still in English in 13 languages are translated.
+- Long account names in the sidebar end with an ellipsis instead of being cut off.
+
+### Accessibility
+- Narrator names for the zone list, stars, settings, wizard fields, sidebar and status bar; headings and landmarks; results and progress are announced.
+- Orange text uses a darker shade on light backgrounds (WCAG AA); text on orange is dark.
+
+### Changed
+- Account removal and sign-out ask for confirmation.
+- The account store is kept in memory and the zone cache is read off the UI thread.
+- New edition interface (`FlarePurge.Core/Edition`) with a free stub module (`FlarePurge.EditionStub`); the free app is unchanged.
+- Windows App SDK 2.7 (1.6 is out of support).
+
 ## [1.7.3] — 2026-07-10 _(security hardening + version parity with macOS)_
 
 > Version jump **1.0.x → 1.7.3** to align the number with the Apple/macOS and

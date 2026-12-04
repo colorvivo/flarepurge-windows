@@ -60,7 +60,8 @@ public class ApiClientTests
     [Theory]
     [InlineData(10001, TokenProblem.Invalid)]
     [InlineData(6003, TokenProblem.Invalid)]
-    [InlineData(10000, TokenProblem.Expired)]
+    [InlineData(10000, TokenProblem.Invalid)] // "Authentication error" (a purge with a bad token), not expiry
+    [InlineData(1000, TokenProblem.Invalid)]  // "Invalid API Token" from /user/tokens/verify
     [InlineData(99999, TokenProblem.Invalid)]
     public async Task Get_401_MapsCodeToTokenProblem(int cfCode, TokenProblem expected)
     {

@@ -23,6 +23,7 @@ public class TokenProviderFactoryTests
         public void SavePreferences(Preferences preferences) => Preferences = preferences;
         public System.Collections.Generic.IReadOnlyList<FavoriteZone> GetFavorites() => Favorites;
         public void SaveFavorites(System.Collections.Generic.IReadOnlyList<FavoriteZone> favorites) { Favorites.Clear(); Favorites.AddRange(favorites); }
+        public void UpdateFavorites(System.Func<System.Collections.Generic.IReadOnlyList<FavoriteZone>, System.Collections.Generic.IReadOnlyList<FavoriteZone>> update) => SaveFavorites(update(Favorites.ToArray()));
         public bool RenameAccount(string id, string newLabel)
         {
             var trimmed = newLabel?.Trim() ?? string.Empty;

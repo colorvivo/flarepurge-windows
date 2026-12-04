@@ -72,11 +72,11 @@
     <!-- Apple key: accountPurge.confirmBody -->
   </data>
   <data name="accountPurge_confirmCTA" xml:space="preserve">
-    <value>%lld zones wissen</value>
+    <value>{0} zones wissen</value>
     <!-- Apple key: accountPurge.confirmCTA -->
   </data>
   <data name="accountPurge_confirmTitle" xml:space="preserve">
-    <value>Cache van %lld zones in {0} wissen?</value>
+    <value>Cache van {1} zones in {0} wissen?</value>
     <!-- Apple key: accountPurge.confirmTitle -->
   </data>
   <data name="accountPurge_menuMany" xml:space="preserve">
@@ -104,7 +104,7 @@
     <!-- Apple key: accounts.addFirst -->
   </data>
   <data name="accounts_defaultLabel" xml:space="preserve">
-    <value>API-sleutel %lld</value>
+    <value>API-sleutel {0}</value>
     <!-- Apple key: accounts.defaultLabel -->
   </data>
   <data name="accounts_footer" xml:space="preserve">
@@ -224,23 +224,23 @@
     <!-- Apple key: ios.recent.everything -->
   </data>
   <data name="ios_recent_hosts" xml:space="preserve">
-    <value>%lld hosts</value>
+    <value>{0} hosts</value>
     <!-- Apple key: ios.recent.hosts -->
   </data>
   <data name="ios_recent_urls" xml:space="preserve">
-    <value>%lld URL's</value>
+    <value>{0} URL's</value>
     <!-- Apple key: ios.recent.urls -->
   </data>
   <data name="ios_selective_hint" xml:space="preserve">
-    <value>Plak tot 30 URL's. Bij meer splitsen we automatisch.</value>
+    <value>Plak tot 100 URL's. Bij meer splitsen we automatisch.</value>
     <!-- Apple key: ios.selective.hint -->
   </data>
   <data name="ios_selective_purgeCount" xml:space="preserve">
-    <value>%lld wissen</value>
+    <value>{0} wissen</value>
     <!-- Apple key: ios.selective.purgeCount -->
   </data>
   <data name="ios_selective_remaining" xml:space="preserve">
-    <value>%lld resterend in deze batch</value>
+    <value>{0} resterend in deze batch</value>
     <!-- Apple key: ios.selective.remaining -->
   </data>
   <data name="ios_tokens_stayOnDevice_sub" xml:space="preserve">
@@ -348,7 +348,7 @@
     <!-- Apple key: mac.bulk.byAccount -->
   </data>
   <data name="mac_bulk_favorites" xml:space="preserve">
-    <value>Alle favorieten wissen (%lld)</value>
+    <value>Alle favorieten wissen ({0})</value>
     <!-- Apple key: mac.bulk.favorites -->
   </data>
   <data name="mac_bulk_favoritesTarget" xml:space="preserve">
@@ -432,7 +432,7 @@
     <!-- Apple key: mac.purge.undoable -->
   </data>
   <data name="mac_refresh_all" xml:space="preserve">
-    <value>Alle accounts opnieuw laden (%lld)</value>
+    <value>Alle accounts opnieuw laden ({0})</value>
     <!-- Apple key: mac.refresh.all -->
   </data>
   <data name="mac_refresh_current" xml:space="preserve">
@@ -444,7 +444,7 @@
     <!-- Apple key: mac.refresh.pickOne -->
   </data>
   <data name="mac_refresh_toast_all" xml:space="preserve">
-    <value>%lld accounts opnieuw geladen</value>
+    <value>{0} accounts opnieuw geladen</value>
     <!-- Apple key: mac.refresh.toast.all -->
   </data>
   <data name="mac_refresh_toast_one" xml:space="preserve">
@@ -472,7 +472,7 @@
     <!-- Apple key: mac.selective.subtitle -->
   </data>
   <data name="mac_settings_apiAccountsCount" xml:space="preserve">
-    <value>API-accounts · %lld</value>
+    <value>API-accounts · {0}</value>
     <!-- Apple key: mac.settings.apiAccountsCount -->
   </data>
   <data name="mac_settings_feedback" xml:space="preserve">
@@ -480,7 +480,7 @@
     <!-- Apple key: mac.settings.feedback -->
   </data>
   <data name="mac_status_connected" xml:space="preserve">
-    <value>connected · api.cloudflare.com</value>
+    <value>verbonden · api.cloudflare.com</value>
     <!-- Apple key: mac.status.connected -->
   </data>
   <data name="mac_status_keychain" xml:space="preserve">
@@ -596,7 +596,7 @@
     <!-- Apple key: purgeConfirm.body -->
   </data>
   <data name="purge_favorites_cta" xml:space="preserve">
-    <value>%lld favorieten wissen</value>
+    <value>{0} favorieten wissen</value>
     <!-- Apple key: purge.favorites.cta -->
   </data>
   <data name="purge_running" xml:space="preserve">
@@ -608,7 +608,7 @@
     <!-- Apple key: purge.success -->
   </data>
   <data name="purge_toast_bulk" xml:space="preserve">
-    <value>%1$lld gewist · %2$lld mislukt</value>
+    <value>{0} gewist · {1} mislukt</value>
     <!-- Apple key: purge.toast.bulk -->
   </data>
   <data name="purge_toast_single" xml:space="preserve">
@@ -624,7 +624,7 @@
     <!-- Apple key: selective.addUrl -->
   </data>
   <data name="selective_countToPurge" xml:space="preserve">
-    <value>%lld om te wissen</value>
+    <value>{0} om te wissen</value>
     <!-- Apple key: selective.countToPurge -->
   </data>
   <data name="selective_footerHosts" xml:space="preserve">
@@ -632,7 +632,7 @@
     <!-- Apple key: selective.footerHosts -->
   </data>
   <data name="selective_footerUrls" xml:space="preserve">
-    <value>Plak maximaal 30 URL's per verzoek. We verdelen automatisch bij meer.</value>
+    <value>Plak maximaal 100 URL's per verzoek. We verdelen automatisch bij meer.</value>
     <!-- Apple key: selective.footerUrls -->
   </data>
   <data name="selective_tagHosts" xml:space="preserve">
@@ -739,6 +739,12 @@
     <value>Zones</value>
     <!-- Apple key: sidebar.zones -->
   </data>
+  <data name="status_noInternet" xml:space="preserve">
+    <value>geen internettoegang</value>
+  </data>
+  <data name="status_offline" xml:space="preserve">
+    <value>offline · geen netwerkverbinding</value>
+  </data>
   <data name="tokenWizard_create_body" xml:space="preserve">
     <value>We openen Cloudflare met de juiste rechten voorgeselecteerd. Kopieer het gegenereerde token en kom terug.</value>
     <!-- Apple key: tokenWizard.create.body -->
@@ -780,7 +786,7 @@
     <!-- Apple key: tokenWizard.paste.title -->
   </data>
   <data name="tokenWizard_required_body" xml:space="preserve">
-    <value>Je token heeft drie permissies nodig: User → User Details → Read, Zone → Zone → Read en Zone → Cache Purge → Purge.</value>
+    <value>Je token heeft twee permissies nodig: Zone → Zone → Read en Zone → Cache Purge → Purge.</value>
     <!-- Apple key: tokenWizard.required.body -->
   </data>
   <data name="tokenWizard_success_body" xml:space="preserve">
@@ -904,23 +910,23 @@
     <value>Minimaliseren naar systeemvak bij sluiten</value>
   </data>
   <data name="settings_window_minimize_desc" xml:space="preserve">
-    <value>Closing hides the window; FlarePurge stays in the tray. Use Quit from the tray to exit fully.</value>
+    <value>Sluiten verbergt het venster; FlarePurge blijft in het systeemvak. Kies Afsluiten in het systeemvak om helemaal te stoppen.</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeAll" xml:space="preserve">
-    <value>Confirm before purging everything</value>
+    <value>Bevestigen voordat alles wordt gewist</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeAll_desc" xml:space="preserve">
-    <value>Ask for confirmation before flushing an entire zone's cache.</value>
+    <value>Om bevestiging vragen voordat de cache van een hele zone wordt geleegd.</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeSelective" xml:space="preserve">
-    <value>Confirm before selective purge</value>
+    <value>Bevestigen voor selectief wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeSelective_desc" xml:space="preserve">
-    <value>Ask for confirmation before purging specific URLs or hosts.</value>
+    <value>Om bevestiging vragen voordat specifieke URL's of hosts worden gewist.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zones_updatedRelative" xml:space="preserve">
@@ -951,11 +957,11 @@
     <value>GitHub</value>
   </data>
   <data name="about_overline" xml:space="preserve">
-    <value>§ ABOUT</value>
+    <value>§ OVER</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_builtWith" xml:space="preserve">
-    <value>BUILT WITH</value>
+    <value>GEMAAKT MET</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_backend" xml:space="preserve">
@@ -967,15 +973,15 @@
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_tokenStorage" xml:space="preserve">
-    <value>TOKEN STORAGE</value>
+    <value>OPSLAG VAN TOKENS</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_languages" xml:space="preserve">
-    <value>LANGUAGES</value>
+    <value>TALEN</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_price" xml:space="preserve">
-    <value>PRICE</value>
+    <value>PRIJS</value>
     <!-- TODO: translate -->
   </data>
   <data name="editLabel_title" xml:space="preserve">
@@ -986,15 +992,15 @@
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelHeader" xml:space="preserve">
-    <value>Label (optional)</value>
+    <value>Label (optioneel)</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelFootnote" xml:space="preserve">
-    <value>Useful if you keep several accounts. If left blank, the name returned by Cloudflare is used.</value>
+    <value>Handig als je meerdere accounts hebt. Laat je het leeg, dan wordt de naam van Cloudflare gebruikt.</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelPlaceholder" xml:space="preserve">
-    <value>e.g. Personal account, Client X…</value>
+    <value>bijv. Persoonlijk account, Klant X…</value>
     <!-- TODO: translate -->
   </data>
   <data name="status_refresh" xml:space="preserve">
@@ -1005,59 +1011,59 @@
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_zonesSortedFmt" xml:space="preserve">
-    <value>{0} zones · A-Z order</value>
+    <value>{0} zones · alfabetisch</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_zonesSortedOne" xml:space="preserve">
-    <value>1 zone · A-Z order</value>
+    <value>1 zone · alfabetisch</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_sortedOnly" xml:space="preserve">
-    <value>A-Z order</value>
+    <value>Alfabetisch</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_searchClear" xml:space="preserve">
-    <value>Clear search</value>
+    <value>Zoekopdracht wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_addToken" xml:space="preserve">
-    <value>Add a token</value>
+    <value>Token toevoegen</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_ctxFavourite" xml:space="preserve">
-    <value>Favourite</value>
+    <value>Favoriet</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_ctxFavouriteTooltip" xml:space="preserve">
-    <value>Mark as favourite</value>
+    <value>Markeren als favoriet</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_purgeAccountFmt" xml:space="preserve">
-    <value>Purge {0} zones of {1}</value>
+    <value>{0} zones van {1} wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_purgeAccountOne" xml:space="preserve">
-    <value>Purge 1 zone of {0}</value>
+    <value>1 zone van {0} wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_filterPlaceholder" xml:space="preserve">
-    <value>Filter zones…</value>
+    <value>Zones filteren of een URL plakken…</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_emptyTitle" xml:space="preserve">
-    <value>No zones</value>
+    <value>Geen zones</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_emptySubtitle" xml:space="preserve">
-    <value>This account has no zones registered in Cloudflare yet.</value>
+    <value>Dit account heeft nog geen zones in Cloudflare.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_searchEmpty" xml:space="preserve">
-    <value>No matches.</value>
+    <value>Geen resultaten.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_zoneId" xml:space="preserve">
-    <value>ZONE ID</value>
+    <value>ZONE-ID</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_account" xml:space="preserve">
@@ -1065,7 +1071,7 @@
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_nameservers" xml:space="preserve">
-    <value>NAME SERVERS</value>
+    <value>NAMESERVERS</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_plan" xml:space="preserve">
@@ -1073,87 +1079,87 @@
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_added" xml:space="preserve">
-    <value>ADDED</value>
+    <value>TOEGEVOEGD</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_selectiveCtaArrow" xml:space="preserve">
-    <value>Choose targets →</value>
+    <value>Doelen kiezen →</value>
     <!-- TODO: translate -->
   </data>
   <data name="purgeConfirm_titleFmt" xml:space="preserve">
-    <value>Purge {0}?</value>
+    <value>{0} wissen?</value>
     <!-- TODO: translate -->
   </data>
   <data name="purgeConfirm_bodyLong" xml:space="preserve">
-    <value>This wipes this zone's entire Cloudflare cache. Visitors will hit the origin until the edge warms up again.</value>
+    <value>Dit wist de volledige Cloudflare-cache van deze zone. Bezoekers komen bij de origin terecht tot de edge weer is opgewarmd.</value>
     <!-- TODO: translate -->
   </data>
   <data name="pill_undoable" xml:space="preserve">
-    <value>CANNOT BE UNDONE</value>
+    <value>KAN NIET ONGEDAAN WORDEN</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_dialogTitleFmt" xml:space="preserve">
-    <value>Selective purge — {0}</value>
+    <value>Selectief wissen — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlHint" xml:space="preserve">
-    <value>One URL per line. The app auto-chunks into batches of 30.</value>
+    <value>Eén URL per regel. De app verstuurt ze in verzoeken van 100.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_hostHint" xml:space="preserve">
-    <value>One hostname per line. Cloudflare evicts everything cached under each.</value>
+    <value>Eén hostnaam per regel. Cloudflare verwijdert alles wat daaronder in de cache staat.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlsEmptyError" xml:space="preserve">
-    <value>No URLs entered.</value>
+    <value>Geen URL's ingevoerd.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_hostsEmptyError" xml:space="preserve">
-    <value>No hosts entered.</value>
+    <value>Geen hosts ingevoerd.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successUrlsFmt" xml:space="preserve">
-    <value>Queued purge of {0} URLs. ID: {1}</value>
+    <value>Wissen van {0} URL's in de wachtrij. ID: {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successUrlOne" xml:space="preserve">
-    <value>Queued purge of 1 URL. ID: {0}</value>
+    <value>Wissen van 1 URL in de wachtrij. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successHostsFmt" xml:space="preserve">
-    <value>Queued host purge. ID: {0}</value>
+    <value>Wissen van hosts in de wachtrij. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_partialFailFmt" xml:space="preserve">
-    <value>{0}/{1} batches OK. {2}</value>
+    <value>{0}/{1} batches gelukt. {2}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_partialDefaultErr" xml:space="preserve">
-    <value>Some batches failed.</value>
+    <value>Sommige batches zijn mislukt.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_purgeCta" xml:space="preserve">
-    <value>Purge</value>
+    <value>Wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlCounterFmt" xml:space="preserve">
-    <value>{0} / 30</value>
+    <value>{0} / 100</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_dialogTitle" xml:space="preserve">
-    <value>Purge history (session)</value>
+    <value>Wisgeschiedenis</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_clearCta" xml:space="preserve">
-    <value>Clear</value>
+    <value>Wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_sessionEmpty" xml:space="preserve">
-    <value>No purges this session.</value>
+    <value>Nog geen wisacties.</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryEverythingFmt" xml:space="preserve">
-    <value>Everything — {0}</value>
+    <value>Alles — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryUrlsFmt" xml:space="preserve">
@@ -1173,7 +1179,7 @@
     <!-- TODO: translate -->
   </data>
   <data name="history_entryBulkFavsFmt" xml:space="preserve">
-    <value>Bulk favourites ({0})</value>
+    <value>Favorieten in bulk ({0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryBulkAccountFmt" xml:space="preserve">
@@ -1181,99 +1187,108 @@
     <!-- TODO: translate -->
   </data>
   <data name="bulk_dialogTitle" xml:space="preserve">
-    <value>Bulk purge</value>
+    <value>Bulkwissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsFmt" xml:space="preserve">
-    <value>Purge {0} favourites?</value>
+    <value>{0} favorieten wissen?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavOne" xml:space="preserve">
-    <value>Purge 1 favourite?</value>
+    <value>1 favoriet wissen?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsBody" xml:space="preserve">
-    <value>This wipes the entire Cloudflare cache for each favourite. Runs up to 8 in parallel.</value>
+    <value>Dit wist de volledige Cloudflare-cache van elke favoriet. Tot 8 tegelijk.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsCta" xml:space="preserve">
-    <value>Purge favourites</value>
+    <value>Favorieten wissen</value>
     <!-- TODO: translate -->
   </data>
+  <data name="tray_purgeFavsAllAccountsFmt" xml:space="preserve">
+    <value>{0} favorieten van alle accounts wissen</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsFmt" xml:space="preserve">
+    <value>{0} favorieten van alle accounts wissen?</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsBody" xml:space="preserve">
+    <value>Dit wist de volledige Cloudflare-cache van elke favoriet in alle accounts, elk via het eigen account. Tot 8 tegelijk.</value>
+  </data>
   <data name="bulk_confirmAccountFmt" xml:space="preserve">
-    <value>Purge {0} zones of {1}?</value>
+    <value>{0} zones van {1} wissen?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountOne" xml:space="preserve">
-    <value>Purge 1 zone of {0}?</value>
+    <value>1 zone van {0} wissen?</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountBody" xml:space="preserve">
-    <value>This wipes the entire Cloudflare cache for each zone of this account. Runs up to 8 in parallel.</value>
+    <value>Dit wist de volledige Cloudflare-cache van elke zone van dit account. Tot 8 tegelijk.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountCta" xml:space="preserve">
-    <value>Purge account</value>
+    <value>Account wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressFavsFmt" xml:space="preserve">
-    <value>Purging {0} favourites…</value>
+    <value>{0} favorieten wissen…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressFavOne" xml:space="preserve">
-    <value>Purging 1 favourite…</value>
+    <value>1 favoriet wissen…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressAccountFmt" xml:space="preserve">
-    <value>Purging {0} zones of {1}…</value>
+    <value>{0} zones van {1} wissen…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullFmt" xml:space="preserve">
-    <value>{0} favourites purged</value>
+    <value>{0} favorieten gewist</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullOne" xml:space="preserve">
-    <value>1 favourite purged</value>
+    <value>1 favoriet gewist</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullBody" xml:space="preserve">
-    <value>All purges finished successfully.</value>
+    <value>Alle wisacties zijn gelukt.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryPartialFmt" xml:space="preserve">
-    <value>{0}/{1} purges completed</value>
+    <value>{0}/{1} wisacties voltooid</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryErrorsHeader" xml:space="preserve">
-    <value>Errors:</value>
+    <value>Fouten:</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryMoreErrorsFmt" xml:space="preserve">
-    <value>(+{0} more)</value>
+    <value>(+{0} meer)</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFailuresFmt" xml:space="preserve">
-    <value>{0}/{1} failed</value>
+    <value>{0}/{1} mislukt</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_singleSuccessFmt" xml:space="preserve">
-    <value>{0} purged</value>
+    <value>{0} gewist</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_singleFailedFmt" xml:space="preserve">
-    <value>Could not purge {0}</value>
+    <value>Kon {0} niet wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_queuedIdFmt" xml:space="preserve">
-    <value>Purge queued. ID: {0}</value>
+    <value>Wisactie in de wachtrij. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="progress_purgingFmt" xml:space="preserve">
-    <value>Purging {0}…</value>
+    <value>{0} wissen…</value>
     <!-- TODO: translate -->
   </data>
   <data name="progress_inProgress" xml:space="preserve">
-    <value>In progress</value>
+    <value>Bezig</value>
     <!-- TODO: translate -->
   </data>
   <data name="action_ok" xml:space="preserve">
@@ -1281,23 +1296,23 @@
     <!-- TODO: translate -->
   </data>
   <data name="tray_openApp" xml:space="preserve">
-    <value>Open FlarePurge</value>
+    <value>FlarePurge openen</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_quit" xml:space="preserve">
-    <value>Quit</value>
+    <value>Afsluiten</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_purgeFmt" xml:space="preserve">
-    <value>Purge {0}</value>
+    <value>{0} wissen</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_purgeAllFmt" xml:space="preserve">
-    <value>Purge all ({0})</value>
+    <value>Alles wissen ({0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="allAccounts_filter" xml:space="preserve">
-    <value>All accounts</value>
+    <value>Alle accounts</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_accountsHeader" xml:space="preserve">
@@ -1305,31 +1320,31 @@
     <!-- TODO: translate -->
   </data>
   <data name="tray_favouritesHeader" xml:space="preserve">
-    <value>FAVOURITES</value>
+    <value>FAVORIETEN</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonFavsPurgedTitle" xml:space="preserve">
-    <value>Favourites purged</value>
+    <value>Favorieten gewist</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPurgedTitleFmt" xml:space="preserve">
-    <value>{0} purged</value>
+    <value>{0} gewist</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonFailedTitleFmt" xml:space="preserve">
-    <value>{0} purge failed</value>
+    <value>Wissen van {0} mislukt</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPartialBodyFmt" xml:space="preserve">
-    <value>{0}/{1} succeeded</value>
+    <value>{0}/{1} gelukt</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonBulkOkFmt" xml:space="preserve">
-    <value>{0} purges completed</value>
+    <value>{0} wisacties voltooid</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonBulkOkOne" xml:space="preserve">
-    <value>1 purge completed</value>
+    <value>1 wisactie voltooid</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPurgeIdFmt" xml:space="preserve">
@@ -1337,7 +1352,7 @@
     <!-- TODO: translate -->
   </data>
   <data name="history_bulkFavsLabel" xml:space="preserve">
-    <value>Favourites</value>
+    <value>Favorieten</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unexpected_title" xml:space="preserve">
@@ -1347,67 +1362,217 @@
     <value>Er is een onverwachte fout opgetreden. De actie is geannuleerd en de details zijn vastgelegd. Probeer het opnieuw.</value>
   </data>
   <data name="error_unauthorized_invalid" xml:space="preserve">
-    <value>Your API token is invalid. Add a valid token to continue.</value>
+    <value>Je API-token is ongeldig of ingetrokken. Voeg een geldig token toe om verder te gaan.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_expired" xml:space="preserve">
-    <value>Your API token has expired. Add a new token.</value>
+    <value>Je API-token is verlopen. Voeg een nieuw token toe.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_revoked" xml:space="preserve">
-    <value>Your API token was revoked. Add a new token.</value>
+    <value>Je API-token is uitgeschakeld in Cloudflare. Schakel het daar weer in of voeg een nieuw token toe.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_forbidden_missingScope" xml:space="preserve">
-    <value>Your token is missing a required permission: {0}.</value>
+    <value>Je token mist een vereiste toestemming: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_forbidden_generic" xml:space="preserve">
-    <value>Your token doesn't have permission for this action.</value>
+    <value>Je token heeft geen toestemming voor deze actie.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_rateLimited_withRetry" xml:space="preserve">
-    <value>Rate limited by Cloudflare. Try again in {0}s.</value>
+    <value>Cloudflare beperkt het aantal verzoeken. Probeer het over {0} s opnieuw.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_rateLimited_generic" xml:space="preserve">
-    <value>Rate limited by Cloudflare. Try again shortly.</value>
+    <value>Cloudflare beperkt het aantal verzoeken. Probeer het zo opnieuw.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_notFound" xml:space="preserve">
-    <value>Not found: {0}.</value>
+    <value>Niet gevonden: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_networkUnavailable" xml:space="preserve">
-    <value>No network connection. Check your internet and try again.</value>
+    <value>Geen netwerkverbinding. Controleer je internet en probeer het opnieuw.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_timeout" xml:space="preserve">
-    <value>The request timed out. Try again.</value>
+    <value>Er is een time-out opgetreden. Probeer het opnieuw.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_certPinning" xml:space="preserve">
-    <value>Secure connection check failed. Update FlarePurge and try again.</value>
+    <value>Controle van de beveiligde verbinding mislukt. Werk FlarePurge bij en probeer het opnieuw.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_decoding" xml:space="preserve">
-    <value>Couldn't read Cloudflare's response ({0}).</value>
+    <value>Kon het antwoord van Cloudflare niet lezen ({0}).</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_server_withMessage" xml:space="preserve">
-    <value>Cloudflare server error: {0}.</value>
+    <value>Serverfout bij Cloudflare: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_server" xml:space="preserve">
-    <value>Cloudflare had a server error. Try again later.</value>
+    <value>Cloudflare had een serverfout. Probeer het later opnieuw.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_cancelled" xml:space="preserve">
-    <value>The operation was cancelled.</value>
+    <value>De bewerking is geannuleerd.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unknown" xml:space="preserve">
-    <value>Something went wrong ({0}).</value>
+    <value>Er ging iets mis ({0}).</value>
     <!-- TODO: translate -->
+  </data>
+  <data name="killSwitch_overline" xml:space="preserve">
+    <value>§ BUITEN GEBRUIK</value>
+  </data>
+  <data name="killSwitch_title" xml:space="preserve">
+    <value>FlarePurge is tijdelijk uitgeschakeld</value>
+  </data>
+  <data name="killSwitch_body" xml:space="preserve">
+    <value>We hebben de app gepauzeerd terwijl we een probleem oplossen. Open hem later opnieuw; nieuws plaatsen we op flarepurge.com.</value>
+  </data>
+  <data name="error_serviceDisabled" xml:space="preserve">
+    <value>FlarePurge is tijdelijk uitgeschakeld, dus purgen is gepauzeerd. Kijk op flarepurge.com voor nieuws.</value>
+  </data>
+  <data name="error_tokenFormat" xml:space="preserve">
+    <value>Het token bevat niet-toegestane tekens, zoals een spatie of regeleinde in het midden. Kopieer het opnieuw uit Cloudflare en plak het hier.</value>
+  </data>
+  <data name="shell_emptyOverline" xml:space="preserve">
+    <value>§ GEREED</value>
+  </data>
+  <data name="shell_emptyTitle" xml:space="preserve">
+    <value>Kies een zone om te legen</value>
+  </data>
+  <data name="shell_emptyBody" xml:space="preserve">
+    <value>Selecteer een zone in de lijst om de hele cache of alleen bepaalde URL's of hosts te legen.</value>
+  </data>
+  <data name="settings_overline" xml:space="preserve">
+    <value>§ INSTELLINGEN</value>
+  </data>
+  <data name="accounts_signOut" xml:space="preserve">
+    <value>Afmelden</value>
+  </data>
+  <data name="accounts_footerWindows" xml:space="preserve">
+    <value>Elke API-sleutel kan een of meer Cloudflare-accounts omvatten. Selecteer hem in de zijbalk om over te schakelen.</value>
+  </data>
+  <data name="accounts_signOutConfirmTitleFmt" xml:space="preserve">
+    <value>Afmelden bij ‘{0}’?</value>
+  </data>
+  <data name="accounts_signOutConfirmBody" xml:space="preserve">
+    <value>Het token, de opgeslagen zones en favorieten worden van dit apparaat verwijderd. Om hem weer te gebruiken moet je het token opnieuw plakken.</value>
+  </data>
+  <data name="bulk_progressCountFmt" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
+  <data name="bulk_summaryCancelledTitle" xml:space="preserve">
+    <value>Legen geannuleerd</value>
+  </data>
+  <data name="bulk_summaryCancelledFmt" xml:space="preserve">
+    <value>Geleegd: {0} · Mislukt: {1} · Niet verzonden: {2}</value>
+  </data>
+  <data name="zoneList_unfavourite" xml:space="preserve">
+    <value>Verwijderen uit favorieten</value>
+  </data>
+  <data name="rateLimit_waitingFmt" xml:space="preserve">
+    <value>Wislimiet van Cloudflare bereikt. Gaat verder over {0} s…</value>
+  </data>
+  <data name="rateLimit_waitingRequestFmt" xml:space="preserve">
+    <value>Wislimiet van Cloudflare bereikt. {0} s wachten voor verzoek {1} van {2}…</value>
+  </data>
+  <data name="rateLimit_hint" xml:space="preserve">
+    <value>Cloudflare beperkt het aantal wisacties per minuut per account. FlarePurge wacht en gaat vanzelf verder; je kunt annuleren.</value>
+  </data>
+  <data name="rateLimit_cancelled" xml:space="preserve">
+    <value>Wissen geannuleerd. Er is verder niets verzonden.</value>
+  </data>
+  <data name="selective_pendingKeptFmt" xml:space="preserve">
+    <value>{0} items zijn niet gewist. Ze staan nog in het vak, zodat je ze opnieuw kunt verzenden.</value>
+  </data>
+  <data name="selective_urlsOutsideZoneFmt" xml:space="preserve">
+    <value>{0} van deze URL's horen niet bij {1}, dus deze zone kan ze niet wissen (bijvoorbeeld {2}).</value>
+  </data>
+  <data name="tray_waitingTooltipFmt" xml:space="preserve">
+    <value>FlarePurge · wacht op de limiet van Cloudflare ({0} s)</value>
+  </data>
+  <data name="tray_waitingBalloonTitle" xml:space="preserve">
+    <value>Wachten op de limiet van Cloudflare</value>
+  </data>
+  <data name="tray_waitingBalloonBodyFmt" xml:space="preserve">
+    <value>Het wissen gaat over {0} s vanzelf verder. Je kunt het annuleren via het menu in het systeemvak.</value>
+  </data>
+  <data name="tray_cancelWaiting" xml:space="preserve">
+    <value>Wachtende wisactie annuleren</value>
+  </data>
+  <data name="devMode_badge" xml:space="preserve">
+    <value>Ontwikkelmodus</value>
+  </data>
+  <data name="devMode_a11yFmt" xml:space="preserve">
+    <value>Development Mode aan, nog {0}</value>
+  </data>
+  <data name="devMode_titleFmt" xml:space="preserve">
+    <value>Development Mode aan · nog {0}</value>
+  </data>
+  <data name="devMode_body" xml:space="preserve">
+    <value>Cloudflare slaat de cache voor deze zone over, dus bezoekers krijgen je content rechtstreeks van de originele server. Wissen verandert niets tot de Development Mode stopt (die schakelt na 3 uur vanzelf uit).</value>
+  </data>
+  <data name="duration_hoursMinutesFmt" xml:space="preserve">
+    <value>{0} u {1} min</value>
+  </data>
+  <data name="duration_minutesFmt" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="duration_underMinute" xml:space="preserve">
+    <value>minder dan een minuut</value>
+  </data>
+  <data name="zoneList_urlMatchFmt" xml:space="preserve">
+    <value>{0} hoort bij de zone {1}.</value>
+  </data>
+  <data name="zoneList_urlMatchOtherAccountFmt" xml:space="preserve">
+    <value>{0} hoort bij de zone {1}, in het account {2}.</value>
+  </data>
+  <data name="zoneList_urlOpenZone" xml:space="preserve">
+    <value>Zone openen</value>
+  </data>
+  <data name="zoneList_urlPurgeUrl" xml:space="preserve">
+    <value>Deze URL wissen…</value>
+  </data>
+  <data name="zoneList_urlNoMatchFmt" xml:space="preserve">
+    <value>Geen enkele zone in je accounts komt overeen met {0}.</value>
+  </data>
+  <data name="zoneDetail_openInCloudflare" xml:space="preserve">
+    <value>Openen in Cloudflare</value>
+  </data>
+  <data name="zoneDetail_openInCloudflareHint" xml:space="preserve">
+    <value>Opent de cache-instellingen van deze zone in het Cloudflare-dashboard, in je browser.</value>
+  </data>
+  <data name="deepLink_invalidTitle" xml:space="preserve">
+    <value>Link niet herkend</value>
+  </data>
+  <data name="deepLink_invalidBody" xml:space="preserve">
+    <value>FlarePurge herkent deze link niet en heeft dus niets gedaan.</value>
+  </data>
+  <data name="deepLink_notFoundTitle" xml:space="preserve">
+    <value>Zone niet gevonden</value>
+  </data>
+  <data name="deepLink_zoneNotFoundBody" xml:space="preserve">
+    <value>Geen van je accounts heeft deze zone. Open het account waartoe ze behoort en probeer het opnieuw.</value>
+  </data>
+  <data name="deepLink_urlNoZoneFmt" xml:space="preserve">
+    <value>Geen van je zones bevat {0}.</value>
+  </data>
+  <data name="history_sourceTray" xml:space="preserve">
+    <value>vanuit het systeemvak</value>
+  </data>
+  <data name="history_sourceLink" xml:space="preserve">
+    <value>via een link</value>
+  </data>
+  <data name="history_sourceShare" xml:space="preserve">
+    <value>via Delen</value>
+  </data>
+  <data name="history_sourceJumpList" xml:space="preserve">
+    <value>vanuit de jumplist</value>
   </data>
 </root>

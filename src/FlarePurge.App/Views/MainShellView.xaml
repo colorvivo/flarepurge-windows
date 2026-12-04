@@ -24,6 +24,7 @@
                  Sidebar (column 0)
                  ═══════════════════════════════════════════ -->
             <Border Grid.Column="0"
+                    AutomationProperties.LandmarkType="Navigation"
                     Background="{ThemeResource FPMicaPanelBrush}"
                     BorderBrush="{ThemeResource FPBorderSubtleBrush}"
                     BorderThickness="0,0,1,0">
@@ -40,6 +41,7 @@
 
                         <!-- Add API key -->
                         <Button Click="OnAddAccountClick"
+                                AutomationProperties.Name="{x:Bind loc:L.S('accounts_add'), Mode=OneTime}"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Left"
                                 Background="Transparent"
@@ -49,10 +51,10 @@
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xE710;"
                                           FontSize="14"
-                                          Foreground="{ThemeResource FPAccentBrush}"/>
+                                          Foreground="{ThemeResource FPAccentTextBrush}"/>
                                 <TextBlock Text="{x:Bind loc:L.S('accounts_add'), Mode=OneTime}"
                                            Style="{StaticResource FPBodyStyle}"
-                                           Foreground="{ThemeResource FPAccentBrush}"
+                                           Foreground="{ThemeResource FPAccentTextBrush}"
                                            FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
@@ -64,6 +66,7 @@
 
                         <!-- Zonas -->
                         <Button x:Name="NavZonesButton"
+                                AutomationProperties.Name="{x:Bind loc:L.S('sidebar_zones'), Mode=OneTime}"
                                 Click="OnNavZonesClick"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Left"
@@ -87,8 +90,12 @@
                             </StackPanel>
                         </Button>
 
+                        <!-- Pages added by the edition module (none in the free edition) -->
+                        <StackPanel x:Name="EditionNavHost" Spacing="0"/>
+
                         <!-- Ajustes -->
                         <Button x:Name="NavSettingsButton"
+                                AutomationProperties.Name="{x:Bind loc:L.S('sidebar_settings'), Mode=OneTime}"
                                 Click="OnNavSettingsClick"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Left"
@@ -113,6 +120,7 @@
 
                         <!-- Acerca de -->
                         <Button x:Name="NavAboutButton"
+                                AutomationProperties.Name="{x:Bind loc:L.S('about_menuTitle'), Mode=OneTime}"
                                 Click="OnNavAboutClick"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Left"
@@ -146,17 +154,32 @@
                     BorderBrush="{ThemeResource FPBorderSubtleBrush}"
                     BorderThickness="0,0,1,0">
                 <ContentControl x:Name="ListHost"
+                                IsTabStop="False"
+                                AutomationProperties.LandmarkType="Main"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"/>
             </Border>
 
+            <!-- Edition page (columns 1-2), shown instead of the list and detail -->
+            <ContentControl x:Name="PageHost"
+                            Grid.Column="1" Grid.ColumnSpan="2"
+                            IsTabStop="False"
+                            AutomationProperties.LandmarkType="Main"
+                            Canvas.ZIndex="1"
+                            Visibility="Collapsed"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"/>
+
             <!-- ═══════════════════════════════════════════
                  Detail column (column 2)
                  ═══════════════════════════════════════════ -->
             <Grid Grid.Column="2">
                 <ContentControl x:Name="DetailHost"
+                                IsTabStop="False"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
                                 HorizontalContentAlignment="Stretch"
@@ -175,21 +198,22 @@
                             HorizontalAlignment="Center">
                         <FontIcon Glyph="&#xE7E8;"
                                   FontSize="32"
-                                  Foreground="{ThemeResource FPAccentBrush}"
+                                  Foreground="{ThemeResource FPAccentTextBrush}"
                                   HorizontalAlignment="Center"
                                   VerticalAlignment="Center"/>
                     </Border>
-                    <TextBlock Text="§ LISTO"
+                    <TextBlock Text="{x:Bind loc:L.S('shell_emptyOverline'), Mode=OneTime}"
                                Style="{StaticResource FPOverlineStyle}"
                                HorizontalAlignment="Center"
                                Margin="0,8,0,0"/>
-                    <TextBlock Text="Selecciona una zona para ver los detalles"
+                    <TextBlock Text="{x:Bind loc:L.S('shell_emptyTitle'), Mode=OneTime}"
                                Style="{StaticResource FPTitleStyle}"
+                   AutomationProperties.HeadingLevel="Level2"
                                Foreground="{ThemeResource FPTextPrimaryBrush}"
                                TextAlignment="Center"
                                TextWrapping="Wrap"
                                HorizontalAlignment="Center"/>
-                    <TextBlock Text="Toca una zona de la lista para purgarla, ver su historial o ajustar su configuración."
+                    <TextBlock Text="{x:Bind loc:L.S('shell_emptyBody'), Mode=OneTime}"
                                Style="{StaticResource FPCaptionStyle}"
                                Foreground="{ThemeResource FPTextSecondaryBrush}"
                                TextAlignment="Center"
@@ -215,11 +239,20 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
+                <!-- What Windows says about the network (UpdateNetworkStatus). -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Ellipse Width="8" Height="8"
-                             Fill="{ThemeResource FPSuccessBrush}"
-                             VerticalAlignment="Center"/>
-                    <TextBlock Text="{x:Bind loc:L.S('mac_status_connected'), Mode=OneTime}"
+                    <!-- One dot per state so each keeps its theme brush (light/dark/contrast). -->
+                    <Grid VerticalAlignment="Center">
+                        <Ellipse x:Name="OnlineDot" Width="8" Height="8"
+                                 Fill="{ThemeResource FPSuccessBrush}"/>
+                        <Ellipse x:Name="NoInternetDot" Width="8" Height="8"
+                                 Fill="{ThemeResource FPAccentBrush}" Visibility="Collapsed"/>
+                        <Ellipse x:Name="OfflineDot" Width="8" Height="8"
+                                 Fill="{ThemeResource FPDangerBrush}" Visibility="Collapsed"/>
+                    </Grid>
+                    <TextBlock x:Name="NetworkText"
+                               Text="{x:Bind loc:L.S('mac_status_connected'), Mode=OneTime}"
+                               AutomationProperties.LiveSetting="Polite"
                                Style="{StaticResource FPCaptionTertiaryStyle}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
@@ -230,6 +263,7 @@
                            VerticalAlignment="Center"
                            Visibility="Collapsed"/>
                 <HyperlinkButton x:Name="RefreshZonesButton"
+                                AutomationProperties.Name="{x:Bind loc:L.S('status_refresh'), Mode=OneTime}"
                                  Grid.Column="2"
                                  Click="OnRefreshZonesClick"
                                  Padding="6,2"
@@ -243,6 +277,7 @@
                     </StackPanel>
                 </HyperlinkButton>
                 <HyperlinkButton Grid.Column="3"
+                                AutomationProperties.Name="{x:Bind loc:L.S('sidebar_history'), Mode=OneTime}"
                                  Click="OnHistoryClick"
                                  Padding="6,2"
                                  VerticalAlignment="Center">

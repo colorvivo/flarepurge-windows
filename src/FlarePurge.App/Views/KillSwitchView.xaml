@@ -22,12 +22,12 @@
                           AutomationProperties.AccessibilityView="Raw"/>
             </Border>
 
-            <TextBlock Text="§ FUERA DE SERVICIO"
+            <TextBlock x:Name="OverlineText"
                        Style="{StaticResource FPOverlineStyle}"
                        HorizontalAlignment="Center"
                        Foreground="{ThemeResource FPDangerBrush}"/>
 
-            <TextBlock Text="FlarePurge está temporalmente deshabilitado"
+            <TextBlock x:Name="TitleText"
                        Style="{StaticResource FPH3Style}"
                        Foreground="{ThemeResource FPTextPrimaryBrush}"
                        TextAlignment="Center"

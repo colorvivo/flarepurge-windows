@@ -18,9 +18,15 @@ public static class TokenVerifier
     public static Task<TokenValidationResult> ValidateAndFetchAsync(
         HttpClient http,
         string token,
-        CancellationToken ct = default)
+        CancellationToken ct = default,
+        FlarePurge.Core.Net.INetworkStatus? network = null)
     {
-        var client = new ApiClient(http, new RateLimiter(), _ => ValueTask.FromResult<string?>(token));
+        // W-13: reject an impossible token up front with a clear error.
+        if (!TokenFormat.IsWellFormed(token))
+            return Task.FromException<TokenValidationResult>(
+                new CloudflareApiException(new CloudflareApiError.InvalidTokenFormat()));
+
+        var client = new ApiClient(http, new RateLimiter(), _ => ValueTask.FromResult<string?>(token), network);
         return new AuthService(client).ValidateAndFetchAccountsAsync(ct);
     }
 }

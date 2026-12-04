@@ -72,11 +72,11 @@
     <!-- Apple key: accountPurge.confirmBody -->
   </data>
   <data name="accountPurge_confirmCTA" xml:space="preserve">
-    <value>%lld Zonen leeren</value>
+    <value>{0} Zonen leeren</value>
     <!-- Apple key: accountPurge.confirmCTA -->
   </data>
   <data name="accountPurge_confirmTitle" xml:space="preserve">
-    <value>Cache von %lld Zonen in {0} leeren?</value>
+    <value>Cache von {1} Zonen in {0} leeren?</value>
     <!-- Apple key: accountPurge.confirmTitle -->
   </data>
   <data name="accountPurge_menuMany" xml:space="preserve">
@@ -104,7 +104,7 @@
     <!-- Apple key: accounts.addFirst -->
   </data>
   <data name="accounts_defaultLabel" xml:space="preserve">
-    <value>API-Schlüssel %lld</value>
+    <value>API-Schlüssel {0}</value>
     <!-- Apple key: accounts.defaultLabel -->
   </data>
   <data name="accounts_footer" xml:space="preserve">
@@ -224,23 +224,23 @@
     <!-- Apple key: ios.recent.everything -->
   </data>
   <data name="ios_recent_hosts" xml:space="preserve">
-    <value>%lld Hosts</value>
+    <value>{0} Hosts</value>
     <!-- Apple key: ios.recent.hosts -->
   </data>
   <data name="ios_recent_urls" xml:space="preserve">
-    <value>%lld URLs</value>
+    <value>{0} URLs</value>
     <!-- Apple key: ios.recent.urls -->
   </data>
   <data name="ios_selective_hint" xml:space="preserve">
-    <value>Fügen Sie bis zu 30 URLs ein. Wir teilen automatisch, wenn es mehr sind.</value>
+    <value>Fügen Sie bis zu 100 URLs ein. Wir teilen automatisch, wenn es mehr sind.</value>
     <!-- Apple key: ios.selective.hint -->
   </data>
   <data name="ios_selective_purgeCount" xml:space="preserve">
-    <value>%lld leeren</value>
+    <value>{0} leeren</value>
     <!-- Apple key: ios.selective.purgeCount -->
   </data>
   <data name="ios_selective_remaining" xml:space="preserve">
-    <value>%lld verbleibend in dieser Charge</value>
+    <value>{0} verbleibend in dieser Charge</value>
     <!-- Apple key: ios.selective.remaining -->
   </data>
   <data name="ios_tokens_stayOnDevice_sub" xml:space="preserve">
@@ -348,7 +348,7 @@
     <!-- Apple key: mac.bulk.byAccount -->
   </data>
   <data name="mac_bulk_favorites" xml:space="preserve">
-    <value>Alle Favoriten leeren (%lld)</value>
+    <value>Alle Favoriten leeren ({0})</value>
     <!-- Apple key: mac.bulk.favorites -->
   </data>
   <data name="mac_bulk_favoritesTarget" xml:space="preserve">
@@ -432,7 +432,7 @@
     <!-- Apple key: mac.purge.undoable -->
   </data>
   <data name="mac_refresh_all" xml:space="preserve">
-    <value>Alle Konten neu laden (%lld)</value>
+    <value>Alle Konten neu laden ({0})</value>
     <!-- Apple key: mac.refresh.all -->
   </data>
   <data name="mac_refresh_current" xml:space="preserve">
@@ -444,7 +444,7 @@
     <!-- Apple key: mac.refresh.pickOne -->
   </data>
   <data name="mac_refresh_toast_all" xml:space="preserve">
-    <value>%lld Konten neu geladen</value>
+    <value>{0} Konten neu geladen</value>
     <!-- Apple key: mac.refresh.toast.all -->
   </data>
   <data name="mac_refresh_toast_one" xml:space="preserve">
@@ -472,7 +472,7 @@
     <!-- Apple key: mac.selective.subtitle -->
   </data>
   <data name="mac_settings_apiAccountsCount" xml:space="preserve">
-    <value>API-Konten · %lld</value>
+    <value>API-Konten · {0}</value>
     <!-- Apple key: mac.settings.apiAccountsCount -->
   </data>
   <data name="mac_settings_feedback" xml:space="preserve">
@@ -480,7 +480,7 @@
     <!-- Apple key: mac.settings.feedback -->
   </data>
   <data name="mac_status_connected" xml:space="preserve">
-    <value>connected · api.cloudflare.com</value>
+    <value>verbunden · api.cloudflare.com</value>
     <!-- Apple key: mac.status.connected -->
   </data>
   <data name="mac_status_keychain" xml:space="preserve">
@@ -596,7 +596,7 @@
     <!-- Apple key: purgeConfirm.body -->
   </data>
   <data name="purge_favorites_cta" xml:space="preserve">
-    <value>%lld Favoriten leeren</value>
+    <value>{0} Favoriten leeren</value>
     <!-- Apple key: purge.favorites.cta -->
   </data>
   <data name="purge_running" xml:space="preserve">
@@ -608,7 +608,7 @@
     <!-- Apple key: purge.success -->
   </data>
   <data name="purge_toast_bulk" xml:space="preserve">
-    <value>%1$lld geleert · %2$lld fehlgeschlagen</value>
+    <value>{0} geleert · {1} fehlgeschlagen</value>
     <!-- Apple key: purge.toast.bulk -->
   </data>
   <data name="purge_toast_single" xml:space="preserve">
@@ -624,7 +624,7 @@
     <!-- Apple key: selective.addUrl -->
   </data>
   <data name="selective_countToPurge" xml:space="preserve">
-    <value>%lld zu leeren</value>
+    <value>{0} zu leeren</value>
     <!-- Apple key: selective.countToPurge -->
   </data>
   <data name="selective_footerHosts" xml:space="preserve">
@@ -632,7 +632,7 @@
     <!-- Apple key: selective.footerHosts -->
   </data>
   <data name="selective_footerUrls" xml:space="preserve">
-    <value>Füge bis zu 30 URLs pro Anfrage ein. Größere Mengen werden automatisch gebündelt.</value>
+    <value>Füge bis zu 100 URLs pro Anfrage ein. Größere Mengen werden automatisch gebündelt.</value>
     <!-- Apple key: selective.footerUrls -->
   </data>
   <data name="selective_tagHosts" xml:space="preserve">
@@ -739,6 +739,12 @@
     <value>Zonen</value>
     <!-- Apple key: sidebar.zones -->
   </data>
+  <data name="status_noInternet" xml:space="preserve">
+    <value>kein Internetzugang</value>
+  </data>
+  <data name="status_offline" xml:space="preserve">
+    <value>offline · keine Netzwerkverbindung</value>
+  </data>
   <data name="tokenWizard_create_body" xml:space="preserve">
     <value>Wir öffnen Cloudflare mit den richtigen Berechtigungen vorausgewählt. Kopiere den erzeugten Token und komm zurück.</value>
     <!-- Apple key: tokenWizard.create.body -->
@@ -780,7 +786,7 @@
     <!-- Apple key: tokenWizard.paste.title -->
   </data>
   <data name="tokenWizard_required_body" xml:space="preserve">
-    <value>Dein Token benötigt drei Berechtigungen: User → User Details → Read, Zone → Zone → Read und Zone → Cache Purge → Purge.</value>
+    <value>Dein Token benötigt zwei Berechtigungen: Zone → Zone → Read und Zone → Cache Purge → Purge.</value>
     <!-- Apple key: tokenWizard.required.body -->
   </data>
   <data name="tokenWizard_success_body" xml:space="preserve">
@@ -1015,7 +1021,7 @@
     <value>1 Zone von {0} bereinigen</value>
   </data>
   <data name="zoneList_filterPlaceholder" xml:space="preserve">
-    <value>Zonen filtern…</value>
+    <value>Zonen filtern oder URL einfügen…</value>
   </data>
   <data name="zoneList_emptyTitle" xml:space="preserve">
     <value>Keine Zonen</value>
@@ -1057,7 +1063,7 @@
     <value>Selektive Bereinigung — {0}</value>
   </data>
   <data name="selective_urlHint" xml:space="preserve">
-    <value>Eine URL pro Zeile. Die App teilt automatisch in Stapel zu je 30.</value>
+    <value>Eine URL pro Zeile. Die App sendet sie in Anfragen zu je 100.</value>
   </data>
   <data name="selective_hostHint" xml:space="preserve">
     <value>Ein Hostname pro Zeile. Cloudflare entfernt alles im Cache unter jedem.</value>
@@ -1087,16 +1093,16 @@
     <value>Bereinigen</value>
   </data>
   <data name="selective_urlCounterFmt" xml:space="preserve">
-    <value>{0} / 30</value>
+    <value>{0} / 100</value>
   </data>
   <data name="history_dialogTitle" xml:space="preserve">
-    <value>Verlauf der Bereinigungen (Sitzung)</value>
+    <value>Bereinigungsverlauf</value>
   </data>
   <data name="history_clearCta" xml:space="preserve">
     <value>Leeren</value>
   </data>
   <data name="history_sessionEmpty" xml:space="preserve">
-    <value>Keine Bereinigungen in dieser Sitzung.</value>
+    <value>Noch keine Bereinigungen.</value>
   </data>
   <data name="history_entryEverythingFmt" xml:space="preserve">
     <value>Alles — {0}</value>
@@ -1133,6 +1139,15 @@
   </data>
   <data name="bulk_confirmFavsCta" xml:space="preserve">
     <value>Favoriten bereinigen</value>
+  </data>
+  <data name="tray_purgeFavsAllAccountsFmt" xml:space="preserve">
+    <value>{0} Favoriten aus allen Konten bereinigen</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsFmt" xml:space="preserve">
+    <value>{0} Favoriten aus allen Konten bereinigen?</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsBody" xml:space="preserve">
+    <value>Dies leert den gesamten Cloudflare-Cache jedes Favoriten aus allen Konten, jeweils über das eigene Konto. Bis zu 8 parallel.</value>
   </data>
   <data name="bulk_confirmAccountFmt" xml:space="preserve">
     <value>{0} Zonen von {1} bereinigen?</value>
@@ -1246,13 +1261,13 @@
     <value>Ein unerwarteter Fehler ist aufgetreten. Die Aktion wurde abgebrochen und die Details wurden protokolliert. Bitte versuche es erneut.</value>
   </data>
   <data name="error_unauthorized_invalid" xml:space="preserve">
-    <value>Dein API-Token ist ungültig. Füge ein gültiges Token hinzu, um fortzufahren.</value>
+    <value>Dein API-Token ist ungültig oder wurde widerrufen. Füge ein gültiges Token hinzu, um fortzufahren.</value>
   </data>
   <data name="error_unauthorized_expired" xml:space="preserve">
     <value>Dein API-Token ist abgelaufen. Füge ein neues Token hinzu.</value>
   </data>
   <data name="error_unauthorized_revoked" xml:space="preserve">
-    <value>Dein API-Token wurde widerrufen. Füge ein neues Token hinzu.</value>
+    <value>Dein API-Token ist in Cloudflare deaktiviert. Aktiviere es dort wieder oder füge ein neues Token hinzu.</value>
   </data>
   <data name="error_forbidden_missingScope" xml:space="preserve">
     <value>Deinem Token fehlt eine erforderliche Berechtigung: {0}.</value>
@@ -1292,5 +1307,155 @@
   </data>
   <data name="error_unknown" xml:space="preserve">
     <value>Etwas ist schiefgelaufen ({0}).</value>
+  </data>
+  <data name="killSwitch_overline" xml:space="preserve">
+    <value>§ AUSSER BETRIEB</value>
+  </data>
+  <data name="killSwitch_title" xml:space="preserve">
+    <value>FlarePurge ist vorübergehend deaktiviert</value>
+  </data>
+  <data name="killSwitch_body" xml:space="preserve">
+    <value>Wir haben die App pausiert, während wir ein Problem beheben. Öffne sie später erneut; Neuigkeiten veröffentlichen wir auf flarepurge.com.</value>
+  </data>
+  <data name="error_serviceDisabled" xml:space="preserve">
+    <value>FlarePurge ist vorübergehend deaktiviert, das Leeren des Caches ist pausiert. Neuigkeiten findest du auf flarepurge.com.</value>
+  </data>
+  <data name="error_tokenFormat" xml:space="preserve">
+    <value>Das Token enthält unzulässige Zeichen, etwa ein Leerzeichen oder einen Zeilenumbruch in der Mitte. Kopiere es erneut aus Cloudflare und füge es hier ein.</value>
+  </data>
+  <data name="shell_emptyOverline" xml:space="preserve">
+    <value>§ BEREIT</value>
+  </data>
+  <data name="shell_emptyTitle" xml:space="preserve">
+    <value>Wähle eine Zone zum Leeren aus</value>
+  </data>
+  <data name="shell_emptyBody" xml:space="preserve">
+    <value>Wähle eine Zone in der Liste, um ihren gesamten Cache oder nur einzelne URLs oder Hosts zu leeren.</value>
+  </data>
+  <data name="settings_overline" xml:space="preserve">
+    <value>§ EINSTELLUNGEN</value>
+  </data>
+  <data name="accounts_signOut" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="accounts_footerWindows" xml:space="preserve">
+    <value>Jeder API-Schlüssel kann ein oder mehrere Cloudflare-Konten abdecken. Wähle ihn in der Seitenleiste aus, um zu wechseln.</value>
+  </data>
+  <data name="accounts_signOutConfirmTitleFmt" xml:space="preserve">
+    <value>Von „{0}“ abmelden?</value>
+  </data>
+  <data name="accounts_signOutConfirmBody" xml:space="preserve">
+    <value>Token, gespeicherte Zonen und Favoriten werden von diesem Gerät gelöscht. Um ihn wieder zu verwenden, musst du das Token erneut einfügen.</value>
+  </data>
+  <data name="bulk_progressCountFmt" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="bulk_summaryCancelledTitle" xml:space="preserve">
+    <value>Leeren abgebrochen</value>
+  </data>
+  <data name="bulk_summaryCancelledFmt" xml:space="preserve">
+    <value>Geleert: {0} · Fehlgeschlagen: {1} · Nicht gesendet: {2}</value>
+  </data>
+  <data name="zoneList_unfavourite" xml:space="preserve">
+    <value>Aus Favoriten entfernen</value>
+  </data>
+  <data name="rateLimit_waitingFmt" xml:space="preserve">
+    <value>Bereinigungslimit von Cloudflare erreicht. Weiter in {0} s…</value>
+  </data>
+  <data name="rateLimit_waitingRequestFmt" xml:space="preserve">
+    <value>Bereinigungslimit von Cloudflare erreicht. Warte {0} s vor Anfrage {1} von {2}…</value>
+  </data>
+  <data name="rateLimit_hint" xml:space="preserve">
+    <value>Cloudflare begrenzt die Bereinigungen pro Minute für jedes Konto. FlarePurge wartet und macht von selbst weiter; du kannst abbrechen.</value>
+  </data>
+  <data name="rateLimit_cancelled" xml:space="preserve">
+    <value>Bereinigung abgebrochen. Es wurde nichts weiter gesendet.</value>
+  </data>
+  <data name="selective_pendingKeptFmt" xml:space="preserve">
+    <value>{0} Einträge wurden nicht bereinigt. Sie stehen noch im Feld, damit du sie erneut senden kannst.</value>
+  </data>
+  <data name="selective_urlsOutsideZoneFmt" xml:space="preserve">
+    <value>{0} dieser URLs gehören nicht zu {1}, daher kann diese Zone sie nicht bereinigen (zum Beispiel {2}).</value>
+  </data>
+  <data name="tray_waitingTooltipFmt" xml:space="preserve">
+    <value>FlarePurge · wartet auf das Cloudflare-Limit ({0} s)</value>
+  </data>
+  <data name="tray_waitingBalloonTitle" xml:space="preserve">
+    <value>Warten auf das Cloudflare-Limit</value>
+  </data>
+  <data name="tray_waitingBalloonBodyFmt" xml:space="preserve">
+    <value>Die Bereinigung geht in {0} s von selbst weiter. Du kannst sie im Infobereich-Menü abbrechen.</value>
+  </data>
+  <data name="tray_cancelWaiting" xml:space="preserve">
+    <value>Wartende Bereinigung abbrechen</value>
+  </data>
+  <data name="devMode_badge" xml:space="preserve">
+    <value>Entwicklungsmodus</value>
+  </data>
+  <data name="devMode_a11yFmt" xml:space="preserve">
+    <value>Development Mode aktiv, noch {0}</value>
+  </data>
+  <data name="devMode_titleFmt" xml:space="preserve">
+    <value>Development Mode aktiv · noch {0}</value>
+  </data>
+  <data name="devMode_body" xml:space="preserve">
+    <value>Cloudflare umgeht den Cache dieser Zone, Besucher erhalten die Inhalte direkt von deinem Ursprungsserver. Eine Bereinigung bewirkt nichts, bis der Development Mode endet (er schaltet sich nach 3 Stunden von selbst ab).</value>
+  </data>
+  <data name="duration_hoursMinutesFmt" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
+  <data name="duration_minutesFmt" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="duration_underMinute" xml:space="preserve">
+    <value>weniger als eine Minute</value>
+  </data>
+  <data name="zoneList_urlMatchFmt" xml:space="preserve">
+    <value>{0} gehört zur Zone {1}.</value>
+  </data>
+  <data name="zoneList_urlMatchOtherAccountFmt" xml:space="preserve">
+    <value>{0} gehört zur Zone {1} im Konto {2}.</value>
+  </data>
+  <data name="zoneList_urlOpenZone" xml:space="preserve">
+    <value>Zone öffnen</value>
+  </data>
+  <data name="zoneList_urlPurgeUrl" xml:space="preserve">
+    <value>Diese URL bereinigen…</value>
+  </data>
+  <data name="zoneList_urlNoMatchFmt" xml:space="preserve">
+    <value>Keine Zone in deinen Konten passt zu {0}.</value>
+  </data>
+  <data name="zoneDetail_openInCloudflare" xml:space="preserve">
+    <value>In Cloudflare öffnen</value>
+  </data>
+  <data name="zoneDetail_openInCloudflareHint" xml:space="preserve">
+    <value>Öffnet die Cache-Einstellungen dieser Zone im Cloudflare-Dashboard in deinem Browser.</value>
+  </data>
+  <data name="deepLink_invalidTitle" xml:space="preserve">
+    <value>Link nicht erkannt</value>
+  </data>
+  <data name="deepLink_invalidBody" xml:space="preserve">
+    <value>FlarePurge erkennt diesen Link nicht und hat daher nichts getan.</value>
+  </data>
+  <data name="deepLink_notFoundTitle" xml:space="preserve">
+    <value>Zone nicht gefunden</value>
+  </data>
+  <data name="deepLink_zoneNotFoundBody" xml:space="preserve">
+    <value>Keines deiner Konten enthält diese Zone. Öffne das Konto, zu dem sie gehört, und versuche es erneut.</value>
+  </data>
+  <data name="deepLink_urlNoZoneFmt" xml:space="preserve">
+    <value>Keine deiner Zonen enthält {0}.</value>
+  </data>
+  <data name="history_sourceTray" xml:space="preserve">
+    <value>aus dem Infobereich</value>
+  </data>
+  <data name="history_sourceLink" xml:space="preserve">
+    <value>über einen Link</value>
+  </data>
+  <data name="history_sourceShare" xml:space="preserve">
+    <value>über Teilen</value>
+  </data>
+  <data name="history_sourceJumpList" xml:space="preserve">
+    <value>aus der Sprungliste</value>
   </data>
 </root>

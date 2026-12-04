@@ -32,7 +32,7 @@
     <!-- Apple key: a11y.zoneRow -->
   </data>
   <data name="about_build" xml:space="preserve">
-    <value>Build</value>
+    <value>Έκδοση build</value>
     <!-- Apple key: about.build -->
   </data>
   <data name="about_description" xml:space="preserve">
@@ -72,11 +72,11 @@
     <!-- Apple key: accountPurge.confirmBody -->
   </data>
   <data name="accountPurge_confirmCTA" xml:space="preserve">
-    <value>Εκκαθάριση %lld ζωνών</value>
+    <value>Εκκαθάριση {0} ζωνών</value>
     <!-- Apple key: accountPurge.confirmCTA -->
   </data>
   <data name="accountPurge_confirmTitle" xml:space="preserve">
-    <value>Εκκαθάριση κρυφής μνήμης για %lld ζώνες στο {0};</value>
+    <value>Εκκαθάριση κρυφής μνήμης για {1} ζώνες στο {0};</value>
     <!-- Apple key: accountPurge.confirmTitle -->
   </data>
   <data name="accountPurge_menuMany" xml:space="preserve">
@@ -104,7 +104,7 @@
     <!-- Apple key: accounts.addFirst -->
   </data>
   <data name="accounts_defaultLabel" xml:space="preserve">
-    <value>Κλειδί API %lld</value>
+    <value>Κλειδί API {0}</value>
     <!-- Apple key: accounts.defaultLabel -->
   </data>
   <data name="accounts_footer" xml:space="preserve">
@@ -224,23 +224,23 @@
     <!-- Apple key: ios.recent.everything -->
   </data>
   <data name="ios_recent_hosts" xml:space="preserve">
-    <value>%lld hosts</value>
+    <value>{0} hosts</value>
     <!-- Apple key: ios.recent.hosts -->
   </data>
   <data name="ios_recent_urls" xml:space="preserve">
-    <value>%lld URLs</value>
+    <value>{0} URLs</value>
     <!-- Apple key: ios.recent.urls -->
   </data>
   <data name="ios_selective_hint" xml:space="preserve">
-    <value>Επικόλλησε έως 30 URLs. Χωρίζουμε αυτόματα αν είναι περισσότερα.</value>
+    <value>Επικόλλησε έως 100 URLs. Χωρίζουμε αυτόματα αν είναι περισσότερα.</value>
     <!-- Apple key: ios.selective.hint -->
   </data>
   <data name="ios_selective_purgeCount" xml:space="preserve">
-    <value>Εκκαθάριση %lld</value>
+    <value>Εκκαθάριση {0}</value>
     <!-- Apple key: ios.selective.purgeCount -->
   </data>
   <data name="ios_selective_remaining" xml:space="preserve">
-    <value>%lld απομένουν σε αυτή τη δέσμη</value>
+    <value>{0} απομένουν σε αυτή τη δέσμη</value>
     <!-- Apple key: ios.selective.remaining -->
   </data>
   <data name="ios_tokens_stayOnDevice_sub" xml:space="preserve">
@@ -348,7 +348,7 @@
     <!-- Apple key: mac.bulk.byAccount -->
   </data>
   <data name="mac_bulk_favorites" xml:space="preserve">
-    <value>Εκκαθάριση όλων των αγαπημένων (%lld)</value>
+    <value>Εκκαθάριση όλων των αγαπημένων ({0})</value>
     <!-- Apple key: mac.bulk.favorites -->
   </data>
   <data name="mac_bulk_favoritesTarget" xml:space="preserve">
@@ -432,7 +432,7 @@
     <!-- Apple key: mac.purge.undoable -->
   </data>
   <data name="mac_refresh_all" xml:space="preserve">
-    <value>Επαναφόρτωση όλων των λογαριασμών (%lld)</value>
+    <value>Επαναφόρτωση όλων των λογαριασμών ({0})</value>
     <!-- Apple key: mac.refresh.all -->
   </data>
   <data name="mac_refresh_current" xml:space="preserve">
@@ -444,7 +444,7 @@
     <!-- Apple key: mac.refresh.pickOne -->
   </data>
   <data name="mac_refresh_toast_all" xml:space="preserve">
-    <value>%lld λογαριασμοί επαναφορτώθηκαν</value>
+    <value>{0} λογαριασμοί επαναφορτώθηκαν</value>
     <!-- Apple key: mac.refresh.toast.all -->
   </data>
   <data name="mac_refresh_toast_one" xml:space="preserve">
@@ -472,7 +472,7 @@
     <!-- Apple key: mac.selective.subtitle -->
   </data>
   <data name="mac_settings_apiAccountsCount" xml:space="preserve">
-    <value>Λογαριασμοί API · %lld</value>
+    <value>Λογαριασμοί API · {0}</value>
     <!-- Apple key: mac.settings.apiAccountsCount -->
   </data>
   <data name="mac_settings_feedback" xml:space="preserve">
@@ -480,7 +480,7 @@
     <!-- Apple key: mac.settings.feedback -->
   </data>
   <data name="mac_status_connected" xml:space="preserve">
-    <value>connected · api.cloudflare.com</value>
+    <value>συνδεδεμένο · api.cloudflare.com</value>
     <!-- Apple key: mac.status.connected -->
   </data>
   <data name="mac_status_keychain" xml:space="preserve">
@@ -536,7 +536,7 @@
     <!-- Apple key: mac.zone.meta.account -->
   </data>
   <data name="mac_zone_meta_nameservers" xml:space="preserve">
-    <value>Name servers</value>
+    <value>Διακομιστές ονομάτων</value>
     <!-- Apple key: mac.zone.meta.nameservers -->
   </data>
   <data name="mac_zone_meta_status" xml:space="preserve">
@@ -596,7 +596,7 @@
     <!-- Apple key: purgeConfirm.body -->
   </data>
   <data name="purge_favorites_cta" xml:space="preserve">
-    <value>Εκκαθάριση %lld αγαπημένων</value>
+    <value>Εκκαθάριση {0} αγαπημένων</value>
     <!-- Apple key: purge.favorites.cta -->
   </data>
   <data name="purge_running" xml:space="preserve">
@@ -608,7 +608,7 @@
     <!-- Apple key: purge.success -->
   </data>
   <data name="purge_toast_bulk" xml:space="preserve">
-    <value>%1$lld εκκαθαρίστηκαν · %2$lld απέτυχαν</value>
+    <value>{0} εκκαθαρίστηκαν · {1} απέτυχαν</value>
     <!-- Apple key: purge.toast.bulk -->
   </data>
   <data name="purge_toast_single" xml:space="preserve">
@@ -624,7 +624,7 @@
     <!-- Apple key: selective.addUrl -->
   </data>
   <data name="selective_countToPurge" xml:space="preserve">
-    <value>%lld προς εκκαθάριση</value>
+    <value>{0} προς εκκαθάριση</value>
     <!-- Apple key: selective.countToPurge -->
   </data>
   <data name="selective_footerHosts" xml:space="preserve">
@@ -632,7 +632,7 @@
     <!-- Apple key: selective.footerHosts -->
   </data>
   <data name="selective_footerUrls" xml:space="preserve">
-    <value>Επικόλλησε έως 30 URL ανά αίτημα. Τα ομαδοποιούμε αυτόματα αν είναι περισσότερα.</value>
+    <value>Επικόλλησε έως 100 URL ανά αίτημα. Τα ομαδοποιούμε αυτόματα αν είναι περισσότερα.</value>
     <!-- Apple key: selective.footerUrls -->
   </data>
   <data name="selective_tagHosts" xml:space="preserve">
@@ -739,6 +739,12 @@
     <value>Ζώνες</value>
     <!-- Apple key: sidebar.zones -->
   </data>
+  <data name="status_noInternet" xml:space="preserve">
+    <value>χωρίς πρόσβαση στο διαδίκτυο</value>
+  </data>
+  <data name="status_offline" xml:space="preserve">
+    <value>εκτός σύνδεσης · χωρίς δίκτυο</value>
+  </data>
   <data name="tokenWizard_create_body" xml:space="preserve">
     <value>Θα ανοίξουμε το Cloudflare με τα σωστά δικαιώματα προεπιλεγμένα. Αντιγράψτε το token που δημιουργείται και γυρίστε εδώ.</value>
     <!-- Apple key: tokenWizard.create.body -->
@@ -780,7 +786,7 @@
     <!-- Apple key: tokenWizard.paste.title -->
   </data>
   <data name="tokenWizard_required_body" xml:space="preserve">
-    <value>Το token σου χρειάζεται τρία δικαιώματα: User → User Details → Read, Zone → Zone → Read και Zone → Cache Purge → Purge.</value>
+    <value>Το token σου χρειάζεται δύο δικαιώματα: Zone → Zone → Read και Zone → Cache Purge → Purge.</value>
     <!-- Apple key: tokenWizard.required.body -->
   </data>
   <data name="tokenWizard_success_body" xml:space="preserve">
@@ -901,59 +907,59 @@
     <value>Παράθυρο</value>
   </data>
   <data name="settings_window_minimize" xml:space="preserve">
-    <value>Minimize to tray on close</value>
+    <value>Ελαχιστοποίηση στην περιοχή ειδοποιήσεων κατά το κλείσιμο</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_window_minimize_desc" xml:space="preserve">
-    <value>Closing hides the window; FlarePurge stays in the tray. Use Quit from the tray to exit fully.</value>
+    <value>Το κλείσιμο κρύβει το παράθυρο· το FlarePurge μένει στην περιοχή ειδοποιήσεων. Επιλέξτε Έξοδος από εκεί για πλήρη τερματισμό.</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeAll" xml:space="preserve">
-    <value>Confirm before purging everything</value>
+    <value>Επιβεβαίωση πριν από εκκαθάριση όλων</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeAll_desc" xml:space="preserve">
-    <value>Ask for confirmation before flushing an entire zone's cache.</value>
+    <value>Ζητά επιβεβαίωση πριν αδειάσει όλη η κρυφή μνήμη μιας ζώνης.</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeSelective" xml:space="preserve">
-    <value>Confirm before selective purge</value>
+    <value>Επιβεβαίωση πριν από επιλεκτική εκκαθάριση</value>
     <!-- TODO: translate -->
   </data>
   <data name="settings_confirmPurgeSelective_desc" xml:space="preserve">
-    <value>Ask for confirmation before purging specific URLs or hosts.</value>
+    <value>Ζητά επιβεβαίωση πριν από εκκαθάριση συγκεκριμένων URL ή hosts.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zones_updatedRelative" xml:space="preserve">
-    <value>Zones updated {0}</value>
+    <value>Οι ζώνες ενημερώθηκαν {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_justNow" xml:space="preserve">
-    <value>just now</value>
+    <value>μόλις τώρα</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_secondsAgo" xml:space="preserve">
-    <value>{0}s ago</value>
+    <value>πριν από {0} δ.</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_minutesAgo" xml:space="preserve">
-    <value>{0}m ago</value>
+    <value>πριν από {0} λ.</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_hoursAgo" xml:space="preserve">
-    <value>{0}h ago</value>
+    <value>πριν από {0} ώ.</value>
     <!-- TODO: translate -->
   </data>
   <data name="time_daysAgo" xml:space="preserve">
-    <value>{0}d ago</value>
+    <value>πριν από {0} ημ.</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_supportMenu" xml:space="preserve">
-    <value>Support</value>
+    <value>Υποστήριξη</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_webMenu" xml:space="preserve">
-    <value>Website</value>
+    <value>Ιστότοπος</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_githubMenu" xml:space="preserve">
@@ -961,11 +967,11 @@
     <!-- TODO: translate -->
   </data>
   <data name="about_overline" xml:space="preserve">
-    <value>§ ABOUT</value>
+    <value>§ ΣΧΕΤΙΚΑ</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_builtWith" xml:space="preserve">
-    <value>BUILT WITH</value>
+    <value>ΦΤΙΑΓΜΕΝΟ ΜΕ</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_backend" xml:space="preserve">
@@ -973,23 +979,23 @@
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_tracking" xml:space="preserve">
-    <value>TRACKING</value>
+    <value>ΠΑΡΑΚΟΛΟΥΘΗΣΗ</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_tokenStorage" xml:space="preserve">
-    <value>TOKEN STORAGE</value>
+    <value>ΑΠΟΘΗΚΕΥΣΗ TOKEN</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_languages" xml:space="preserve">
-    <value>LANGUAGES</value>
+    <value>ΓΛΩΣΣΕΣ</value>
     <!-- TODO: translate -->
   </data>
   <data name="about_spec_price" xml:space="preserve">
-    <value>PRICE</value>
+    <value>ΤΙΜΗ</value>
     <!-- TODO: translate -->
   </data>
   <data name="editLabel_title" xml:space="preserve">
-    <value>Edit label</value>
+    <value>Επεξεργασία ετικέτας</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_tokenHeader" xml:space="preserve">
@@ -997,175 +1003,175 @@
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelHeader" xml:space="preserve">
-    <value>Label (optional)</value>
+    <value>Ετικέτα (προαιρετικά)</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelFootnote" xml:space="preserve">
-    <value>Useful if you keep several accounts. If left blank, the name returned by Cloudflare is used.</value>
+    <value>Χρήσιμο αν έχετε πολλούς λογαριασμούς. Αν μείνει κενό, χρησιμοποιείται το όνομα που επιστρέφει το Cloudflare.</value>
     <!-- TODO: translate -->
   </data>
   <data name="tokenWizard_labelPlaceholder" xml:space="preserve">
-    <value>e.g. Personal account, Client X…</value>
+    <value>π.χ. Προσωπικός λογαριασμός, Πελάτης Χ…</value>
     <!-- TODO: translate -->
   </data>
   <data name="status_refresh" xml:space="preserve">
-    <value>Refresh</value>
+    <value>Ανανέωση</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_overline" xml:space="preserve">
-    <value>§ ZONES</value>
+    <value>§ ΖΩΝΕΣ</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_zonesSortedFmt" xml:space="preserve">
-    <value>{0} zones · A-Z order</value>
+    <value>{0} ζώνες · αλφαβητικά</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_zonesSortedOne" xml:space="preserve">
-    <value>1 zone · A-Z order</value>
+    <value>1 ζώνη · αλφαβητικά</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_sortedOnly" xml:space="preserve">
-    <value>A-Z order</value>
+    <value>Αλφαβητική σειρά</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_searchClear" xml:space="preserve">
-    <value>Clear search</value>
+    <value>Καθαρισμός αναζήτησης</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_addToken" xml:space="preserve">
-    <value>Add a token</value>
+    <value>Προσθήκη token</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_ctxFavourite" xml:space="preserve">
-    <value>Favourite</value>
+    <value>Αγαπημένο</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_ctxFavouriteTooltip" xml:space="preserve">
-    <value>Mark as favourite</value>
+    <value>Προσθήκη στα αγαπημένα</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_purgeAccountFmt" xml:space="preserve">
-    <value>Purge {0} zones of {1}</value>
+    <value>Εκκαθάριση {0} ζωνών του {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_purgeAccountOne" xml:space="preserve">
-    <value>Purge 1 zone of {0}</value>
+    <value>Εκκαθάριση 1 ζώνης του {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_filterPlaceholder" xml:space="preserve">
-    <value>Filter zones…</value>
+    <value>Φιλτράρισμα ζωνών ή επικόλληση URL…</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_emptyTitle" xml:space="preserve">
-    <value>No zones</value>
+    <value>Δεν υπάρχουν ζώνες</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_emptySubtitle" xml:space="preserve">
-    <value>This account has no zones registered in Cloudflare yet.</value>
+    <value>Αυτός ο λογαριασμός δεν έχει ακόμη ζώνες στο Cloudflare.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneList_searchEmpty" xml:space="preserve">
-    <value>No matches.</value>
+    <value>Δεν βρέθηκαν αποτελέσματα.</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_zoneId" xml:space="preserve">
-    <value>ZONE ID</value>
+    <value>ID ΖΩΝΗΣ</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_account" xml:space="preserve">
-    <value>ACCOUNT</value>
+    <value>ΛΟΓΑΡΙΑΣΜΟΣ</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_nameservers" xml:space="preserve">
-    <value>NAME SERVERS</value>
+    <value>ΔΙΑΚΟΜΙΣΤΕΣ ΟΝΟΜΑΤΩΝ</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_plan" xml:space="preserve">
-    <value>PLAN</value>
+    <value>ΠΛΑΝΟ</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_overline_added" xml:space="preserve">
-    <value>ADDED</value>
+    <value>ΠΡΟΣΤΕΘΗΚΕ</value>
     <!-- TODO: translate -->
   </data>
   <data name="zoneDetail_selectiveCtaArrow" xml:space="preserve">
-    <value>Choose targets →</value>
+    <value>Επιλογή στόχων →</value>
     <!-- TODO: translate -->
   </data>
   <data name="purgeConfirm_titleFmt" xml:space="preserve">
-    <value>Purge {0}?</value>
+    <value>Εκκαθάριση {0};</value>
     <!-- TODO: translate -->
   </data>
   <data name="purgeConfirm_bodyLong" xml:space="preserve">
-    <value>This wipes this zone's entire Cloudflare cache. Visitors will hit the origin until the edge warms up again.</value>
+    <value>Εκκαθαρίζει όλη την κρυφή μνήμη Cloudflare αυτής της ζώνης. Οι επισκέπτες θα φτάνουν στον διακομιστή προέλευσης μέχρι να ξαναγεμίσει η κρυφή μνήμη του edge.</value>
     <!-- TODO: translate -->
   </data>
   <data name="pill_undoable" xml:space="preserve">
-    <value>CANNOT BE UNDONE</value>
+    <value>ΔΕΝ ΑΝΑΙΡΕΙΤΑΙ</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_dialogTitleFmt" xml:space="preserve">
-    <value>Selective purge — {0}</value>
+    <value>Επιλεκτική εκκαθάριση — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlHint" xml:space="preserve">
-    <value>One URL per line. The app auto-chunks into batches of 30.</value>
+    <value>Ένα URL ανά γραμμή. Η εφαρμογή τα στέλνει σε αιτήματα των 100.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_hostHint" xml:space="preserve">
-    <value>One hostname per line. Cloudflare evicts everything cached under each.</value>
+    <value>Ένα hostname ανά γραμμή. Το Cloudflare αφαιρεί ό,τι υπάρχει στην κρυφή μνήμη για καθένα.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlsEmptyError" xml:space="preserve">
-    <value>No URLs entered.</value>
+    <value>Δεν εισαγάγατε URL.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_hostsEmptyError" xml:space="preserve">
-    <value>No hosts entered.</value>
+    <value>Δεν εισαγάγατε hosts.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successUrlsFmt" xml:space="preserve">
-    <value>Queued purge of {0} URLs. ID: {1}</value>
+    <value>Η εκκαθάριση {0} URL μπήκε σε ουρά. ID: {1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successUrlOne" xml:space="preserve">
-    <value>Queued purge of 1 URL. ID: {0}</value>
+    <value>Η εκκαθάριση 1 URL μπήκε σε ουρά. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_successHostsFmt" xml:space="preserve">
-    <value>Queued host purge. ID: {0}</value>
+    <value>Η εκκαθάριση hosts μπήκε σε ουρά. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_partialFailFmt" xml:space="preserve">
-    <value>{0}/{1} batches OK. {2}</value>
+    <value>{0}/{1} παρτίδες OK. {2}</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_partialDefaultErr" xml:space="preserve">
-    <value>Some batches failed.</value>
+    <value>Ορισμένες παρτίδες απέτυχαν.</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_purgeCta" xml:space="preserve">
-    <value>Purge</value>
+    <value>Εκκαθάριση</value>
     <!-- TODO: translate -->
   </data>
   <data name="selective_urlCounterFmt" xml:space="preserve">
-    <value>{0} / 30</value>
+    <value>{0} / 100</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_dialogTitle" xml:space="preserve">
-    <value>Purge history (session)</value>
+    <value>Ιστορικό εκκαθαρίσεων</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_clearCta" xml:space="preserve">
-    <value>Clear</value>
+    <value>Διαγραφή</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_sessionEmpty" xml:space="preserve">
-    <value>No purges this session.</value>
+    <value>Δεν υπάρχουν ακόμη εκκαθαρίσεις.</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryEverythingFmt" xml:space="preserve">
-    <value>Everything — {0}</value>
+    <value>Όλα — {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryUrlsFmt" xml:space="preserve">
@@ -1185,107 +1191,116 @@
     <!-- TODO: translate -->
   </data>
   <data name="history_entryBulkFavsFmt" xml:space="preserve">
-    <value>Bulk favourites ({0})</value>
+    <value>Μαζικά αγαπημένα ({0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="history_entryBulkAccountFmt" xml:space="preserve">
-    <value>Account {0} ({1} zones)</value>
+    <value>Λογαριασμός {0} ({1} ζώνες)</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_dialogTitle" xml:space="preserve">
-    <value>Bulk purge</value>
+    <value>Μαζική εκκαθάριση</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsFmt" xml:space="preserve">
-    <value>Purge {0} favourites?</value>
+    <value>Εκκαθάριση {0} αγαπημένων;</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavOne" xml:space="preserve">
-    <value>Purge 1 favourite?</value>
+    <value>Εκκαθάριση 1 αγαπημένου;</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsBody" xml:space="preserve">
-    <value>This wipes the entire Cloudflare cache for each favourite. Runs up to 8 in parallel.</value>
+    <value>Εκκαθαρίζει όλη την κρυφή μνήμη Cloudflare κάθε αγαπημένου. Έως 8 ταυτόχρονα.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmFavsCta" xml:space="preserve">
-    <value>Purge favourites</value>
+    <value>Εκκαθάριση αγαπημένων</value>
     <!-- TODO: translate -->
   </data>
+  <data name="tray_purgeFavsAllAccountsFmt" xml:space="preserve">
+    <value>Εκκαθάριση {0} αγαπημένων από όλους τους λογαριασμούς</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsFmt" xml:space="preserve">
+    <value>Εκκαθάριση {0} αγαπημένων από όλους τους λογαριασμούς;</value>
+  </data>
+  <data name="bulk_confirmFavsAllAccountsBody" xml:space="preserve">
+    <value>Εκκαθαρίζει όλη την κρυφή μνήμη Cloudflare κάθε αγαπημένου σε όλους τους λογαριασμούς, το καθένα μέσω του δικού του λογαριασμού. Έως 8 ταυτόχρονα.</value>
+  </data>
   <data name="bulk_confirmAccountFmt" xml:space="preserve">
-    <value>Purge {0} zones of {1}?</value>
+    <value>Εκκαθάριση {0} ζωνών του {1};</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountOne" xml:space="preserve">
-    <value>Purge 1 zone of {0}?</value>
+    <value>Εκκαθάριση 1 ζώνης του {0};</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountBody" xml:space="preserve">
-    <value>This wipes the entire Cloudflare cache for each zone of this account. Runs up to 8 in parallel.</value>
+    <value>Εκκαθαρίζει όλη την κρυφή μνήμη Cloudflare κάθε ζώνης αυτού του λογαριασμού. Έως 8 ταυτόχρονα.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_confirmAccountCta" xml:space="preserve">
-    <value>Purge account</value>
+    <value>Εκκαθάριση λογαριασμού</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressFavsFmt" xml:space="preserve">
-    <value>Purging {0} favourites…</value>
+    <value>Εκκαθάριση {0} αγαπημένων…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressFavOne" xml:space="preserve">
-    <value>Purging 1 favourite…</value>
+    <value>Εκκαθάριση 1 αγαπημένου…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_progressAccountFmt" xml:space="preserve">
-    <value>Purging {0} zones of {1}…</value>
+    <value>Εκκαθάριση {0} ζωνών του {1}…</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullFmt" xml:space="preserve">
-    <value>{0} favourites purged</value>
+    <value>Εκκαθαρίστηκαν {0} αγαπημένα</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullOne" xml:space="preserve">
-    <value>1 favourite purged</value>
+    <value>Εκκαθαρίστηκε 1 αγαπημένο</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFullBody" xml:space="preserve">
-    <value>All purges finished successfully.</value>
+    <value>Όλες οι εκκαθαρίσεις ολοκληρώθηκαν με επιτυχία.</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryPartialFmt" xml:space="preserve">
-    <value>{0}/{1} purges completed</value>
+    <value>Ολοκληρώθηκαν {0}/{1} εκκαθαρίσεις</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryErrorsHeader" xml:space="preserve">
-    <value>Errors:</value>
+    <value>Σφάλματα:</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryMoreErrorsFmt" xml:space="preserve">
-    <value>(+{0} more)</value>
+    <value>(+{0} ακόμη)</value>
     <!-- TODO: translate -->
   </data>
   <data name="bulk_summaryFailuresFmt" xml:space="preserve">
-    <value>{0}/{1} failed</value>
+    <value>Απέτυχαν {0}/{1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_singleSuccessFmt" xml:space="preserve">
-    <value>{0} purged</value>
+    <value>Το {0} εκκαθαρίστηκε</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_singleFailedFmt" xml:space="preserve">
-    <value>Could not purge {0}</value>
+    <value>Δεν ήταν δυνατή η εκκαθάριση του {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="purge_queuedIdFmt" xml:space="preserve">
-    <value>Purge queued. ID: {0}</value>
+    <value>Η εκκαθάριση μπήκε σε ουρά. ID: {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="progress_purgingFmt" xml:space="preserve">
-    <value>Purging {0}…</value>
+    <value>Εκκαθάριση {0}…</value>
     <!-- TODO: translate -->
   </data>
   <data name="progress_inProgress" xml:space="preserve">
-    <value>In progress</value>
+    <value>Σε εξέλιξη</value>
     <!-- TODO: translate -->
   </data>
   <data name="action_ok" xml:space="preserve">
@@ -1293,55 +1308,55 @@
     <!-- TODO: translate -->
   </data>
   <data name="tray_openApp" xml:space="preserve">
-    <value>Open FlarePurge</value>
+    <value>Άνοιγμα FlarePurge</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_quit" xml:space="preserve">
-    <value>Quit</value>
+    <value>Έξοδος</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_purgeFmt" xml:space="preserve">
-    <value>Purge {0}</value>
+    <value>Εκκαθάριση {0}</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_purgeAllFmt" xml:space="preserve">
-    <value>Purge all ({0})</value>
+    <value>Εκκαθάριση όλων ({0})</value>
     <!-- TODO: translate -->
   </data>
   <data name="allAccounts_filter" xml:space="preserve">
-    <value>All accounts</value>
+    <value>Όλοι οι λογαριασμοί</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_accountsHeader" xml:space="preserve">
-    <value>ACCOUNTS</value>
+    <value>ΛΟΓΑΡΙΑΣΜΟΙ</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_favouritesHeader" xml:space="preserve">
-    <value>FAVOURITES</value>
+    <value>ΑΓΑΠΗΜΕΝΑ</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonFavsPurgedTitle" xml:space="preserve">
-    <value>Favourites purged</value>
+    <value>Τα αγαπημένα εκκαθαρίστηκαν</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPurgedTitleFmt" xml:space="preserve">
-    <value>{0} purged</value>
+    <value>Το {0} εκκαθαρίστηκε</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonFailedTitleFmt" xml:space="preserve">
-    <value>{0} purge failed</value>
+    <value>Η εκκαθάριση του {0} απέτυχε</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPartialBodyFmt" xml:space="preserve">
-    <value>{0}/{1} succeeded</value>
+    <value>Πέτυχαν {0}/{1}</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonBulkOkFmt" xml:space="preserve">
-    <value>{0} purges completed</value>
+    <value>Ολοκληρώθηκαν {0} εκκαθαρίσεις</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonBulkOkOne" xml:space="preserve">
-    <value>1 purge completed</value>
+    <value>Ολοκληρώθηκε 1 εκκαθάριση</value>
     <!-- TODO: translate -->
   </data>
   <data name="tray_balloonPurgeIdFmt" xml:space="preserve">
@@ -1349,79 +1364,229 @@
     <!-- TODO: translate -->
   </data>
   <data name="history_bulkFavsLabel" xml:space="preserve">
-    <value>Favourites</value>
+    <value>Αγαπημένα</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unexpected_title" xml:space="preserve">
-    <value>Something went wrong</value>
+    <value>Κάτι πήγε στραβά</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unexpected_body" xml:space="preserve">
-    <value>An unexpected error occurred. The action was cancelled and the details were logged. Please try again.</value>
+    <value>Παρουσιάστηκε απρόσμενο σφάλμα. Η ενέργεια ακυρώθηκε και οι λεπτομέρειες καταγράφηκαν. Δοκιμάστε ξανά.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_invalid" xml:space="preserve">
-    <value>Your API token is invalid. Add a valid token to continue.</value>
+    <value>Το API token σας δεν είναι έγκυρο ή έχει ανακληθεί. Προσθέστε ένα έγκυρο token για να συνεχίσετε.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_expired" xml:space="preserve">
-    <value>Your API token has expired. Add a new token.</value>
+    <value>Το API token σας έχει λήξει. Προσθέστε νέο token.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unauthorized_revoked" xml:space="preserve">
-    <value>Your API token was revoked. Add a new token.</value>
+    <value>Το API token σας είναι απενεργοποιημένο στο Cloudflare. Ενεργοποιήστε το ξανά εκεί ή προσθέστε νέο token.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_forbidden_missingScope" xml:space="preserve">
-    <value>Your token is missing a required permission: {0}.</value>
+    <value>Στο token σας λείπει ένα απαιτούμενο δικαίωμα: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_forbidden_generic" xml:space="preserve">
-    <value>Your token doesn't have permission for this action.</value>
+    <value>Το token σας δεν έχει δικαίωμα για αυτή την ενέργεια.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_rateLimited_withRetry" xml:space="preserve">
-    <value>Rate limited by Cloudflare. Try again in {0}s.</value>
+    <value>Το Cloudflare περιόρισε τα αιτήματα. Δοκιμάστε ξανά σε {0} δευτ.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_rateLimited_generic" xml:space="preserve">
-    <value>Rate limited by Cloudflare. Try again shortly.</value>
+    <value>Το Cloudflare περιόρισε τα αιτήματα. Δοκιμάστε ξανά σε λίγο.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_notFound" xml:space="preserve">
-    <value>Not found: {0}.</value>
+    <value>Δεν βρέθηκε: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_networkUnavailable" xml:space="preserve">
-    <value>No network connection. Check your internet and try again.</value>
+    <value>Δεν υπάρχει σύνδεση δικτύου. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_timeout" xml:space="preserve">
-    <value>The request timed out. Try again.</value>
+    <value>Το αίτημα έληξε. Δοκιμάστε ξανά.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_certPinning" xml:space="preserve">
-    <value>Secure connection check failed. Update FlarePurge and try again.</value>
+    <value>Ο έλεγχος ασφαλούς σύνδεσης απέτυχε. Ενημερώστε το FlarePurge και δοκιμάστε ξανά.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_decoding" xml:space="preserve">
-    <value>Couldn't read Cloudflare's response ({0}).</value>
+    <value>Δεν ήταν δυνατή η ανάγνωση της απάντησης του Cloudflare ({0}).</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_server_withMessage" xml:space="preserve">
-    <value>Cloudflare server error: {0}.</value>
+    <value>Σφάλμα διακομιστή Cloudflare: {0}.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_server" xml:space="preserve">
-    <value>Cloudflare had a server error. Try again later.</value>
+    <value>Σφάλμα διακομιστή στο Cloudflare. Δοκιμάστε αργότερα.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_cancelled" xml:space="preserve">
-    <value>The operation was cancelled.</value>
+    <value>Η λειτουργία ακυρώθηκε.</value>
     <!-- TODO: translate -->
   </data>
   <data name="error_unknown" xml:space="preserve">
-    <value>Something went wrong ({0}).</value>
+    <value>Κάτι πήγε στραβά ({0}).</value>
     <!-- TODO: translate -->
+  </data>
+  <data name="killSwitch_overline" xml:space="preserve">
+    <value>§ ΕΚΤΟΣ ΛΕΙΤΟΥΡΓΙΑΣ</value>
+  </data>
+  <data name="killSwitch_title" xml:space="preserve">
+    <value>Το FlarePurge είναι προσωρινά απενεργοποιημένο</value>
+  </data>
+  <data name="killSwitch_body" xml:space="preserve">
+    <value>Θέσαμε την εφαρμογή σε παύση όσο διορθώνουμε ένα πρόβλημα. Ανοίξτε την ξανά αργότερα· τυχόν νέα θα δημοσιευτούν στο flarepurge.com.</value>
+  </data>
+  <data name="error_serviceDisabled" xml:space="preserve">
+    <value>Το FlarePurge είναι προσωρινά απενεργοποιημένο και οι εκκαθαρίσεις έχουν ανασταλεί. Δείτε το flarepurge.com για νέα.</value>
+  </data>
+  <data name="error_tokenFormat" xml:space="preserve">
+    <value>Το token περιέχει μη επιτρεπτούς χαρακτήρες, όπως κενό ή αλλαγή γραμμής στη μέση. Αντιγράψτε το ξανά από το Cloudflare και επικολλήστε το εδώ.</value>
+  </data>
+  <data name="shell_emptyOverline" xml:space="preserve">
+    <value>§ ΕΤΟΙΜΟ</value>
+  </data>
+  <data name="shell_emptyTitle" xml:space="preserve">
+    <value>Επιλέξτε ζώνη για εκκαθάριση</value>
+  </data>
+  <data name="shell_emptyBody" xml:space="preserve">
+    <value>Επιλέξτε μια ζώνη από τη λίστα για να εκκαθαρίσετε όλη την cache της ή μόνο ορισμένα URL ή hosts.</value>
+  </data>
+  <data name="settings_overline" xml:space="preserve">
+    <value>§ ΡΥΘΜΙΣΕΙΣ</value>
+  </data>
+  <data name="accounts_signOut" xml:space="preserve">
+    <value>Αποσύνδεση</value>
+  </data>
+  <data name="accounts_footerWindows" xml:space="preserve">
+    <value>Κάθε κλειδί API μπορεί να καλύπτει έναν ή περισσότερους λογαριασμούς Cloudflare. Επιλέξτε το στην πλαϊνή στήλη για εναλλαγή.</value>
+  </data>
+  <data name="accounts_signOutConfirmTitleFmt" xml:space="preserve">
+    <value>Αποσύνδεση από «{0}»;</value>
+  </data>
+  <data name="accounts_signOutConfirmBody" xml:space="preserve">
+    <value>Το token, οι αποθηκευμένες ζώνες και τα αγαπημένα διαγράφονται από αυτή τη συσκευή. Για να το χρησιμοποιήσετε ξανά θα χρειαστεί να επικολλήσετε ξανά το token.</value>
+  </data>
+  <data name="bulk_progressCountFmt" xml:space="preserve">
+    <value>{0} από {1}</value>
+  </data>
+  <data name="bulk_summaryCancelledTitle" xml:space="preserve">
+    <value>Η εκκαθάριση ακυρώθηκε</value>
+  </data>
+  <data name="bulk_summaryCancelledFmt" xml:space="preserve">
+    <value>Εκκαθαρίστηκαν: {0} · Απέτυχαν: {1} · Δεν στάλθηκαν: {2}</value>
+  </data>
+  <data name="zoneList_unfavourite" xml:space="preserve">
+    <value>Αφαίρεση από τα αγαπημένα</value>
+  </data>
+  <data name="rateLimit_waitingFmt" xml:space="preserve">
+    <value>Συμπληρώθηκε το όριο εκκαθαρίσεων του Cloudflare. Συνέχεια σε {0} δευτ.…</value>
+  </data>
+  <data name="rateLimit_waitingRequestFmt" xml:space="preserve">
+    <value>Συμπληρώθηκε το όριο εκκαθαρίσεων του Cloudflare. Αναμονή {0} δευτ. πριν από το αίτημα {1} από {2}…</value>
+  </data>
+  <data name="rateLimit_hint" xml:space="preserve">
+    <value>Το Cloudflare περιορίζει τις εκκαθαρίσεις ανά λεπτό σε κάθε λογαριασμό. Το FlarePurge περιμένει και συνεχίζει μόνο του· μπορείτε να ακυρώσετε.</value>
+  </data>
+  <data name="rateLimit_cancelled" xml:space="preserve">
+    <value>Η εκκαθάριση ακυρώθηκε. Δεν στάλθηκε τίποτε άλλο.</value>
+  </data>
+  <data name="selective_pendingKeptFmt" xml:space="preserve">
+    <value>{0} στοιχεία δεν εκκαθαρίστηκαν. Παραμένουν στο πλαίσιο για να τα στείλετε ξανά.</value>
+  </data>
+  <data name="selective_urlsOutsideZoneFmt" xml:space="preserve">
+    <value>{0} από αυτές τις διευθύνσεις URL δεν ανήκουν στο {1}, οπότε αυτή η ζώνη δεν μπορεί να τις εκκαθαρίσει (π.χ. {2}).</value>
+  </data>
+  <data name="tray_waitingTooltipFmt" xml:space="preserve">
+    <value>FlarePurge · αναμονή για το όριο του Cloudflare ({0} δευτ.)</value>
+  </data>
+  <data name="tray_waitingBalloonTitle" xml:space="preserve">
+    <value>Αναμονή για το όριο του Cloudflare</value>
+  </data>
+  <data name="tray_waitingBalloonBodyFmt" xml:space="preserve">
+    <value>Η εκκαθάριση συνεχίζει μόνη της σε {0} δευτ. Μπορείτε να την ακυρώσετε από το μενού της περιοχής ειδοποιήσεων.</value>
+  </data>
+  <data name="tray_cancelWaiting" xml:space="preserve">
+    <value>Ακύρωση της εκκαθάρισης σε αναμονή</value>
+  </data>
+  <data name="devMode_badge" xml:space="preserve">
+    <value>Λειτουργία ανάπτυξης</value>
+  </data>
+  <data name="devMode_a11yFmt" xml:space="preserve">
+    <value>Development Mode ενεργό, απομένουν {0}</value>
+  </data>
+  <data name="devMode_titleFmt" xml:space="preserve">
+    <value>Development Mode ενεργό · απομένουν {0}</value>
+  </data>
+  <data name="devMode_body" xml:space="preserve">
+    <value>Το Cloudflare παρακάμπτει την κρυφή μνήμη αυτής της ζώνης, οπότε οι επισκέπτες λαμβάνουν το περιεχόμενο απευθείας από τον διακομιστή προέλευσης. Μια εκκαθάριση δεν αλλάζει τίποτα μέχρι να λήξει το Development Mode (απενεργοποιείται μόνο του μετά από 3 ώρες).</value>
+  </data>
+  <data name="duration_hoursMinutesFmt" xml:space="preserve">
+    <value>{0} ώ. {1} λ.</value>
+  </data>
+  <data name="duration_minutesFmt" xml:space="preserve">
+    <value>{0} λ.</value>
+  </data>
+  <data name="duration_underMinute" xml:space="preserve">
+    <value>λιγότερο από ένα λεπτό</value>
+  </data>
+  <data name="zoneList_urlMatchFmt" xml:space="preserve">
+    <value>Το {0} ανήκει στη ζώνη {1}.</value>
+  </data>
+  <data name="zoneList_urlMatchOtherAccountFmt" xml:space="preserve">
+    <value>Το {0} ανήκει στη ζώνη {1}, στον λογαριασμό {2}.</value>
+  </data>
+  <data name="zoneList_urlOpenZone" xml:space="preserve">
+    <value>Άνοιγμα ζώνης</value>
+  </data>
+  <data name="zoneList_urlPurgeUrl" xml:space="preserve">
+    <value>Εκκαθάριση αυτού του URL…</value>
+  </data>
+  <data name="zoneList_urlNoMatchFmt" xml:space="preserve">
+    <value>Καμία ζώνη στους λογαριασμούς σας δεν αντιστοιχεί στο {0}.</value>
+  </data>
+  <data name="zoneDetail_openInCloudflare" xml:space="preserve">
+    <value>Άνοιγμα στο Cloudflare</value>
+  </data>
+  <data name="zoneDetail_openInCloudflareHint" xml:space="preserve">
+    <value>Ανοίγει τις ρυθμίσεις cache αυτής της ζώνης στον πίνακα του Cloudflare, στο πρόγραμμα περιήγησης.</value>
+  </data>
+  <data name="deepLink_invalidTitle" xml:space="preserve">
+    <value>Μη αναγνωρίσιμος σύνδεσμος</value>
+  </data>
+  <data name="deepLink_invalidBody" xml:space="preserve">
+    <value>Το FlarePurge δεν αναγνωρίζει αυτόν τον σύνδεσμο, οπότε δεν έκανε τίποτα.</value>
+  </data>
+  <data name="deepLink_notFoundTitle" xml:space="preserve">
+    <value>Η ζώνη δεν βρέθηκε</value>
+  </data>
+  <data name="deepLink_zoneNotFoundBody" xml:space="preserve">
+    <value>Κανένας από τους λογαριασμούς σας δεν έχει αυτή τη ζώνη. Ανοίξτε τον λογαριασμό στον οποίο ανήκει και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="deepLink_urlNoZoneFmt" xml:space="preserve">
+    <value>Καμία από τις ζώνες σας δεν περιέχει το {0}.</value>
+  </data>
+  <data name="history_sourceTray" xml:space="preserve">
+    <value>από την περιοχή ειδοποιήσεων</value>
+  </data>
+  <data name="history_sourceLink" xml:space="preserve">
+    <value>από σύνδεσμο</value>
+  </data>
+  <data name="history_sourceShare" xml:space="preserve">
+    <value>από την Κοινή χρήση</value>
+  </data>
+  <data name="history_sourceJumpList" xml:space="preserve">
+    <value>από τη λίστα μετάβασης</value>
   </data>
 </root>

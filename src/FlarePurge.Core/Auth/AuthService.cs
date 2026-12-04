@@ -33,6 +33,10 @@ public sealed class AuthService(IApiClient client) : IAuthService
     public async Task<TokenValidationResult> ValidateAndFetchAccountsAsync(CancellationToken ct = default)
     {
         var verification = await VerifyAsync(ct).ConfigureAwait(false);
+        // Cloudflare answers 200 for a token it knows but that no longer works
+        // (status "expired" or "disabled"): don't store it.
+        if (ApiClient.TokenProblemFor(verification.Status) is { } problem)
+            throw new CloudflareApiException(new CloudflareApiError.Unauthorized(problem));
         var accounts = await ListAccountsAsync(ct).ConfigureAwait(false);
         return new TokenValidationResult(verification, accounts);
     }

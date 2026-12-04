@@ -29,21 +29,28 @@ public static class FavoritesMerge
         string? ownerAccountId,
         DateTimeOffset now)
     {
-        var existingById = existing.ToDictionary(f => f.Id, StringComparer.Ordinal);
-        var visibleIds = visibleZones.Select(z => z.Id).ToHashSet(StringComparer.Ordinal);
+        // Keep the stored order (it numbers Ctrl+1..9 and the tray) and tolerate
+        // repeated ids: ToDictionary threw on them.
+        var favoriteNow = visibleZones
+            .GroupBy(z => z.Id, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => g.Last(), StringComparer.Ordinal);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var result = new List<FavoriteZone>();
 
-        // Favorites of non-visible zones (other accounts) survive untouched.
-        var preserved = existingById.Values.Where(f => !visibleIds.Contains(f.Id));
+        // Existing entries, in order: other accounts' favourites survive untouched;
+        // a visible one stays (with its AddedAt) only if it is still a favourite.
+        foreach (var f in existing)
+        {
+            if (!seen.Add(f.Id)) continue;
+            if (!favoriteNow.TryGetValue(f.Id, out var v) || v.IsFavorite) result.Add(f);
+        }
 
-        // Visible zones marked favorite: keep the prior entry if present, else new.
-        // A new favorite records the owning account (audit C4) so the tray can purge
-        // it with that account's token even when another account is active.
-        var current = visibleZones
-            .Where(z => z.IsFavorite)
-            .Select(z => existingById.TryGetValue(z.Id, out var prev)
-                ? prev
-                : new FavoriteZone(z.Id, z.Name, ownerAccountId, now));
-
-        return preserved.Concat(current).ToArray();
+        // New favourites go to the end. They record the owning account (audit C4)
+        // so the tray can purge with that account's token.
+        foreach (var z in visibleZones)
+        {
+            if (z.IsFavorite && seen.Add(z.Id)) result.Add(new FavoriteZone(z.Id, z.Name, ownerAccountId, now));
+        }
+        return result.ToArray();
     }
 }

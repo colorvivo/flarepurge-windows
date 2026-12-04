@@ -42,7 +42,7 @@
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <ToggleMenuFlyoutItem Text="{x:Bind loc:L.S('zoneList_ctxFavourite'), Mode=OneTime}"
-                                                  IsChecked="{x:Bind IsFavorite, Mode=TwoWay}"
+                                                  IsChecked="{x:Bind IsFavorite, Mode=OneWay}"
                                                   Tag="{x:Bind}"
                                                   Click="OnContextFavoriteClick"/>
                             <MenuFlyoutSeparator/>
@@ -59,20 +59,33 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ToggleButton Grid.Column="0"
-                                  IsChecked="{x:Bind IsFavorite, Mode=TwoWay}"
+                                  IsChecked="{x:Bind IsFavorite, Mode=OneWay}"
                                   Checked="OnFavoriteToggled"
                                   Unchecked="OnFavoriteToggled"
-                                  ToolTipService.ToolTip="{x:Bind loc:L.S('zoneList_ctxFavourite'), Mode=OneTime}"
-                                  AutomationProperties.Name="{x:Bind loc:L.S('zoneList_ctxFavouriteTooltip'), Mode=OneTime}"
+                                  ToolTipService.ToolTip="{x:Bind local:ZoneListView.StarName(IsFavorite), Mode=OneWay}"
+                                  AutomationProperties.Name="{x:Bind local:ZoneListView.StarName(IsFavorite), Mode=OneWay}"
                                   VerticalAlignment="Center"
                                   Background="Transparent"
                                   BorderThickness="0"
                                   Padding="6"
                                   MinWidth="32"
                                   MinHeight="32">
-                        <FontIcon Glyph="&#xE735;" FontSize="12"
+                        <!-- Checked = an orange star, not a filled system-accent square. -->
+                        <ToggleButton.Resources>
+                            <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="FPAccentSubtleBrush"/>
+                            <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="FPAccentSubtleBrush"/>
+                            <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="FPAccentSubtleBrush"/>
+                            <StaticResource x:Key="ToggleButtonForegroundChecked" ResourceKey="FPAccentTextBrush"/>
+                            <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver" ResourceKey="FPAccentTextBrush"/>
+                            <StaticResource x:Key="ToggleButtonForegroundCheckedPressed" ResourceKey="FPAccentTextBrush"/>
+                            <StaticResource x:Key="ToggleButtonBorderBrushChecked" ResourceKey="FPAccentSubtleBrush"/>
+                            <StaticResource x:Key="ToggleButtonBorderBrushCheckedPointerOver" ResourceKey="FPAccentSubtleBrush"/>
+                            <StaticResource x:Key="ToggleButtonBorderBrushCheckedPressed" ResourceKey="FPAccentSubtleBrush"/>
+                        </ToggleButton.Resources>
+                        <FontIcon Glyph="{x:Bind local:ZoneListView.StarGlyph(IsFavorite), Mode=OneWay}" FontSize="12"
                                   AutomationProperties.AccessibilityView="Raw"/>
                     </ToggleButton>
                     <Ellipse Grid.Column="1"
@@ -85,6 +98,20 @@
                                Style="{StaticResource FPBodyStyle}"
                                VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis"/>
+                    <!-- V1: Development Mode is on (cache bypassed). The text says it; the row's name carries the time left. -->
+                    <Border Grid.Column="3"
+                            Visibility="{x:Bind local:ZoneListView.BoolToVis(IsDevModeOn), Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind DevModeA11yText, Mode=OneWay}"
+                            Padding="6,1"
+                            VerticalAlignment="Center"
+                            CornerRadius="{StaticResource FPCornerPill}"
+                            BorderBrush="{ThemeResource FPAccentTextBrush}"
+                            BorderThickness="1"
+                            Background="{ThemeResource FPAccentSubtleBrush}">
+                        <TextBlock Text="{x:Bind loc:L.S('devMode_badge'), Mode=OneTime}"
+                                   Style="{StaticResource FPPillTextStyle}"
+                                   Foreground="{ThemeResource FPAccentTextBrush}"/>
+                    </Border>
                 </Grid>
             </DataTemplate>
         </Grid.Resources>
@@ -111,7 +138,7 @@
                         Content="{x:Bind local:ZoneListView.FavouritesButtonLabel(ViewModel.FavoriteCount), Mode=OneWay}"
                         Click="OnPurgeFavoritesClick"
                         Visibility="{x:Bind local:ZoneListView.BoolToVis(ViewModel.HasFavorites), Mode=OneWay}"
-                        Style="{StaticResource AccentButtonStyle}"
+                        Style="{StaticResource FPAccentButtonStyle}"
                         VerticalAlignment="Center"
                         Padding="10,4"/>
             </Grid>
@@ -126,12 +153,16 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <TextBox Grid.Row="0"
                      x:Name="SearchBox"
+                     KeyDown="OnSearchKeyDown"
                      PlaceholderText="{x:Bind loc:L.S('zoneList_filterPlaceholder'), Mode=OneTime}"
+                     AutomationProperties.Name="{x:Bind loc:L.S('zoneList_filterPlaceholder'), Mode=OneTime}"
                      Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             <ComboBox Grid.Row="1"
+                      AutomationProperties.Name="{x:Bind loc:L.S('mac_zoneTable_filter_account'), Mode=OneTime}"
                       ItemsSource="{x:Bind ViewModel.AvailableAccountFilters, Mode=OneWay}"
                       SelectedItem="{x:Bind ViewModel.SelectedAccountFilter, Mode=TwoWay}"
                       Visibility="{x:Bind local:ZoneListView.BoolToVis(ViewModel.ShowAccountFilter), Mode=OneWay}"
@@ -143,6 +174,32 @@
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
                     Padding="10,6"/>
+            <!-- R1: a pasted URL finds its zone, in any signed-in account. -->
+            <Border Grid.Row="3"
+                    Visibility="{x:Bind local:ZoneListView.BoolToVis(ViewModel.HasPastedBanner), Mode=OneWay}"
+                    Padding="10,8"
+                    CornerRadius="{StaticResource FPCornerControl}"
+                    Background="{ThemeResource FPAccentSubtleBrush}">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="PastedBannerText"
+                               Text="{x:Bind ViewModel.PastedBannerText, Mode=OneWay}"
+                               AutomationProperties.LiveSetting="Polite"
+                               Style="{StaticResource FPBodyStyle}"
+                               Foreground="{ThemeResource FPTextPrimaryBrush}"
+                               TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8"
+                                Visibility="{x:Bind local:ZoneListView.BoolToVis(ViewModel.HasPastedMatch), Mode=OneWay}">
+                        <Button Content="{x:Bind loc:L.S('zoneList_urlOpenZone'), Mode=OneTime}"
+                                Click="OnOpenPastedZoneClick"
+                                Padding="10,4"/>
+                        <Button Content="{x:Bind loc:L.S('zoneList_urlPurgeUrl'), Mode=OneTime}"
+                                Click="OnPurgePastedUrlClick"
+                                Visibility="{x:Bind local:ZoneListView.BoolToVis(ViewModel.CanPurgePastedUrl), Mode=OneWay}"
+                                Style="{StaticResource FPAccentButtonStyle}"
+                                Padding="10,4"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
         </Grid>
 
         <!-- Body -->
@@ -171,7 +228,7 @@
                 <Button Content="{x:Bind loc:L.S('zoneList_addToken'), Mode=OneTime}"
                         Click="OnReauthClick"
                         Visibility="{x:Bind local:ZoneListView.BoolToVis(ViewModel.ShowReauth), Mode=OneWay}"
-                        Style="{StaticResource AccentButtonStyle}"
+                        Style="{StaticResource FPAccentButtonStyle}"
                         HorizontalAlignment="Center"/>
             </StackPanel>
 

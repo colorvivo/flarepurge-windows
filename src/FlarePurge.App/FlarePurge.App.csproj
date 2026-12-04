@@ -4,6 +4,10 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <!-- MinVersion of the packaged manifest. Without it the Windows App SDK 2.x
+         WinUI targets fall back to TargetPlatformVersion (22621) and the Store
+         package would drop Windows 10. Keep in step with Package.appxmanifest. -->
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <RootNamespace>FlarePurge.App</RootNamespace>
     <AssemblyName>FlarePurge.App</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -33,8 +37,15 @@
     <!-- Exact versions (audit S1/S2): floating wildcards let a compromised or
          defective release slip into the next Store build. Bump deliberately +
          re-run restore to update packages.lock.json. -->
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250602001" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.22621.3233" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
+    <!-- Windows App SDK 2.x pulls Windows ML in through the metapackage, and the
+         MSIX packaging copies its app-local native runtime (onnxruntime and
+         DirectML for every architecture, ~150 MB unpacked) into the package
+         even though the app never uses machine learning. Exclude it: the Store
+         package goes back to the size of 1.7.3. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.ML" Version="2.7.0" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.Windows.AI.MachineLearning" Version="2.5.96" ExcludeAssets="all" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.9" />
     <PackageReference Include="H.NotifyIcon.WinUI" Version="2.4.1" />
@@ -43,6 +54,20 @@
 
   <ItemGroup>
     <ProjectReference Include="..\FlarePurge.Core\FlarePurge.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Edition module. The open-source tree links the free stub. A build
+       that has an optional edition module next to src/ imports its targets
+       file, which links that module instead; both expose
+       FlarePurge.Edition.EditionModule, so the app code has no conditional
+       compilation. Force the free edition with /p:FlarePurgeEdition=Free. -->
+  <Import Project="$(MSBuildThisFileDirectory)..\..\pro\Edition.targets"
+          Condition="Exists('$(MSBuildThisFileDirectory)..\..\pro\Edition.targets')" />
+  <PropertyGroup>
+    <FlarePurgeEdition Condition="'$(FlarePurgeEdition)' == ''">Free</FlarePurgeEdition>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FlarePurgeEdition)' == 'Free'">
+    <ProjectReference Include="..\FlarePurge.EditionStub\FlarePurge.EditionStub.csproj" />
   </ItemGroup>
 
   <ItemGroup>

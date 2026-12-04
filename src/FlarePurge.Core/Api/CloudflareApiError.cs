@@ -17,6 +17,10 @@ public abstract record CloudflareApiError
     public sealed record ServerError(int StatusCode, int? CfCode, string? Message) : CloudflareApiError;
     public sealed record Cancelled : CloudflareApiError;
     public sealed record Unknown(string Detail) : CloudflareApiError;
+    /// <summary>The remote kill switch disabled the app; no request was sent (audit W-05).</summary>
+    public sealed record ServiceDisabled : CloudflareApiError;
+    /// <summary>The token has characters a bearer token can't contain; nothing was sent (audit W-13).</summary>
+    public sealed record InvalidTokenFormat : CloudflareApiError;
 
     public string UserMessage => this switch
     {
@@ -51,6 +55,8 @@ public abstract record CloudflareApiError
             message),
         ServerError => Localizer.Get("error.server"),
         Cancelled => Localizer.Get("error.cancelled"),
+        ServiceDisabled => Localizer.Get("error.serviceDisabled"),
+        InvalidTokenFormat => Localizer.Get("error.tokenFormat"),
         Unknown unknown => string.Format(
             CultureInfo.CurrentCulture,
             Localizer.Get("error.unknown"),

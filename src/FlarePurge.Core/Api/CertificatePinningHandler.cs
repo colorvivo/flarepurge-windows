@@ -26,6 +26,20 @@ public sealed class CertificatePinningHandler : HttpClientHandler
             },
         };
 
+    // flarepurge.com (the kill-switch document, status.json) is served by
+    // Cloudflare's edge with a Google Trust Services certificate, the same WE1 /
+    // GTS Root R4 chain as api.cloudflare.com (checked live on 2026-12-02: WE1
+    // kIdp6… and Root R4 mEflZ… both present). Pinning it stops a TLS-inspecting
+    // proxy or a mis-issued certificate from forging the kill switch (audit
+    // W-01). If the site ever moves to another CA, the status fetch fails and the
+    // app fails OPEN (stays enabled) — the kill switch is a safety valve, never a
+    // gate — so update this set together with the website's certificate choice.
+    public static readonly IReadOnlyDictionary<string, IReadOnlySet<string>> StatusEndpointPins =
+        new Dictionary<string, IReadOnlySet<string>>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["flarepurge.com"] = CloudflareApiPins["api.cloudflare.com"],
+        };
+
     private readonly IReadOnlyDictionary<string, IReadOnlySet<string>> _pins;
     private readonly bool _enabled;
 

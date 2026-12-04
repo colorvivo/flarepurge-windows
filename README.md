@@ -2,13 +2,16 @@
 
 **FlarePurge** is a focused, native Windows app for purging Cloudflare cache — nothing more, nothing less. One job, done well: clear your cache in a click, without opening a browser or the Cloudflare dashboard.
 
-No analytics, no tracking, no third-party SDKs. The only outbound requests go to `api.cloudflare.com` and to `flarepurge.com/status.json` (a remote kill switch). Your API tokens live in the Windows Credential Locker, never in a config file.
+No analytics, no tracking, no third-party SDKs. The only outbound requests go to `api.cloudflare.com` and to `flarepurge.com/status.json` (a remote kill switch that can only pause the app). Your API tokens live in the Windows Credential Locker, never in a config file — see [SECURITY.md](SECURITY.md) for exactly what that protects against.
 
-> **Download pre-built versions from [flarepurge.com](https://flarepurge.com)** — the
-> website links to the current Microsoft Store listing and to signed sideload
-> builds. You don't need to compile anything to use FlarePurge.
+> **Get FlarePurge from the [Microsoft Store](https://apps.microsoft.com/detail/9P085X47J8N0)**
+> (also linked from [flarepurge.com](https://flarepurge.com)). You don't need to compile
+> anything to use it. There are no signed sideload builds or GitHub releases at the moment;
+> the Store is the only official binary.
 >
-> **Apple (macOS & iOS) and Android are coming soon** — this Windows edition is the first to go open source under the MIT license. The other platforms will follow in their own repositories.
+> **Apple (macOS & iOS) and Android are open source too**, under the same MIT license, in
+> [colorvivo/flarepurge-apple](https://github.com/colorvivo/flarepurge-apple) and
+> [colorvivo/flarepurge-android](https://github.com/colorvivo/flarepurge-android).
 
 ## Screenshots
 
@@ -52,7 +55,8 @@ flarepurge-windows/
 ├── .editorconfig                # C# naming + formatting rules
 ├── .github/workflows/build.yml  # CI on windows-latest (build + test + MSIX)
 └── src/
-    ├── FlarePurge.Core/         # Domain + Cloudflare API client
+    ├── FlarePurge.Core/         # Domain + Cloudflare API client (+ Edition/ interface)
+    ├── FlarePurge.EditionStub/  # Free edition module: no features, nothing to buy
     ├── FlarePurge.App/          # WinUI 3 app (Themes, Strings, Assets, views)
     └── FlarePurge.Tests/        # xUnit + FluentAssertions
 ```
@@ -76,6 +80,28 @@ msbuild src/FlarePurge.App/FlarePurge.App.csproj `
 ```
 
 CI builds and tests on every push and produces a sideloadable MSIX artifact — see [`.github/workflows/build.yml`](.github/workflows/build.yml).
+
+## FlarePurge Pro
+
+This repository is the **free edition** of FlarePurge, and it is complete: multi-account,
+full and selective purge (URL and host), bulk purge, favorites and history all live here,
+under the MIT license, with no limits and no nagging.
+
+The builds on the App Store, Google Play and the Microsoft Store also offer
+**FlarePurge Pro**, an optional subscription with a free trial that adds read-only extras
+such as purge by cache tag and prefix, purge templates, scheduled purges, cache analytics,
+notifications, widgets and shortcuts, and CSV export. Pro uses the same API token with a
+few extra *read* permissions; it never asks for write access beyond Cache Purge.
+
+Pro is developed in a separate, proprietary module that is **not** part of this repository.
+Here it is replaced by a small stub, so this code builds the free app exactly as published,
+with no purchase code, no store SDKs and no Pro features. Pro follows the same rules as the
+rest of the app: no analytics, no tracking, and network traffic only to `api.cloudflare.com`
+(same certificate pinning) and to the platform's own store for the subscription.
+
+Contributions to this repository are accepted under the MIT license and may also ship in
+the store builds. "FlarePurge" and its logo are not covered by the MIT license: forks must
+use a different name and icon.
 
 ## Contributing
 

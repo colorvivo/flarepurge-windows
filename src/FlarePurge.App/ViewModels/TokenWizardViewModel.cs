@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Http;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -13,7 +12,7 @@ namespace FlarePurge.App.ViewModels;
 
 public sealed partial class TokenWizardViewModel : ObservableObject
 {
-    private readonly HttpClient _http;
+    private readonly ITokenValidator _validator;
     private readonly IKeychainProvider _keychain;
     private readonly IAccountStore _store;
 
@@ -40,12 +39,22 @@ public sealed partial class TokenWizardViewModel : ObservableObject
     [ObservableProperty]
     private string _successSummary = string.Empty;
 
-    public TokenWizardViewModel(HttpClient http, IKeychainProvider keychain, IAccountStore store)
+    public TokenWizardViewModel(
+        ITokenValidator validator, IKeychainProvider keychain, IAccountStore store,
+        FlarePurge.Core.Edition.IEdition edition)
     {
-        _http = http;
+        _validator = validator;
         _keychain = keychain;
         _store = store;
+        // Read-only permissions an edition adds on top of Zone:Read + Cache
+        // Purge. Empty in the free edition, so nothing extra is shown.
+        ExtraPermissionsText = string.Join(Environment.NewLine,
+            edition.ExtraTokenPermissions().Select(p => $"{p.Group} · {p.Name}"));
     }
+
+    public string ExtraPermissionsText { get; }
+
+    public bool HasExtraPermissions => ExtraPermissionsText.Length > 0;
 
     public bool IsIdle => !IsBusy && !Succeeded;
     public bool HasError => !string.IsNullOrEmpty(StatusMessage);
@@ -63,7 +72,7 @@ public sealed partial class TokenWizardViewModel : ObservableObject
 
         try
         {
-            var result = await TokenVerifier.ValidateAndFetchAsync(_http, trimmed).ConfigureAwait(true);
+            var result = await _validator.ValidateAsync(trimmed).ConfigureAwait(true);
             PersistAccount(trimmed, result);
             SuccessSummary = FormatSummary(result);
             Succeeded = true;
@@ -95,7 +104,8 @@ public sealed partial class TokenWizardViewModel : ObservableObject
 
         var accounts = new List<StoredAccount>(_store.LoadAccounts())
         {
-            new(localId, cfAccountId, label, localId, DateTimeOffset.UtcNow),
+            new(localId, cfAccountId, label, localId, DateTimeOffset.UtcNow,
+                AccountDetails.NamesFrom(validation.Accounts.Select(a => a.Name))),
         };
         _store.SaveAccounts(accounts);
         _store.SetActiveAccountId(localId);

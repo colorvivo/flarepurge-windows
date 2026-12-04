@@ -73,6 +73,18 @@ public sealed class JsonAccountStore : IAccountStore
         }
     }
 
+    public void UpdateFavorites(Func<IReadOnlyList<FavoriteZone>, IReadOnlyList<FavoriteZone>> update)
+    {
+        ArgumentNullException.ThrowIfNull(update);
+        lock (_lock)
+        {
+            var current = Load();
+            var before = current.Favorites ?? [];
+            var after = update(before);
+            if (!ReferenceEquals(before, after)) Write(current with { Favorites = after });
+        }
+    }
+
     public bool RenameAccount(string id, string newLabel)
     {
         if (string.IsNullOrEmpty(id)) return false;
@@ -103,9 +115,16 @@ public sealed class JsonAccountStore : IAccountStore
         }
     }
 
+    // P-1: every getter used to open and parse the file (the list, the tray
+    // menu and each preference read hit the disk). This store is the only
+    // writer, so a successful read or our own write is cached; a degraded read
+    // (locked or corrupt file) is NOT cached, so the next call retries.
+    private AccountStoreData? _cache;
+
     private AccountStoreData Load()
     {
-        if (!File.Exists(_path)) return new AccountStoreData([], null, null, null);
+        if (_cache is { } cached) return cached;
+        if (!File.Exists(_path)) return _cache = new AccountStoreData([], null, null, null);
         try
         {
             using var stream = File.OpenRead(_path);
@@ -113,7 +132,7 @@ public sealed class JsonAccountStore : IAccountStore
             if (data is null) return new AccountStoreData([], null, null, null);
             // A syntactically valid file may still have "accounts": null (STJ does
             // not enforce the record's non-nullability); a null list NREs downstream.
-            return data.Accounts is null ? data with { Accounts = [] } : data;
+            return _cache = data.Accounts is null ? data with { Accounts = [] } : data;
         }
         catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -155,8 +174,12 @@ public sealed class JsonAccountStore : IAccountStore
     }
 
     private void Write(AccountStoreData data)
-        => AtomicFile.Write(_path, stream =>
+    {
+        _cache = null;
+        AtomicFile.Write(_path, stream =>
             JsonSerializer.Serialize(stream, data, CoreJsonContext.Default.AccountStoreData));
+        _cache = data;
+    }
 
     public static string DefaultPath()
     {

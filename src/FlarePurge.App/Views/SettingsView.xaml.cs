@@ -9,13 +9,14 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
+using FlarePurge.App.Theming;
+
 namespace FlarePurge.App.Views;
 
 public sealed partial class SettingsView : UserControl
 {
     public SettingsViewModel ViewModel { get; }
 
-    public event EventHandler? BackRequested;
     public event EventHandler? AddAccountRequested;
     public event EventHandler? AccountsChanged;
 
@@ -23,6 +24,11 @@ public sealed partial class SettingsView : UserControl
     {
         ViewModel = viewModel;
         InitializeComponent();
+        foreach (var c in App.Services.GetRequiredService<FlarePurge.Core.Edition.IEdition>()
+                     .Contributions(FlarePurge.Core.Edition.Slot.SettingsSections))
+        {
+            if (c.Create(FlarePurge.Core.Edition.SlotContext.None) is UIElement section) EditionSettingsHost.Children.Add(section);
+        }
         Loaded += (_, _) => RefreshAccounts();
     }
 
@@ -30,12 +36,6 @@ public sealed partial class SettingsView : UserControl
     {
         get => HeaderPanel.Visibility == Visibility.Collapsed;
         set => HeaderPanel.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    private void OnEscape(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args)
-    {
-        args.Handled = true;
-        BackRequested?.Invoke(this, EventArgs.Empty);
     }
 
     private void RefreshAccounts()
@@ -90,13 +90,19 @@ public sealed partial class SettingsView : UserControl
             Text = account.Label,
             Style = (Style)Application.Current.Resources["FPBodyLargeStyle"],
         });
-        stack.Children.Add(new TextBlock
+        // U-9: Cloudflare account name(s), not the internal keychain slot.
+        if (AccountDetails.Subtitle(account) is { } details)
         {
-            Text = account.TokenKeychainAccount,
-            Style = (Style)Application.Current.Resources["FPMonoSmallStyle"],
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            MaxLines = 1,
-        });
+            var detailsText = new TextBlock
+            {
+                Text = details,
+                Style = (Style)Application.Current.Resources["FPCaptionStyle"],
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                MaxLines = 1,
+            };
+            ToolTipService.SetToolTip(detailsText, details);
+            stack.Children.Add(detailsText);
+        }
         Grid.SetColumn(stack, 1);
 
         var editBtn = new Button
@@ -145,7 +151,7 @@ public sealed partial class SettingsView : UserControl
         var saveBtn = new Button
         {
             Content = L.S("action_save"),
-            Style = Application.Current.Resources["AccentButtonStyle"] as Style,
+            Style = Application.Current.Resources["FPAccentButtonStyle"] as Style,
             HorizontalAlignment = HorizontalAlignment.Right,
         };
 
@@ -194,41 +200,35 @@ public sealed partial class SettingsView : UserControl
         flyout.ShowAt(btn);
     }
 
-    private Brush? ThemeBrush(string key)
-    {
-        var themeKey = ActualTheme == ElementTheme.Dark ? "Dark" : "Light";
-        if (Application.Current.Resources.ThemeDictionaries.TryGetValue(themeKey, out var dict)
-            && dict is ResourceDictionary rd
-            && rd.TryGetValue(key, out var value))
-        {
-            return value as Brush;
-        }
-        return null;
-    }
+    private Brush? ThemeBrush(string key) => ThemeBrushes.Get(this, key);
 
     private void OnSignOutClick(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Button btn || btn.Tag is not string id) return;
-
-        var store = App.Services.GetRequiredService<IAccountStore>();
-        var keychain = App.Services.GetRequiredService<IKeychainProvider>();
-        var accounts = store.LoadAccounts();
-        var target = accounts.FirstOrDefault(a => a.Id == id);
-        if (target is null) return;
-
-        keychain.Delete(target.TokenKeychainAccount);
-        App.Services.GetRequiredService<IZoneCacheStore>().Delete(id);
-        var remaining = accounts.Where(a => a.Id != id).ToArray();
-        store.SaveAccounts(remaining);
-
-        if (string.Equals(id, store.GetActiveAccountId(), StringComparison.Ordinal))
+        => Safe.Fire(XamlRoot, async () =>
         {
-            store.SetActiveAccountId(remaining.Length > 0 ? remaining[0].Id : null);
-        }
+            if (sender is not Button btn || btn.Tag is not string id) return;
+            var store = App.Services.GetRequiredService<IAccountStore>();
+            var account = store.LoadAccounts().FirstOrDefault(a => a.Id == id);
+            if (account is null) return;
+            if (!await ConfirmFlyout.ShowAsync(
+                    btn,
+                    L.Format("accounts_signOutConfirmTitleFmt", account.Label),
+                    L.S("accounts_signOutConfirmBody"),
+                    L.S("accounts_remove")).ConfigureAwait(true))
+            {
+                return;
+            }
 
-        RefreshAccounts();
-        AccountsChanged?.Invoke(this, EventArgs.Empty);
-    }
+            // W-06: shared Core sign-out (token + cached zones + favourites).
+            var result = AccountSignOut.SignOut(
+                store,
+                App.Services.GetRequiredService<IKeychainProvider>(),
+                App.Services.GetRequiredService<IZoneCacheStore>(),
+                id);
+            if (!result.AccountRemoved) return;
+
+            RefreshAccounts();
+            AccountsChanged?.Invoke(this, EventArgs.Empty);
+        });
 
     private void OnAddAccountClick(object sender, RoutedEventArgs e)
         => AddAccountRequested?.Invoke(this, EventArgs.Empty);

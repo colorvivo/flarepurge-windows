@@ -9,7 +9,7 @@
   <Identity
       Name="ColorvivoInternet.FlarePurge"
       Publisher="CN=E6D2CDEB-6610-4F79-99D9-04D5D62BC9C6"
-      Version="1.7.3.0"/>
+      Version="1.8.0.0"/>
 
   <Properties>
     <DisplayName>FlarePurge</DisplayName>
@@ -58,6 +58,15 @@
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
         <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#0D0E1A"/>
       </uap:VisualElements>
+      <Extensions>
+        <!-- flarepurge:// links (open a zone, or the selective purge of a URL,
+             always confirmed by the user in the app). -->
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="flarepurge">
+            <uap:DisplayName>FlarePurge</uap:DisplayName>
+          </uap:Protocol>
+        </uap:Extension>
+      </Extensions>
     </Application>
   </Applications>
 
